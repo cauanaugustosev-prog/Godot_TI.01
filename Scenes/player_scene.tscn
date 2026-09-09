@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://da3qslwvthw0j"]
+
+[ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
+[ext_resource type="PackedScene" uid="uid://dyagvlwd1kw5v" path="res://3D models/Bonbon_placeholder.glb" id="2_e13mc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
+radius = 0.312
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qy1ch"]
+margin = 0.0
+height = 2.2689452
+radius = 0.6
+
+[node name="Player scene" type="Node3D" unique_id=2106543902]
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=1207398269]
+transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
+collision_layer = 12
+collision_mask = 2
+script = ExtResource("1_7cibt")
+SPEED = 9.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=284701082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17897785, 0.27977777, 1.3221363)
+shape = SubResource("SphereShape3D_q0huo")
+
+[node name="Bonbon_placeholder" parent="player" unique_id=1233018766 instance=ExtResource("2_e13mc")]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, -0.19935131, 0.2211132, 1.2375202)
+
+[node name="shot time" type="Timer" parent="player" unique_id=493090856]
+wait_time = 0.6
+autostart = true
+
+[node name="Area3D" type="Area3D" parent="player" unique_id=157607832 groups=["enemy shoot"]]
+collision_layer = 12
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/Area3D" unique_id=1208246128]
+transform = Transform3D(1, -3.5527137e-15, -3.5527137e-15, -3.5527137e-15, -4.3711385e-08, -1, 3.5527137e-15, 1, -4.3711392e-08, 0.28241503, 0.15076733, 0.518204)
+shape = SubResource("CylinderShape3D_qy1ch")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="player" unique_id=1868509060]
+
+[connection signal="timeout" from="player/shot time" to="player" method="_on_timer_timeout"]
+[connection signal="area_entered" from="player/Area3D" to="player" method="_on_area_3d_area_entered"]

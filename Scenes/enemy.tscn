@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bhmac3cqv7bod"]
+
+[ext_resource type="Script" uid="uid://dtinvasig5ele" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="ArrayMesh" uid="uid://l0y1233vu2yy" path="res://3D models/enemy_cat_v1.glb" id="2_1f0kj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hghv2"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1f0kj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ufl0"]
+radius = 0.6381836
+height = 2.4050293
+
+[node name="Enemy" type="AnimatableBody3D" unique_id=1187248273]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+collision_layer = 4
+collision_mask = 12
+script = ExtResource("1_1f0kj")
+
+[node name="EnemyCatV1" type="MeshInstance3D" parent="." unique_id=891078099]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 2, 0, -1, -8.742278e-08, -0.52179146, 1.2258022, -5.304187e-07)
+mesh = ExtResource("2_1f0kj")
+surface_material_override/0 = SubResource("StandardMaterial3D_hghv2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2089428451]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_1f0kj")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1046256579]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -3.3981056e-09, -0.0777396)
+collision_layer = 4
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1599350984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.090664625, 0.14392853)
+shape = SubResource("CapsuleShape3D_2ufl0")
+
+[node name="TimerShoot" type="Timer" parent="." unique_id=167185314 groups=["shot"]]
+wait_time = 2.1
+autostart = true
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]

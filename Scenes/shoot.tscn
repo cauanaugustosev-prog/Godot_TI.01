@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cpab13pyaqpxj"]
+
+[ext_resource type="PackedScene" uid="uid://bypeyiarxsyyv" path="res://3D models/carrot_2.glb" id="1_mbgdf"]
+[ext_resource type="Script" uid="uid://bjigqno0rjdml" path="res://Scripts/shoot.gd" id="1_tqo62"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.17019653, 0.18261719, 0.71429443)
+
+[sub_resource type="Animation" id="Animation_mbgdf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area3D/CollisionShape3D/carrot_2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5257249, 1.5707973, 1.5707973)]
+}
+
+[sub_resource type="Animation" id="Animation_tqo62"]
+resource_name = "rotatecarrot"
+length = 1.6666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area3D/CollisionShape3D/carrot_2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 1.5707964), Vector3(2.0943952, 1.5707964, 1.5707964), Vector3(4.1887903, 1.5707964, 1.5707964), Vector3(6.265732, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vo12h"]
+_data = {
+&"RESET": SubResource("Animation_mbgdf"),
+&"rotatecarrot": SubResource("Animation_tqo62")
+}
+
+[node name="shoot" type="CharacterBody3D" unique_id=2139363547 groups=["shot"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+collision_layer = 6
+collision_mask = 6
+slide_on_ceiling = false
+platform_on_leave = 2
+script = ExtResource("1_tqo62")
+SPEED = 9.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=147040297 groups=["shot"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1379220171 groups=["shot"]]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="carrot_2" parent="Area3D/CollisionShape3D" unique_id=1480371057 groups=["shot"] instance=ExtResource("1_mbgdf")]
+transform = Transform3D(0.9989842, 1.012836e-09, 0.045056168, 0.045056168, -4.4938385e-08, -0.9989842, 1.0128358e-09, 1, -4.4938375e-08, 0, 0, 0.12065685)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734097320 groups=["shot"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.012736976, 0.09086436, 0.0058338344)
+shape = SubResource("BoxShape3D_g4v7s")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505891498]
+libraries/ = SubResource("AnimationLibrary_vo12h")
+autoplay = &"rotatecarrot"
