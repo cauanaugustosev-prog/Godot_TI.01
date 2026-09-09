@@ -34,7 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 0.8475214, -0.5307615, 0, 0.5307615, 0.84752
 far = 4000.0
 
 [node name="Enemy" parent="." unique_id=1187248273 instance=ExtResource("3_ivtv3")]
-transform = Transform3D(4.371139e-08, 1, 8.742277e-08, 1.4702742e-07, -8.742278e-08, 1, 1, -4.3711374e-08, -1.4702744e-07, 0, 11.226778, -19.26038)
+transform = Transform3D(4.371139e-08, 1, 8.742277e-08, 1.4702742e-07, -8.742278e-08, 1, 1, -4.3711374e-08, -1.4702744e-07, 3.3407555, 16.794, -19.396)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1397437740]
 transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -8.059794, 12.24276, 0)
