@@ -1,4 +1,5 @@
 extends AnimatableBody3D
+var life = 1
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
 
 func _on_timer_shoot_timeout() -> void:
@@ -10,5 +11,7 @@ func _on_timer_shoot_timeout() -> void:
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("shot"):
 		area.queue_free() # remove o tiro
-		queue_free() # remove o inimigo
+		life = life + 1
+		if life > 3:
+			queue_free() # remove o inimigo
 	pass # Replace with function body.
