@@ -13,5 +13,6 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		life = life + 1
 		if life > 3:
 			$".".queue_free() # remove o inimigo
+			
 			pass
 	pass # Replace with function body.
