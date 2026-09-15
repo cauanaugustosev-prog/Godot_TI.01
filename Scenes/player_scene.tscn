@@ -21,7 +21,7 @@ size = Vector3(1, 0.16027832, 1)
 [node name="player" type="CharacterBody3D" parent="." unique_id=1207398269]
 transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
 collision_layer = 12
-collision_mask = 2
+collision_mask = 130
 script = ExtResource("1_7cibt")
 SPEED = 9.0
 

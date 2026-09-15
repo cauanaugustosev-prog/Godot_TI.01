@@ -13,6 +13,9 @@ vertex_color_use_as_albedo = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yrqis"]
 vertex_color_use_as_albedo = true
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_aplpu"]
+size = Vector3(3.1837158, 106.65344, 24.833038)
+
 [node name="Node3D" type="Node3D" unique_id=517420337]
 
 [node name="Player scene" parent="." unique_id=2106543902 instance=ExtResource("1_adyvh")]
@@ -44,3 +47,29 @@ transform = Transform3D(-4.3711392e-08, 8.7422784e-08, -1, 1, 4.3711392e-08, -4.
 mesh = ExtResource("4_p7l0n")
 surface_material_override/0 = SubResource("StandardMaterial3D_v8x24")
 surface_material_override/1 = SubResource("StandardMaterial3D_yrqis")
+
+[node name="Wall" type="RigidBody3D" parent="." unique_id=1586252552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.574295, 0, -35.10717)
+collision_layer = 128
+collision_mask = 12
+axis_lock_linear_y = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=119471052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4057045, 7.1762247, 19.19577)
+shape = SubResource("BoxShape3D_aplpu")
+debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Wall" unique_id=1489547217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.64722, 7.1762247, 19.19577)
+shape = SubResource("BoxShape3D_aplpu")
+debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Wall" unique_id=292649138]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 30.496155, 18.399075, 19.19577)
+shape = SubResource("BoxShape3D_aplpu")
+debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Wall" unique_id=783330848]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 30.496155, -3.1497436, 19.19577)
+shape = SubResource("BoxShape3D_aplpu")
+debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
