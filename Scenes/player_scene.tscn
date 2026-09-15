@@ -48,7 +48,7 @@ shape = SubResource("CylinderShape3D_qy1ch")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player" unique_id=1868509060]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=107687976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41986084, 0)
+transform = Transform3D(0.72435117, 3.0135997e-08, 0.6894312, -3.0136e-08, 1, -1.2048989e-08, -0.6894312, -1.2049e-08, 0.72435117, 0, 0.41986084, 0)
 material_override = SubResource("StandardMaterial3D_2ufl0")
 mesh = SubResource("BoxMesh_qy1ch")
 

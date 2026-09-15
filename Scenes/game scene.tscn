@@ -16,7 +16,7 @@ vertex_color_use_as_albedo = true
 [node name="Node3D" type="Node3D" unique_id=517420337]
 
 [node name="Player scene" parent="." unique_id=2106543902 instance=ExtResource("1_adyvh")]
-transform = Transform3D(0.73533714, 0.6777015, 0, -0.6777015, 0.73533714, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=76704406]
 camera_attributes = SubResource("CameraAttributesPractical_g4v7s")
