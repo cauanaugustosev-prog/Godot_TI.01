@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dp4mofxk73l78" path="res://Scenes/camera_3d.tscn" id="2_cqi46"]
 [ext_resource type="PackedScene" uid="uid://bhmac3cqv7bod" path="res://Scenes/enemy.tscn" id="3_ivtv3"]
 [ext_resource type="ArrayMesh" uid="uid://r2fxdnf1pn7y" path="res://3D models/canerio finalizado Untitled.blend" id="4_p7l0n"]
+[ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g4v7s"]
 
@@ -15,6 +16,44 @@ vertex_color_use_as_albedo = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aplpu"]
 size = Vector3(3.1837158, 106.65344, 24.833038)
+
+[sub_resource type="Animation" id="Animation_v8x24"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spawner:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.0371525, 15.266, -19.396)]
+}
+
+[sub_resource type="Animation" id="Animation_yrqis"]
+resource_name = "patrulha"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spawner:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.01, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.0371525, 15.266, -19.396), Vector3(0.3279264, 15.266, -19.396), Vector3(6.3166857, 15.266, -19.396), Vector3(10.378628, 15.266, -19.396), Vector3(-2.037, 15.266, -19.396)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c8plf"]
+_data = {
+&"RESET": SubResource("Animation_v8x24"),
+&"patrulha": SubResource("Animation_yrqis")
+}
 
 [node name="Node3D" type="Node3D" unique_id=517420337]
 
@@ -73,3 +112,17 @@ debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 30.496155, -3.1497436, 19.19577)
 shape = SubResource("BoxShape3D_aplpu")
 debug_color = Color(2.218822, 0, 2.0286345, 0.72156864)
+
+[node name="Spawner" type="Marker3D" parent="." unique_id=1018828880]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.0371525, 15.266, -19.396)
+script = ExtResource("5_v8x24")
+obj = ExtResource("3_ivtv3")
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=1674728801]
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=99737376]
+libraries/ = SubResource("AnimationLibrary_c8plf")
+autoplay = &"patrulha"
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
