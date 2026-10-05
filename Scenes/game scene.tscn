@@ -119,6 +119,7 @@ script = ExtResource("5_v8x24")
 obj = ExtResource("3_ivtv3")
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=1674728801]
+wait_time = 5.0
 autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=99737376]

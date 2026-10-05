@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://co1j7n070852p"]
+
+[ext_resource type="Script" uid="uid://bilnex5pk4m8t" path="res://For Delete/Exemplo de passar por parametro.gd" id="1_mnq06"]
+
+[node name="Node3D" type="Node3D" unique_id=2029097580]
+script = ExtResource("1_mnq06")
+numeroai = 30
+textoai = "contagem"

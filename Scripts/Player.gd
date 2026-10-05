@@ -26,12 +26,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	move_and_slide()
-		
-
-func _on_virtual_joystick_flicked(input_vector: Vector2) -> void:
-	
-	#movimentação para input do joystick 
-	var input_dir := input_vector
 
 func _on_timer_timeout() -> void:
 	var shootcreate = shootloader.instantiate()
