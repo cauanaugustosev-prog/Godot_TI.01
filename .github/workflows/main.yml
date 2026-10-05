@@ -22,8 +22,8 @@ jobs:
           relative_project_path: ./
           archive_output: true
 
-      - name: Salvar build
+      - name: Salvar builds
         uses: actions/upload-artifact@v4
         with:
           name: Meu-Jogo
-          path:  path: /home/runner/.local/share/godot/archives/*.zip
+          path: /home/runner/.local/share/godot/archives/*.zip
