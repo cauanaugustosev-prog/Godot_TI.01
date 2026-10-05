@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Meu-Jogo
-          path: build/
+          path:  path: /home/runner/.local/share/godot/archives/*.zip
