@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b2ujtn12cxjwe"]
+
+[ext_resource type="Script" uid="uid://b4uiuo52vdele" path="res://Scripts/game_over.gd" id="1_bfd3y"]
+
+[node name="Game Over" type="Control" unique_id=237931628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bfd3y")
+
+[node name="Panel" type="Panel" parent="." unique_id=1024457909]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.003
+offset_right = -0.30407715
+offset_bottom = 0.05596924
+
+[node name="Label" type="Label" parent="." unique_id=1506960858]
+self_modulate = Color(0.5447426, 0.2596156, 9.62615e-08, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -149.0
+offset_right = 149.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 55
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1708122308]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 280.0
+offset_top = 449.0
+offset_right = -240.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Back to menu"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
