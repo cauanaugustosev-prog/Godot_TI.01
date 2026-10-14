@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://da3qslwvthw0j"]
 
 [ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
-[ext_resource type="PackedScene" uid="uid://dyagvlwd1kw5v" path="res://3D models/Bonbon_placeholder.glb" id="2_e13mc"]
+[ext_resource type="PackedScene" uid="uid://dh6o850rpw21l" path="res://3D models/Player/Bonbon_final_fixed_size.glb" id="3_e13mc"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -9,12 +9,7 @@ radius = 0.312
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qy1ch"]
 margin = 0.0
 height = 2.2689452
-radius = 0.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ufl0"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_qy1ch"]
-size = Vector3(1, 0.16027832, 1)
+radius = 0.5473633
 
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
@@ -26,12 +21,8 @@ script = ExtResource("1_7cibt")
 SPEED = 9.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=284701082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17897785, 0.27977777, 1.3221363)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016868412, 0.15186982, -0.25480402)
 shape = SubResource("SphereShape3D_q0huo")
-
-[node name="Bonbon_placeholder" parent="player" unique_id=1233018766 instance=ExtResource("2_e13mc")]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 3.5527137e-15, -0.19935131, 0.2211132, 1.2375202)
-visible = false
 
 [node name="shot time" type="Timer" parent="player" unique_id=493090856]
 wait_time = 0.6
@@ -42,15 +33,13 @@ collision_layer = 12
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player/Area3D" unique_id=1208246128]
-transform = Transform3D(1, -3.5527137e-15, -3.5527137e-15, -3.5527137e-15, -4.3711385e-08, -1, 3.5527137e-15, 1, -4.3711392e-08, 0.28241503, 0.15076733, 0.518204)
+transform = Transform3D(1, -3.5527137e-15, -3.5527137e-15, -3.5527137e-15, -4.3711385e-08, -1, 3.5527137e-15, 1, -4.3711392e-08, 0.009233952, 0.15076733, 0.6007211)
 shape = SubResource("CylinderShape3D_qy1ch")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player" unique_id=1868509060]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=107687976]
-transform = Transform3D(0.72435117, 3.0135997e-08, 0.6894312, -3.0136e-08, 1, -1.2048989e-08, -0.6894312, -1.2049e-08, 0.72435117, 0, 0.41986084, 0)
-material_override = SubResource("StandardMaterial3D_2ufl0")
-mesh = SubResource("BoxMesh_qy1ch")
+[node name="Bonbon_final_fixed_size" parent="player" unique_id=968624110 instance=ExtResource("3_e13mc")]
+transform = Transform3D(0.3, 1.065814e-15, -2.1316283e-15, -1.065814e-15, 0.3, 0, 2.1316283e-15, 0, 0.3, -0.00092208385, 0.060858905, -2.660227e-09)
 
 [connection signal="timeout" from="player/shot time" to="player" method="_on_timer_timeout"]
 [connection signal="area_entered" from="player/Area3D" to="player" method="_on_area_3d_area_entered"]

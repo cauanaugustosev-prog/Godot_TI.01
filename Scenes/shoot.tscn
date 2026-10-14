@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpab13pyaqpxj"]
 
-[ext_resource type="PackedScene" uid="uid://bypeyiarxsyyv" path="res://3D models/carrot_2.glb" id="1_mbgdf"]
+[ext_resource type="PackedScene" uid="uid://bypeyiarxsyyv" path="res://3D models/Eny shoot/carrot_2.glb" id="1_mbgdf"]
 [ext_resource type="Script" uid="uid://bjigqno0rjdml" path="res://Scripts/shoot.gd" id="1_tqo62"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]

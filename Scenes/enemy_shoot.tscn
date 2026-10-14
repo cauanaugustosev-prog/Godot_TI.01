@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvhdrbjmt6ydg"]
 
 [ext_resource type="Script" uid="uid://dair37g0rkr53" path="res://Scripts/enemy_shoot.gd" id="1_lp1vu"]
-[ext_resource type="PackedScene" uid="uid://bypeyiarxsyyv" path="res://3D models/carrot_2.glb" id="2_lsqxn"]
+[ext_resource type="PackedScene" uid="uid://bypeyiarxsyyv" path="res://3D models/Eny shoot/carrot_2.glb" id="2_lsqxn"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 radius = 0.2
