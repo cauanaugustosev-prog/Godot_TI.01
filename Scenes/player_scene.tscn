@@ -11,11 +11,13 @@ margin = 0.0
 height = 2.2689452
 radius = 0.5473633
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1207398269]
 transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
-collision_layer = 12
+collision_layer = 28
 collision_mask = 130
 script = ExtResource("1_7cibt")
 SPEED = 9.0
@@ -40,6 +42,14 @@ shape = SubResource("CylinderShape3D_qy1ch")
 
 [node name="Bonbon_final_fixed_size" parent="player" unique_id=968624110 instance=ExtResource("3_e13mc")]
 transform = Transform3D(0.3, 1.065814e-15, -2.1316283e-15, -1.065814e-15, 0.3, 0, 2.1316283e-15, 0, 0.3, -0.00092208385, 0.060858905, -2.660227e-09)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=100301765]
+transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=779289742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.964423e-23, 3.121614e-08, 0.71414196)
+shape = SubResource("SphereShape3D_g4v7s")
 
 [connection signal="timeout" from="player/shot time" to="player" method="_on_timer_timeout"]
 [connection signal="area_entered" from="player/Area3D" to="player" method="_on_area_3d_area_entered"]

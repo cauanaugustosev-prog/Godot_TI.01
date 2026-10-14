@@ -40,6 +40,10 @@ shot=""
 
 pointing/emulate_touch_from_mouse=true
 
+[layer_names]
+
+3d_physics/layer_5="colissão com parede"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
