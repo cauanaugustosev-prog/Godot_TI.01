@@ -24,7 +24,7 @@ func _process(delta):
 
 		if mapa.position.z >= limite:
 			var indice = randi_range(0, modelos.size() - 1)
-			var novo = modelos[i].duplicate() as Node3D
+			var novo = modelos[indice].duplicate() as Node3D
 
 			add_child(novo)
 			novo.position = mapa.position
