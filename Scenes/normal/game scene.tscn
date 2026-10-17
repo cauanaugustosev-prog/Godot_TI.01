@@ -37,6 +37,8 @@ far = 4000.0
 [node name="Enemy" parent="." unique_id=1187248273 instance=ExtResource("3_ivtv3")]
 transform = Transform3D(4.371139e-08, 1, 8.742277e-08, 1.4702742e-07, -8.742278e-08, 1, 1, -4.3711374e-08, -1.4702744e-07, 3.099, 15.265856, -19.396)
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=397007769]
+
 [node name="Node3D" type="Node3D" parent="." unique_id=1397437740]
 transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -8.059794, 12.24276, 0)
 
@@ -91,7 +93,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.02417, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="Mapa2_0" parent="." unique_id=1876528602 instance=ExtResource("5_yefc4")]
-transform = Transform3D(8, 0, 0, 0, -3.496911e-07, -8, 0, 8, -3.496911e-07, 0, 93.297775, -32.6664)
+transform = Transform3D(8, 0, 0, 0, -3.496911e-07, -8, 0, 8, -3.496911e-07, 4.1478043, 93.297775, -32.6664)
 
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]
 
