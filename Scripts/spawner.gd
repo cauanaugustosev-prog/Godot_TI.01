@@ -71,6 +71,8 @@ func spawn_enemy_type(Enemyname: PackedScene):
 	add_sibling(Enemyloader)
 	Enemyloader.position = self.position
 	print("sumonado")
+	print("sumonado: ", Enemyname.resource_path, " | posição: ", Enemyloader.position)
+	
 	pass
 func change_place():
 	position.x = randi_range(-2,11)

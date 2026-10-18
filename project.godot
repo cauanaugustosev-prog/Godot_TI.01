@@ -35,6 +35,7 @@ folder_colors={
 
 shot=""
 "enemy shoot"=""
+enemy=""
 
 [input_devices]
 
