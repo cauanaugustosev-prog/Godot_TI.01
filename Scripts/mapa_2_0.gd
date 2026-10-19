@@ -1,7 +1,7 @@
 extends Node3D
 
 @export var velocidade: float = 3
-@export var comprimento_mapa: float = 5.9888
+@export var comprimento_mapa: float = 5.97
 @onready var mapas = [$Map1, $Map2, $Map3]
 
 var modelos: Array = []

@@ -56,7 +56,7 @@ platform_on_leave = 2
 script = ExtResource("1_lp1vu")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=147040297 groups=["enemy shoot"]]
-transform = Transform3D(-1, -5.332165e-14, -8.742276e-08, -8.742279e-08, -6.119397e-07, 1, -1.0681913e-13, 1, 6.119397e-07, 0, 0, 0)
+transform = Transform3D(-2, -1.7484555e-07, 8.742278e-08, 8.742278e-08, 3.821371e-15, 2, -1.7484555e-07, 2, 3.821371e-15, 0, 0, 0)
 collision_layer = 2
 collision_mask = 12
 

@@ -1,0 +1,169 @@
+1 — Regressão
+
+Preparação: Iniciei uma partida com 100 de oxigênio, 100 de integridade e 30 de energia.
+
+Entrada: Explorei, descansei e reparei até o turno 20. Também testei os limites máximos dos recursos, usando valores temporários quando necessário.
+
+Resultado esperado: Os eventos deveriam ocorrer nos turnos 3, 4, 5, 12, 15 e 20, sem repetições por ação. Os recursos não poderiam ultrapassar seus limites e a partida deveria terminar no turno 20.
+
+Resultado obtido: Os eventos ocorreram corretamente. Oxigênio e integridade ficaram limitados a 100, e energia a 30. O jogo apresentou "derrota por turnos" no turno 20, sem iniciar o 21.
+
+Interpretação: O teste passou, sem necessidade de correções.
+
+
+2 — Validação
+
+Preparação: Utilizei uma partida no turno 1, com 100 de oxigênio, 100 de integridade e 30 de energia.
+
+Entrada: Digitei abc, -1, 10 e uma entrada vazia no menu de ações e no menu principal. Testei "a" na confirmação S/N e abc, -1 e 4 no menu de tripulantes.
+
+Resultado esperado: O programa deveria rejeitar as entradas inválidas e permitir novas tentativas, sem alterar os recursos ou consumir turnos.
+
+Resultado obtido: Todas as entradas inválidas foram rejeitadas. Consegui consultar o status e voltar do menu de tripulantes. Os recursos permaneceram iguais e o jogo continuou no turno 1.
+
+Interpretação: O teste passou, sem necessidade de correções.
+
+
+3 — Equipe e busca
+
+Preparação: Iniciei uma partida com os quatro tripulantes perdidos.
+
+Entrada: Listei a equipe e busquei pelos nomes Julia, Carlos, julia e JULI`.
+
+Resultado esperado: Mostrar os quatro tripulantes, encontrar Julia na posição 3 e informar quando um nome não existir, sem consumir turno.
+
+Resultado obtido: A listagem e as buscas funcionaram, mas inicialmente "julia" não foi encontrada. Corrigi a comparação dos nomes e, no reteste, julia e JULIA foram encontradas corretamente.
+
+Interpretação: O teste apresentou uma falha inicial, que foi corrigida e passou no reteste.
+
+
+4 - Resgate
+
+Preparação: Iniciei uma partida com os quatro tripulantes perdidos.
+
+Entrada: Resgatei Cesar pelo número 1, tentei resgatá-lo novamente e testei diretamente os índices -1 e 4 na função.
+
+Resultado esperado: O primeiro resgate deveria funcionar e consumir um turno. As outras tentativas deveriam ser rejeitadas, sem alterar os estados ou consumir turnos.
+
+Resultado obtido: Cesar foi resgatado, o contador passou para 1/4 e o turno avançou para 2. A tentativa repetida foi bloqueada. Os índices -1 e 4 retornaram False e a mensagem de número inválido, sem modificar a lista.
+
+Interpretação: Todos os resultados foram os esperados. O teste passou.
+
+
+5 - Quarto resgate
+
+Preparação: Iniciei uma nova partida com quatro tripulantes perdidos.
+
+Entrada: Resgatei os quatro tripulantes antes do turno 20 e consultei o status e os objetivos.
+
+Resultado esperado: O contador deveria mostrar 4/4 resgatados, os objetivos deveriam aparecer e a partida deveria continuar sem vitória antecipada.
+
+Resultado obtido: Os quatro tripulantes foram resgatados, o contador mostrou 4/4 e o jogo continuou no turno 5. A consulta aos objetivos não consumiu turno.
+
+Interpretação: O resgate dos quatro tripulantes funcionou corretamente e não encerrou a partida antes da hora. O teste passou.
+
+
+6 — Inventário
+
+Preparação: Iniciei uma partida com o inventário vazio, com capacidade máxima de cinco itens.
+
+Entrada: Listei o inventário, coletei cinco itens, tentei adicionar um sexto e testei nomes vazios e com apenas espaços.
+
+Resultado esperado: Aceitar até cinco itens, recusar o sexto e rejeitar nomes inválidos sem consumir turno.
+
+Resultado obtido: Os cinco itens foram coletados, chegando a 5/5, e o sexto foi recusado. A entrada vazia foi rejeitada, mas o programa inicialmente aceitou três espaços como item e consumiu um turno. Corrigi a validação e, no reteste, os espaços foram rejeitados.
+
+Interpretação: Foi encontrada uma falha na validação do nome do item. Após a correção, o teste passou.
+
+
+7 — Repetição e cancelamento
+
+Preparação: Iniciei uma partida com o inventário vazio.
+
+Entrada: Coletei duas vezes o item Chave, consultei o inventário, tentei cancelar uma coleta digitando 0 e saí dos menus de inventário e tripulantes.
+
+Resultado esperado: As duas chaves deveriam ocupar vagas diferentes, o cancelamento não deveria adicionar itens e as consultas e saídas dos menus não deveriam consumir turnos.
+
+Resultado obtido: O inventário mostrou duas chaves e ocupação 2/5. A coleta foi cancelada corretamente e o jogo permaneceu no turno 3 após as consultas e saídas.
+
+Interpretação: O programa permitiu itens repetidos e tratou corretamente o cancelamento e o retorno dos menus. O teste passou.
+
+
+8 — Integração 
+
+Preparação: Preparei dois cenários: um no turno 4 com oxigênio em 80 e outro no turno 5 com energia em 6.
+
+Entrada: No primeiro cenário, resgatei Cesar. No segundo, coletei o item Chave.
+
+Resultado esperado: O resgate deveria provocar um vazamento, reduzindo o oxigênio para 70. A coleta deveria provocar um curto-circuito, reduzindo a energia para 0, sem ficar negativa. Cada ação deveria consumir um turno.
+
+Resultado obtido: O resgate provocou o vazamento e o oxigênio ficou em 70. A coleta provocou o curto-circuito e a energia ficou em 0. Nos dois casos, o jogo avançou um turno.
+
+Interpretação: Os eventos foram aplicados corretamente após as ações, respeitando os limites dos recursos. O teste passou.
+
+
+9 - Consultas
+
+
+Preparação: Iniciei uma nova partida no turno 1, com os recursos no máximo, quatro tripulantes perdidos e inventário vazio.
+
+Entrada: Consultei o status, os objetivos, o diagnóstico, a lista de tripulantes, a busca por Julia, o inventário e o relatório.
+
+Resultado esperado: Todas as consultas deveriam mostrar as informações corretamente, sem consumir turnos ou alterar os dados da partida.
+
+Resultado obtido: Todas as informações foram exibidas. O jogo continuou no turno 1, com oxigênio 100, integridade 100, energia 30, nenhum tripulante resgatado e inventário vazio.
+
+Interpretação: As consultas funcionaram sem modificar o estado da partida. O teste passou.
+
+
+10 — Diagnóstico
+
+Preparação: Preparei três combinações de energia, integridade e oxigênio para testar a função de diagnóstico.
+
+Entrada: Testei os valores (25, 82, 70), (10, 63, 42) e (15, 50, 50).
+
+Resultado esperado: O primeiro cenário deveria apresentar 0 alertas, o segundo 2 alertas e o terceiro 0 alertas. Os módulos deveriam aparecer na ordem Energia, Comunicações e Suporte de Vida.
+
+Resultado obtido: Os três cenários retornaram a quantidade correta de alertas e os módulos apareceram na ordem esperada.
+
+Interpretação: A função identificou corretamente os recursos abaixo dos limites e considerou estáveis os valores exatamente no limite. O teste passou.
+
+
+11 - Fim da partida
+
+Preparação: Testei diretamente a função de encerramento com diferentes valores e preparei uma partida com oxigênio em 5.
+
+Entrada: Verifiquei oxigênio igual a 0, integridade igual a 0, 20 turnos realizados e os dois recursos zerados. Depois explorei um corredor para zerar o oxigênio e tentei continuar a partida.
+
+Resultado esperado: Cada situação deveria retornar sua derrota correspondente, com prioridade para o oxigênio quando ambos estivessem zerados. Uma partida encerrada não deveria ser retomada.
+
+Resultado obtido: Todas as condições retornaram as derrotas esperadas. Ao zerar o oxigênio durante a exploração, o jogo voltou ao menu principal e não permitiu continuar a partida.
+
+Interpretação: As condições de derrota e o bloqueio da continuação funcionaram corretamente. O teste passou.
+
+
+12 — Pausa e reinício
+
+Preparação: Criei uma partida com oxigênio em 5 para testar a pausa e o reinício, resgatei Cesar e coletei uma Chave.
+
+Entrada: Voltei ao menu principal, continuei a partida, consultei o status e o inventário e depois criei uma nova partida.
+
+Resultado esperado: Ao continuar, o jogo deveria preservar o turno, os recursos, o tripulante resgatado e o item coletado. Ao criar outra partida, deveria reiniciar todo o progresso.
+
+Resultado obtido: A partida foi carregada no turno 3, com 1/4 tripulantes resgatados, uma Chave e os recursos preservados. Ao criar uma nova partida, o turno voltou para 1, os resgates para 0/4 e o inventário ficou vazio.
+
+Interpretação: A pausa, a continuação e o reinício funcionaram corretamente. O teste passou.
+
+
+13 - Contratos
+
+Preparação: Preparei três casos de teste para cada uma das funções buscar_tripulante(), resgatar_tripulante(), adicionar_item() e executar_diagnostico().
+
+Entrada: Testei nomes existentes e inexistentes, resgates válidos e inválidos, coleta de itens válidos e inválidos e diferentes valores de recursos no diagnóstico.
+
+Resultado esperado: As funções deveriam retornar os valores corretos, sem modificar as listas em operações inválidas. A busca não deveria alterar a lista e o diagnóstico deveria apresentar os alertas correspondentes.
+
+Resultado obtido: Todos os resultados corresponderam ao esperado. A busca retornou os índices corretos, o resgate e a coleta só alteraram as listas quando permitidos, e o diagnóstico retornou os relatórios e alertas corretos.
+
+Interpretação: Os contratos das quatro funções foram respeitados nos 12 casos executados. O teste passou.
+

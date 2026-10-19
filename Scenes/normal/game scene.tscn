@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://da3qslwvthw0j" path="res://Scenes/player_scene.tscn" id="1_adyvh"]
 [ext_resource type="PackedScene" uid="uid://dp4mofxk73l78" path="res://Scenes/camera_3d.tscn" id="2_cqi46"]
-[ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/random scenes/enemy_move.tscn" id="5_rt4ng"]
+[ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/enemy_move.tscn" id="5_rt4ng"]
 [ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
-[ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://mapa_2_0.tscn" id="5_yefc4"]
+[ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g4v7s"]
 
@@ -30,7 +30,7 @@ camera_attributes = SubResource("CameraAttributesPractical_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
 
 [node name="Camera3D" parent="." unique_id=1733883479 instance=ExtResource("2_cqi46")]
-transform = Transform3D(1, 0, 0, 0, 0.8475213, -0.5307614, 0, 0.5307614, 0.8475213, 2.891388, 0.9207535, -10.16848)
+transform = Transform3D(1, 0, 0, 0, 0.8475213, -0.5307614, 0, 0.5307614, 0.8475213, 2.891388, 2.0700197, -11.55728)
 fov = 76.0
 far = 4000.0
 
@@ -41,10 +41,10 @@ transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -8.059794, 12.24276, 0)
 transform = Transform3D(-4.3711392e-08, 8.7422784e-08, -1, 1, 4.3711392e-08, -4.3711392e-08, 4.3711392e-08, -1, -8.7422784e-08, 1.00856, 1.1412655, -2.7216578)
 
 [node name="Spawner" type="Node3D" parent="." unique_id=219604992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.248682, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.874157, -0.670311)
 
 [node name="Spawner" type="Marker3D" parent="Spawner" unique_id=770452788]
-transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.0371525, 15.266, -19.396)
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.0371525, 15.265999, -18.996)
 script = ExtResource("5_v8x24")
 max_inimigos = 2
 listEasy = Array[PackedScene]([ExtResource("5_rt4ng")])
@@ -86,6 +86,14 @@ collision_mask = 28
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall2" unique_id=432383356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.02417, -19.655396)
+shape = SubResource("BoxShape3D_bdrw4")
+
+[node name="wall4" type="StaticBody3D" parent="Walls" unique_id=44083331]
+collision_layer = 28
+collision_mask = 28
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall4" unique_id=1755214827]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.033577, 22.652933, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="Mapa2_0" parent="." unique_id=1876528602 instance=ExtResource("5_yefc4")]

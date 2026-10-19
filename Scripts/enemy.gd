@@ -8,6 +8,9 @@ func _on_timer_shoot_timeout() -> void:
 		return
 	var EnemyShoot = shootloader.instantiate()
 	add_child(EnemyShoot)
+	EnemyShoot.top_level = true
+	EnemyShoot.global_position = $Fire.global_position
+
 	pass # Replace with function body.
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
@@ -31,3 +34,4 @@ func morrer() -> void:
 	await $Animation.animation_finished
 	print("TERMINOU A MORTE")
 	queue_free()
+	

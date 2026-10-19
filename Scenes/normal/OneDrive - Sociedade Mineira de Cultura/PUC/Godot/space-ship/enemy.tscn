@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d26bcrf4es4cd"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_ttk4a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ocbr"]
+
+[node name="Enemy" type="RigidBody3D" unique_id=931286710]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=345781833]
+mesh = SubResource("PrismMesh_ttk4a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1820193978]
+shape = SubResource("BoxShape3D_7ocbr")

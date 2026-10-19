@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://bmj337b3qdldq"]
 
 [ext_resource type="Script" uid="uid://bio0g82kibomy" path="res://Scripts/Start.gd" id="1_nj1t7"]
+[ext_resource type="Texture2D" uid="uid://v7pdrbrw8e67" path="res://art.png" id="2_4xud7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mx6jq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7gb6y"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58wfn"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="Animation" id="Animation_nj1t7"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Label:theme_override_colors/font_color")
+tracks/0/path = NodePath("../TextureRect/Label:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +33,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Label:theme_override_colors/font_color")
+tracks/0/path = NodePath("../TextureRect/Label:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -49,46 +58,39 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nj1t7")
 
-[node name="Panel" type="Panel" parent="." unique_id=2072098156]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=300512620]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_4xud7")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="Panel" unique_id=1246788813]
+[node name="Button" type="Button" parent="TextureRect" unique_id=1194930093]
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -335.0
-offset_top = 34.0
-offset_right = 330.0
-offset_bottom = 319.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
-text = "Overcarrot"
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="Panel" unique_id=1194930093]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = -1
+anchor_top = 0.693
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -218.0
-offset_top = -199.0
-offset_right = 219.0
+offset_left = 426.5
+offset_top = -1.0640259
+offset_right = -425.5
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
 text = "Start"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Panel" unique_id=1459045900]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1459045900]
 libraries/ = SubResource("AnimationLibrary_58wfn")
 autoplay = &"colorisad text"
 
-[connection signal="button_down" from="Panel/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="TextureRect/Button" to="." method="_on_button_button_down"]

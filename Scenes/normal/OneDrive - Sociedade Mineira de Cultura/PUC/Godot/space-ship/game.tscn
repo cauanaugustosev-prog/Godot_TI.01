@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://docm7prmbxp70"]
+
+[ext_resource type="PackedScene" uid="uid://cdoy7eu0qoove" path="res://spawner.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://d26bcrf4es4cd" path="res://enemy.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bu07gjt34n2br" path="res://auto_spawner.tscn" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://c0nrsuk6octgr" path="res://bullet.tscn" id="4_7jktm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_80nbo"]
+sky_material = SubResource("ProceduralSkyMaterial_mwb40")
+
+[sub_resource type="Environment" id="Environment_e2o6t"]
+background_mode = 2
+sky = SubResource("Sky_80nbo")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ufl0"]
+
+[sub_resource type="Animation" id="Animation_fc0e3"]
+length = 7.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.98, 2.99, 3.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.013517141, 3.115594, 0), Vector3(-3.2244332, 3.115594, 0), Vector3(-0.010926008, 3.115594, 0), Vector3(2.6945074, 3.115594, 0), Vector3(-0.012755871, 3.115594, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7jktm"]
+resource_name = "new_animation"
+length = 7.266667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0343013, 2.0131934, 2.9920857, 4.0171523),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.013517141, 3.115594, 0), Vector3(-3.3952649, 3.115594, 0), Vector3(-0.009860277, 3.115594, 0), Vector3(3.745209, 3.115594, 0), Vector3(0.01321435, 3.115594, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ryrav"]
+_data = {
+&"RESET": SubResource("Animation_fc0e3"),
+&"new_animation": SubResource("Animation_7jktm")
+}
+
+[sub_resource type="AnimationRootNode" id="AnimationRootNode_qy1ch"]
+
+[node name="Game" type="Node3D" unique_id=1037232451]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1834967514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5557652, 4.811323)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=786164621]
+environment = SubResource("Environment_e2o6t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=781831868]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=958747997]
+mesh = SubResource("BoxMesh_2ufl0")
+
+[node name="Spawner" parent="." unique_id=1372106887 instance=ExtResource("1_80nbo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.731586, 0)
+
+[node name="Enemy" parent="." unique_id=931286710 instance=ExtResource("2_e2o6t")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0.013517141, 3.115594, 0)
+axis_lock_linear_y = true
+
+[node name="EnemySpawner" parent="Enemy" unique_id=780022500 instance=ExtResource("3_fc0e3")]
+transform = Transform3D(-0.9996062, -0.028061057, 0, 0.028061057, -0.9996062, 0, 0, 0, 1, -5.5879354e-08, 0.6697378, 0)
+obj = ExtResource("4_7jktm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=998140070]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ryrav")
+
+[node name="AnimationTree" type="AnimationTree" parent="Enemy/AnimationPlayer" unique_id=1052550682]
+root_node = NodePath("../../..")
+tree_root = SubResource("AnimationRootNode_qy1ch")
+anim_player = NodePath("..")

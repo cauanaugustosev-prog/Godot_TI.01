@@ -1,0 +1,221 @@
+E3 — TABELA DE FUNÇÕES
+
+Projeto: FAROL 7 — Resgate em Órbita
+
+1. listar_tripulantes(nomes, estados)
+
+O que faz: Mostra os nomes dos tripulantes, seus números e seus estados.
+
+Recebe: A lista de nomes e a lista de estados.
+
+Retorna: Não retorna nenhum valor, apenas mostra as informações.
+
+Alterações: Não altera as listas.
+
+Caso 1: Com todos perdidos, deve mostrar os quatro tripulantes e seus estados iniciais.
+
+Caso 2: Com Cesar resgatado, deve mostrar Cesar como resgatado e os outros como perdidos.
+
+Caso 3: Com todos resgatados, deve mostrar os quatro estados como resgatado.
+
+Referência: E3_testes.txt — Testes 3, 4 e 5.
+
+
+
+2. buscar_tripulante(nomes, nome)
+
+O que faz: Procura um tripulante pelo nome.
+
+Recebe: A lista de nomes e o nome pesquisado.
+
+Retorna: A posição do tripulante ou -1 se não encontrar.
+
+Alterações: Não altera a lista.
+
+Caso 1: Busquei "Julia" e retornou 2.
+
+Caso 2: Busquei "Carlos" e retornou -1.
+
+Caso 3: Busquei "julia" e retornou 2.
+
+Resultado: Os três casos foram aprovados.
+
+Referência: E3_testes.txt — Teste 13.
+
+
+
+3. resgatar_tripulante(estados, i)
+
+O que faz: Resgata um tripulante pela posição na lista.
+
+Recebe: A lista de estados e o índice escolhido.
+
+Retorna: True ou False junto com uma mensagem.
+
+Alterações: Muda o estado do tripulante quando o resgate é válido.
+
+Caso 1: Resgatei o índice 0 e retornou True.
+
+Caso 2: Tentei resgatar novamente o índice 0 e retornou False.
+
+Caso 3: Tentei resgatar o índice -1 e retornou False.
+
+Resultado: Os três casos foram aprovados. A lista só mudou no resgate válido.
+
+Referência: E3_testes.txt — Testes 4 e 13.
+
+
+
+4. contar_resgatados(estados)
+
+O que faz: Conta quantos tripulantes foram resgatados.
+
+Recebe: A lista de estados.
+
+Retorna: A quantidade de tripulantes resgatados.
+
+Alterações: Não altera a lista.
+
+Caso 1: Com todos perdidos, deve retornar 0.
+
+Caso 2: Com um tripulante resgatado, deve retornar 1.
+
+Caso 3: Com os quatro resgatados, deve retornar 4.
+
+Referência: E3_testes.txt — Testes 4 e 5.
+
+
+
+5. listar_inventario(inventario)
+
+O que faz: Mostra os itens do inventário e quantos espaços estão ocupados.
+
+Recebe: A lista do inventário.
+
+Retorna: Não retorna valor, apenas mostra os itens.
+
+Alterações: Não modifica o inventário.
+
+Caso 1: Com a lista vazia, deve mostrar "Inventário vazio!" e 0/5.
+
+Caso 2: Com uma Chave, deve mostrar o item e 1/5.
+
+Caso 3: Com cinco itens, deve mostrar todos e 5/5.
+
+Referência: E3_testes.txt — Testes 6 e 7.
+
+
+
+6. adicionar_item(inventario, item)
+
+O que faz: Adiciona um item ao inventário, respeitando o limite de cinco itens.
+
+Recebe: A lista do inventário e o nome do item.
+
+Retorna: True ou False junto com uma mensagem.
+
+Alterações: Adiciona o item somente quando a coleta é válida.
+
+Caso 1: Adicionei "Chave" ao inventário vazio e retornou True.
+
+Caso 2: Tentei adicionar apenas espaços e retornou False.
+
+Caso 3: Tentei adicionar "Bateria" com o inventário cheio e retornou False.
+
+Resultado: Os três casos foram aprovados.
+
+Referência: E3_testes.txt — Testes 6 e 13.
+
+
+
+7. executar_diagnostico(energia, integridade, oxigenio)
+
+O que faz: Verifica a situação dos três módulos e conta os alertas.
+
+Recebe: Os valores de energia, integridade e oxigênio.
+
+Retorna: Uma lista com a situação dos módulos e o número de alertas.
+
+Alterações: Não modifica os recursos da partida.
+
+Caso 1: Usei 25, 82 e 70. Retornou 0 alertas.
+
+Caso 2: Usei 10, 63 e 42. Retornou 2 alertas.
+
+Caso 3: Usei 15, 50 e 50. Retornou 0 alertas.
+
+Resultado: Os três casos foram aprovados.
+
+Referência: E3_testes.txt — Testes 10 e 13.
+
+
+
+8. gerar_relatorio(oxigenio, integridade, energia, estados, inventario, turno, turnos_realizados, partida_ativa)
+
+O que faz: Monta um relatório com os recursos e o progresso da partida.
+
+Recebe: Os recursos, os estados dos tripulantes, o inventário, os turnos e a situação da partida.
+
+Retorna: Uma lista de mensagens com as informações do relatório.
+
+Alterações: Não altera os dados da partida.
+
+Caso 1: Com recursos iniciais, deve mostrar os valores iniciais, 0 resgatados e inventário vazio.
+
+Caso 2: Com um tripulante resgatado e uma Chave, deve mostrar 1/4 resgatados e ocupação 1/5.
+
+Caso 3: Com a partida ativa, deve incluir a informação do próximo turno.
+
+Referência: E3_testes.txt — Teste 9.
+
+
+
+9. menu_tripulantes(nomes, estados)
+
+O que faz: Controla as opções de listar, buscar e resgatar tripulantes.
+
+Recebe: A lista de nomes e a lista de estados.
+
+Retorna: 1 quando um resgate válido consome turno ou 0 quando nenhuma ação consome turno.
+
+Alterações: Pode alterar a lista de estados quando um resgate funciona.
+
+Caso 1: Listar os tripulantes e voltar deve retornar 0.
+
+Caso 2: Buscar um nome e voltar deve retornar 0.
+
+Caso 3: Resgatar um tripulante válido deve retornar 1.
+
+Referência: E3_testes.txt — Testes 3, 4 e 9.
+
+
+
+10. inventario_func(inventario)
+
+O que faz: Controla as opções de listar e coletar itens.
+
+Recebe: A lista do inventário.
+
+Retorna: 1 quando uma coleta válida consome turno ou 0 quando nenhuma ação consome turno.
+
+Alterações: Pode adicionar itens ao inventário.
+
+Caso 1: Listar os itens e voltar deve retornar 0.
+
+Caso 2: Cancelar uma coleta deve retornar 0.
+
+Caso 3: Coletar um item válido deve retornar 1.
+
+Referência: E3_testes.txt — Testes 6, 7 e 8.
+
+
+
+11. CONCLUSÃO
+
+Organizei os contratos das funções relacionadas aos tripulantes, inventário, diagnóstico e relatório.
+
+As funções buscar_tripulante, resgatar_tripulante, adicionar_item e executar_diagnostico foram testadas individualmente com três casos cada, e todos passaram.
+
+As outras funções possuem três casos descritos e referências aos testes de funcionamento do jogo. Esses casos podem ser conferidos no E3_testes.txt, sem precisar repetir todas as saídas do terminal.
+
+Referência geral: processo/E3_testes.txt.
