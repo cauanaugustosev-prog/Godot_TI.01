@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://b2ujtn12cxjwe"]
 
 [ext_resource type="Script" uid="uid://b4uiuo52vdele" path="res://Scripts/game_over.gd" id="1_bfd3y"]
+[ext_resource type="Texture2D" uid="uid://v7pdrbrw8e67" path="res://Objects/art.png" id="2_lgvuh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lgvuh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7db1u"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jeijn"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [node name="Game Over" type="Control" unique_id=237931628]
 layout_mode = 3
@@ -11,40 +20,46 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bfd3y")
 
-[node name="Panel" type="Panel" parent="." unique_id=1024457909]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1832120206]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0020001
-anchor_bottom = 1.003
-offset_right = -0.30407715
-offset_bottom = 0.05596924
-
-[node name="Label" type="Label" parent="." unique_id=1506960858]
-self_modulate = Color(0.5447426, 0.2596156, 9.62615e-08, 1)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -149.0
-offset_right = 149.0
-offset_bottom = 76.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 55
-text = "Game Over"
-horizontal_alignment = 1
+grow_vertical = 2
+texture = ExtResource("2_lgvuh")
+expand_mode = 1
 
-[node name="Button" type="Button" parent="." unique_id=1708122308]
+[node name="Label" type="Label" parent="." unique_id=768687561]
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 280.0
-offset_top = 449.0
-offset_right = -240.0
-offset_bottom = -50.0
+anchor_bottom = 0.19100001
+offset_bottom = -42.768013
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.12941177, 0.3019608, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 90
+text = "Game Over"
+
+[node name="Button2" type="Button" parent="." unique_id=1205006673]
+custom_maximum_size = Vector2(600, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.883
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.184021
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lgvuh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7db1u")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jeijn")
 text = "Back to menu"
 
-[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="Button2" to="." method="_on_button_2_button_down"]
