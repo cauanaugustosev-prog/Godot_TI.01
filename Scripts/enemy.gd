@@ -1,7 +1,10 @@
+
 extends AnimatableBody3D
 var life:int = 1
 var morrendo: bool = false
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
+@export var ScoreValue: int
+
 
 func _on_timer_shoot_timeout() -> void:
 	if morrendo:
@@ -10,6 +13,7 @@ func _on_timer_shoot_timeout() -> void:
 	add_child(EnemyShoot)
 	EnemyShoot.top_level = true
 	EnemyShoot.global_position = $Fire.global_position
+	$TimerShoot.wait_time = 4
 
 	pass # Replace with function body.
 
@@ -25,13 +29,15 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			pass
 	pass # Replace with function body.
 
+
 func morrer() -> void:
-	print("COMEÇOU A MORTE")
 	morrendo = true
+	GlobalScript.DieMonster += 1
+	Score.score += ScoreValue
+	GlobalScript.signal_func.emit()
 	$Smoke.restart()
-	$Animation.play("Dead")
 
 	await $Animation.animation_finished
-	print("TERMINOU A MORTE")
 	queue_free()
 	
+	pass
