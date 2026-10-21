@@ -4,6 +4,9 @@ var life:int = 1
 var morrendo: bool = false
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
 @export var ScoreValue: int
+func _ready() -> void:
+	var animation = $Animation
+	animation.play("Entrada")
 
 
 func _on_timer_shoot_timeout() -> void:
@@ -13,7 +16,7 @@ func _on_timer_shoot_timeout() -> void:
 	add_child(EnemyShoot)
 	EnemyShoot.top_level = true
 	EnemyShoot.global_position = $Fire.global_position
-	$TimerShoot.wait_time = 4
+	$TimerShoot.wait_time = 6
 
 	pass # Replace with function body.
 
@@ -32,11 +35,12 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 
 func morrer() -> void:
 	morrendo = true
+	var animator = $Animation
+	animator.play("Dead")
 	GlobalScript.DieMonster += 1
 	Score.score += ScoreValue
 	GlobalScript.signal_func.emit()
 	$Smoke.restart()
-
 	await $Animation.animation_finished
 	queue_free()
 	

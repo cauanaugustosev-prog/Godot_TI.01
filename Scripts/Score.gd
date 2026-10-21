@@ -9,5 +9,5 @@ func _process(delta: float) -> void:
 
 func changepoint():
 	oldvalue = score
-	var LebalPoints = $"CanvasLayer/panel R/points"
-	LebalPoints.text = "Points: " + str(score)
+	#var LebalPoints = $"CanvasLayer/panel R/points"
+	#LebalPoints.text = "Points: " + str(score)

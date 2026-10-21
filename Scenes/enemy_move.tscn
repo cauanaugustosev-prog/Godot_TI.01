@@ -6,4 +6,7 @@
 
 [node name="Enemy" parent="." unique_id=1187248273 instance=ExtResource("1_jlpx1")]
 
+[node name="TimerShoot" parent="Enemy" index="5" unique_id=167185314]
+wait_time = 4.0
+
 [editable path="Enemy"]
