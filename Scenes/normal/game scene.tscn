@@ -5,11 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/enemy_move.tscn" id="5_rt4ng"]
 [ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
 [ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
+[ext_resource type="PackedScene" uid="uid://yexcmosvk0ui" path="res://Objects/Enemys/maige/maige.tscn" id="6_rt4ng"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g4v7s"]
 
+[sub_resource type="Environment" id="Environment_yefc4"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_bdrw4"]
-size = Vector3(1, 29.04834, 40.31079)
+size = Vector3(1, 39.44763, 40.31079)
 
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_g4v7s"]
 
@@ -26,30 +29,22 @@ light_indirect_energy = 0.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="LightmapProbe" unique_id=76704406]
 camera_attributes = SubResource("CameraAttributesPractical_g4v7s")
 
-[node name="Player scene" parent="LightmapProbe" unique_id=2106543902 instance=ExtResource("1_adyvh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, -30.65213, -19.396446)
-
 [node name="Camera3D" parent="." unique_id=1733883479 instance=ExtResource("2_cqi46")]
-transform = Transform3D(1, 0, 0, 0, 0.8475213, -0.5307614, 0, 0.5307614, 0.8475213, 2.891388, 2.0700197, -11.55728)
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 2.891388, -0.2468996, -11.55728)
+environment = SubResource("Environment_yefc4")
 fov = 76.0
 far = 4000.0
-
-[node name="Node3D" type="Node3D" parent="." unique_id=1397437740]
-transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -8.059794, 12.24276, 0)
-
-[node name="CanerioFinalizadoUntitled" type="MeshInstance3D" parent="Node3D" unique_id=835543591]
-transform = Transform3D(-4.3711392e-08, 8.7422784e-08, -1, 1, 4.3711392e-08, -4.3711392e-08, 4.3711392e-08, -1, -8.7422784e-08, 1.00856, 1.1412655, -2.7216578)
 
 [node name="Spawner" type="Node3D" parent="." unique_id=219604992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.874157, -0.670311)
 
 [node name="Spawner" type="Marker3D" parent="Spawner" unique_id=770452788]
-transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -2.0371525, 15.265999, -18.996)
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -10.128355, 14.538837, -18.996)
 script = ExtResource("5_v8x24")
-max_inimigos = 3
+max_inimigos = 6
 listEasy = Array[PackedScene]([ExtResource("5_rt4ng")])
 listMid = Array[PackedScene]([ExtResource("5_rt4ng")])
-listHard = Array[PackedScene]([ExtResource("5_rt4ng")])
+listHard = Array[PackedScene]([ExtResource("6_rt4ng")])
 
 [node name="Timer" type="Timer" parent="Spawner/Spawner" unique_id=563171957]
 wait_time = 5.0
@@ -58,11 +53,11 @@ autostart = true
 [node name="Walls" type="Node3D" parent="." unique_id=911107090]
 
 [node name="wall" type="StaticBody3D" parent="Walls" unique_id=61793888]
-collision_layer = 28
-collision_mask = 28
+collision_layer = 8
+collision_mask = 9
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall" unique_id=1387453397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6086264, 14.02417, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.005486, 10.606567, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall3" type="StaticBody3D" parent="Walls" unique_id=2072396744]
@@ -71,7 +66,7 @@ collision_layer = 28
 collision_mask = 158
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall3" unique_id=1551864906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.532709, 14.02417, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.532709, 12.242126, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/wall3/CollisionShape3D" unique_id=1967005108]
@@ -83,7 +78,7 @@ collision_layer = 28
 collision_mask = 28
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall2" unique_id=432383356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.02417, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.297944, 14.02417, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall4" type="StaticBody3D" parent="Walls" unique_id=44083331]
@@ -105,6 +100,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.93)
 
 [node name="Map3" parent="Mapa2_0" index="4" unique_id=808702717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)
+
+[node name="Player scene" parent="." unique_id=2106543902 instance=ExtResource("1_adyvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
+
+[node name="maige" parent="." unique_id=1494616798 instance=ExtResource("6_rt4ng")]
+transform = Transform3D(-1.1313343e-08, -4.2221956e-08, -1.0000001, -0.96592593, 0.25881904, 0, 0.2588191, 0.9659257, -4.3711392e-08, 2.4619174, 21.351563, -19.841305)
 
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]
 

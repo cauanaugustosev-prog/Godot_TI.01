@@ -1,0 +1,380 @@
+[gd_scene format=3 uid="uid://brlg5rxrmynqn"]
+
+[ext_resource type="Script" uid="uid://cxjru68rsjfw8" path="res://Objects/Enemys/maige/maige_attack.gd" id="1_ir3ce"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5hix"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+emission_enabled = true
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fyc0v"]
+radius = 0.9512842
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.96007985
+
+[sub_resource type="Animation" id="Animation_t0b48"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("particles for animation/MeshInstance3D5:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("particles for animation/MeshInstance3D5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.470365, 0.1287942, 0.91815233)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("particles for animation/MeshInstance3D2:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("particles for animation/MeshInstance3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.8809285, -0.37402344, 0.74302244)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("particles for animation/MeshInstance3D3:transparency")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("particles for animation/MeshInstance3D3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.470365, -0.37402344, 1.9181523)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("particles for animation/MeshInstance3D6:transparency")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("particles for animation/MeshInstance3D6:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.470365, 0.62597656, -2.0818477)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("particles for animation/MeshInstance3D4:transparency")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("particles for animation/MeshInstance3D4:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.52963495, -0.37402344, -2.0818477)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area3D/CollisionShape3D:disabled")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ir3ce"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("particles for animation/MeshInstance3D5:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0, 0, -0.034833334, 0.16666669, 0, 0, 1, -0.13166668, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0.0009999999, 0.33333334, 1)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("particles for animation/MeshInstance3D5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.75, 0.94),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.470365, 0.1287942, 0.91815233), Vector3(0.52564955, 0.12879395, 0.5271957), Vector3(0.32652164, 0.12879395, -0.1173324)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("particles for animation/MeshInstance3D2:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3, 0.66, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("particles for animation/MeshInstance3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.46, 0.85, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.8809285, -0.37402344, 0.74302244), Vector3(0.17051435, -0.37402344, 0.7449951), Vector3(-0.27668357, -0.37402344, -0.024495542)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("particles for animation/MeshInstance3D3:transparency")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.58, 0.82, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("particles for animation/MeshInstance3D3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.59, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.470365, -0.37402344, 1.9181523), Vector3(-0.25847363, -0.37402344, -0.1087594)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("particles for animation/MeshInstance3D6:transparency")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.23, 0.49, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("particles for animation/MeshInstance3D6:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.4, 0.64, 0.85, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.470365, 0.62597656, -2.0818477), Vector3(-0.9652289, 0.35098064, 0.5042033), Vector3(-0.0035630465, 0.35098064, 0.38662028), Vector3(-0.0035630465, 0.05432427, 0.2400558)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("particles for animation/MeshInstance3D4:transparency")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.15, 0.35, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("particles for animation/MeshInstance3D4:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.24, 0.47, 0.77, 0.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.52963495, -0.37402344, -2.0818477), Vector3(-0.31709933, 0.11157954, -1.4262155), Vector3(-0.96317065, 0.11157954, -0.26174134), Vector3(-0.034992933, 0.11157954, -0.2617414)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Area3D/CollisionShape3D:disabled")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t0b48"]
+_data = {
+&"RESET": SubResource("Animation_t0b48"),
+&"start": SubResource("Animation_ir3ce")
+}
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.21191406, 0.25195313, 0.21777344)
+
+[node name="maige attack" type="RigidBody3D" unique_id=1810802481]
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+gravity_scale = 0.0
+script = ExtResource("1_ir3ce")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=282521171]
+material_override = SubResource("StandardMaterial3D_v5hix")
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=889651206 groups=["enemy shoot"]]
+collision_layer = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=616617750 groups=["enemy shoot"]]
+shape = SubResource("SphereShape3D_fyc0v")
+disabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1055081477]
+shape = SubResource("SphereShape3D_g4v7s")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=280517482]
+libraries/ = SubResource("AnimationLibrary_t0b48")
+autoplay = &"start"
+
+[node name="return" type="Timer" parent="." unique_id=1153308191]
+wait_time = 4.0
+
+[node name="particles for animation" type="Node3D" parent="." unique_id=1457122748]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="particles for animation" unique_id=1467308526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8809285, -0.37402344, 0.74302244)
+transparency = 1.0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="particles for animation" unique_id=1428208959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.470365, -0.37402344, 1.9181523)
+transparency = 1.0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="particles for animation" unique_id=1087126118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.470365, 0.62597656, -2.0818477)
+transparency = 1.0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="particles for animation" unique_id=1476952572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52963495, -0.37402344, -2.0818477)
+transparency = 1.0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="particles for animation" unique_id=165326014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.470365, 0.1287942, 0.91815233)
+transparency = 1.0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[connection signal="timeout" from="return" to="." method="_on_return_timeout"]

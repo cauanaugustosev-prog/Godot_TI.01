@@ -1,5 +1,5 @@
 extends CharacterBody3D
-@export var SPEED = 5.0 #oque foi, só faz andar para frente no y
+var SPEED = 25.0 #oque foi, só faz andar para frente no y
 
 var direction = Vector3.UP
 var timelive = 6

@@ -12,7 +12,6 @@ func _process(delta: float) -> void:
 	if timelive < 0:
 		$".".queue_free()
 func _physics_process(delta: float) -> void:
-	top_level = true
 	velocity = direction * SPEED 
 	move_and_slide()
 

@@ -15,7 +15,6 @@ listHard = Array[PackedScene]([ExtResource("2_nq4ot")])
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=563171957]
 wait_time = 5.0
-autostart = true
 
 [node name="enemys" type="Node3D" parent="." unique_id=694855356]
 

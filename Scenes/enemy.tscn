@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_afpow"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qy1ch"]
-radius = 0.84228516
+radius = 1.6337891
+height = 3.2675781
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3r8q"]
 vertex_color_use_as_albedo = true
@@ -120,7 +121,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ncmkc")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ufl0"]
-radius = 0.65478516
+radius = 2.020996
 height = 5.2278366
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nd0ps"]
@@ -403,7 +404,7 @@ _data = {
 transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 0)
 visible = false
 collision_layer = 4
-collision_mask = 12
+collision_mask = 2
 script = ExtResource("1_1f0kj")
 ScoreValue = 10
 
@@ -433,7 +434,7 @@ mesh = SubResource("ArrayMesh_86o7g")
 [node name="Area3D" type="Area3D" parent="." unique_id=1046256579 groups=["enemy"]]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -3.3981056e-09, -0.0777396)
 collision_layer = 4
-collision_mask = 12
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1599350984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058872223, 0.016045073)

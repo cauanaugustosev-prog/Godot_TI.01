@@ -17,6 +17,7 @@ func _on_timer_shoot_timeout() -> void:
 	EnemyShoot.top_level = true
 	EnemyShoot.global_position = $Fire.global_position
 	$TimerShoot.wait_time = 6
+	
 
 	pass # Replace with function body.
 
@@ -34,12 +35,12 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 
 
 func morrer() -> void:
-	morrendo = true
+	morrendo = true	
+	GlobalScript.DieMonster -= 1
 	var animator = $Animation
 	animator.play("Dead")
-	GlobalScript.DieMonster += 1
-	Score.score += ScoreValue
-	GlobalScript.signal_func.emit()
+
+	GlobalVars.score += ScoreValue
 	$Smoke.restart()
 	await $Animation.animation_finished
 	queue_free()
