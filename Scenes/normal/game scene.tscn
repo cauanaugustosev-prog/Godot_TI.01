@@ -19,7 +19,7 @@ size = Vector3(1, 29.04834, 40.31079)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.552906, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightmapProbe" unique_id=821592156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.114532)
+transform = Transform3D(1, 0, 0, 0, 0.8009312, -0.59875643, 0, 0.59875643, 0.8009312, 0, 0, 19.114532)
 light_energy = 1.189
 light_indirect_energy = 0.0
 
