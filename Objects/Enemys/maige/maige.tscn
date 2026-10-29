@@ -377,11 +377,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 3.5527137e-15, 1, 0.17617449, 0.657
 [node name="MeshInstance3D" type="MeshInstance3D" parent="maige attack" unique_id=282521171]
 material_override = SubResource("StandardMaterial3D_v5hix")
 transparency = 1.0
+cast_shadow = 0
 mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1303472990]
 libraries/ = SubResource("AnimationLibrary_v5hix")
 autoplay = &"entrace"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=755080092]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1728458887]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.998
+offset_right = 1.0
+offset_bottom = 0.29595947
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=570940087]
+disable_3d = true
+handle_input_locally = false
+size_2d_override = Vector2i(512, 512)
+size_2d_override_stretch = true
+view_count = 3
+render_target_update_mode = 4
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1374906065]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 2.2340002
+anchor_bottom = 1.25
+offset_top = -27.0
+offset_right = 0.19189453
+grow_horizontal = 2
+grow_vertical = 0
+fill_mode = 1
 
 [connection signal="timeout" from="timeforattack" to="." method="_on_timeforattack_timeout"]
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

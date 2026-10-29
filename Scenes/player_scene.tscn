@@ -74,7 +74,6 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgvuh"]
 vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cse3q"]
 resource_name = "Material"

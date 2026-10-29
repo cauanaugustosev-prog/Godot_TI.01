@@ -18,14 +18,14 @@ func _on_timer_timeout() -> void:
 		if GlobalScript.DieMonster <= max_inimigos:
 			GlobalScript.DieMonster += 1		
 			print("type " + str(type))
-			if type == 1 or type == 2 or type == 3:
+			if type <= 3:
 				score_spawn += 3
 				timer.wait_time -= 1
 				what_enemy(1)
-			if type == 4 or type == 5:
+			elif type <= 5:
 				score_spawn += 5
 				what_enemy(2)
-			if type == 6:
+			else:
 				what_enemy(3)
 				score_spawn += 8
 				timer.wait_time += 1
