@@ -31,9 +31,6 @@ func _on_timer_timeout() -> void:
 				timer.wait_time += 1
 	timer.start()
 	
-
-
-	
 	
 		
 func what_enemy(numb: int):
