@@ -12,11 +12,12 @@ bg_color = Color(0.5137255, 0.5372549, 1, 1)
 bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="Animation" id="Animation_nj1t7"]
-length = 0.001
+length = 0.76666665
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../TextureRect/Label:theme_override_colors/font_color")
+tracks/0/path = NodePath("../credits:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -28,19 +29,19 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4xud7"]
 resource_name = "colorisad text"
-length = 9.033334
+length = 2.2
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../TextureRect/Label:theme_override_colors/font_color")
+tracks/0/path = NodePath("../credits:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.02, 6, 9.033334),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(0, 1, 0, 1), Color(0, 0, 1, 1), Color(1, 0, 0, 1)]
+"values": [Color(1, 0, 0, 1), Color(0, 0, 1, 1), Color(0, 1, 0, 1), Color(1, 0.67170715, 0.3472638, 1), Color(0, 0.8311795, 0.5184178, 1), Color(1.6364455e-06, 0.65213484, 0.8106972, 1), Color(0.5495791, 0.2561217, 1, 1), Color(0.7117419, 0.3029487, 0.2289322, 1), Color(0.22327253, 0.52311635, 0.42396814, 1), Color(0.7857957, 0.62587464, 0.3666137, 1), Color(6.160736e-06, 0.8801404, 0.753861, 1), Color(1, 0, 0, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_58wfn"]
@@ -48,6 +49,8 @@ _data = {
 &"RESET": SubResource("Animation_nj1t7"),
 &"colorisad text": SubResource("Animation_4xud7")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
 
 [node name="Control" type="Control" unique_id=209553125]
 layout_mode = 3
@@ -93,4 +96,15 @@ text = "Start"
 libraries/ = SubResource("AnimationLibrary_58wfn")
 autoplay = &"colorisad text"
 
+[node name="credits" type="Button" parent="." unique_id=537522249]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_right = 188.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_57qmd")
+text = "Creditos
+"
+
 [connection signal="button_down" from="TextureRect/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="credits" to="." method="_on_credits_button_down"]

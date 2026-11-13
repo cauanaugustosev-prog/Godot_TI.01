@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://gyxxceij1wvj"]
+
+[ext_resource type="Script" uid="uid://cgai8jr1s7u02" path="res://Scripts/store/store.gd" id="1_xugem"]
+[ext_resource type="Texture2D" uid="uid://cpmuwpt1r1xae" path="res://arts/store/pixil-frame-0.png" id="2_b2qca"]
+[ext_resource type="Texture2D" uid="uid://b721f5kv4r70" path="res://arts/store/pixil-frame-0 (1).png" id="3_bt7q6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+metallic = 0.11
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(10, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4v7s"]
+texture = ExtResource("2_b2qca")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yf5fn"]
+texture = ExtResource("3_bt7q6")
+
+[node name="Store" type="Node3D" unique_id=929035336]
+script = ExtResource("1_xugem")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1430510194]
+material_override = SubResource("StandardMaterial3D_yf5fn")
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Camera3D" type="Camera3D" parent="MeshInstance3D" unique_id=2091586324]
+transform = Transform3D(0.9659259, -0.0025218376, 0.25880677, 0, 0.99995255, 0.009743632, -0.25881907, -0.009411626, 0.96588, 1.6665606, 0.6521758, 3.5770204)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1998488242]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1118310249]
+self_modulate = Color(1, 1, 1, 0.2784314)
+anchors_preset = -1
+anchor_right = 1.001
+anchor_bottom = 0.998
+offset_top = 519.0
+offset_right = -0.15209961
+offset_bottom = 0.29595947
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4v7s")
+
+[node name="Aption1" type="Button" parent="CanvasLayer/Panel" unique_id=498793458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 24.0
+offset_right = -1001.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Aption1" unique_id=273977831]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Better bullets"

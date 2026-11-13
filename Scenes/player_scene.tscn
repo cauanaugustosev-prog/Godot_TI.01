@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_7cibt"]
+[ext_resource type="Script" uid="uid://epfdrbscony5" path="res://Scripts/shooter.gd" id="3_e13mc"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -177,14 +178,14 @@ collision_mask = 20
 priority = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player/Area3D" unique_id=1208246128]
-transform = Transform3D(1, -3.5527137e-15, 0, 0, -4.3711385e-08, -1, 3.5527137e-15, 1, -4.3711392e-08, 0.009233952, 0.15076734, 0.38018882)
+transform = Transform3D(1, -6.24913e-15, 1.2394661e-15, -3.935882e-15, -0.7589737, -0.6511214, 5.009664e-15, 0.6511214, -0.7589737, 0.009233952, 0.15076734, 0.38018882)
 shape = SubResource("CylinderShape3D_qy1ch")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player" unique_id=1868509060]
 libraries/ = SubResource("AnimationLibrary_e13mc")
 
 [node name="Bonbon_final_fixed_size" type="Node3D" parent="player" unique_id=968624110]
-transform = Transform3D(0.5, 1.7763566e-15, -3.5527137e-15, -1.7763566e-15, 0.5, 1.2621773e-29, 3.5527137e-15, 0, 0.5, -0.00092208385, 0.060858905, -2.660227e-09)
+transform = Transform3D(0.4999999, 0, 0, 0, 0.4999999, 0, 0, 0, 0.5, -0.00092208385, 0.060858905, -2.660227e-09)
 
 [node name="Cube" type="MeshInstance3D" parent="player/Bonbon_final_fixed_size" unique_id=1911193826]
 material_override = SubResource("StandardMaterial3D_lgvuh")
@@ -196,13 +197,55 @@ material_override = SubResource("StandardMaterial3D_e13mc")
 mesh = SubResource("ArrayMesh_q0huo")
 script = ExtResource("2_7cibt")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=100301765]
-transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
+[node name="shooter" type="Node3D" parent="player" unique_id=241158109]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.756356, -1.5861428e-08, -0.36286724)
+script = ExtResource("3_e13mc")
+myType = 1
+
+[node name="Timer" type="Timer" parent="player/shooter" unique_id=204323157]
+wait_time = 0.6
+autostart = true
+
+[node name="shooter2" type="Node3D" parent="player" unique_id=829230171]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.8399303, -1.5861435e-08, -0.36286724)
+script = ExtResource("3_e13mc")
+myType = 2
+
+[node name="Timer" type="Timer" parent="player/shooter2" unique_id=1893532889]
+wait_time = 0.6
+autostart = true
+
+[node name="shooter3" type="Node3D" parent="player" unique_id=47254374]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -1.6365819, -1.5861437e-08, -0.36286724)
+script = ExtResource("3_e13mc")
+myType = 3
+
+[node name="Timer" type="Timer" parent="player/shooter3" unique_id=312032660]
+wait_time = 0.6
+autostart = true
+
+[node name="shooter4" type="Node3D" parent="player" unique_id=1021856627]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 1.3410199, -1.5861426e-08, -0.36286724)
+script = ExtResource("3_e13mc")
+myType = 4
+
+[node name="Timer" type="Timer" parent="player/shooter4" unique_id=1927082650]
+wait_time = 0.6
+autostart = true
+
+[node name="RigidBody3D" type="RigidBody3D" parent="player" unique_id=100301765]
 collision_mask = 16
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=779289742]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/RigidBody3D" unique_id=779289742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.964423e-23, 3.121614e-08, 0.71414196)
 shape = SubResource("SphereShape3D_g4v7s")
 
+[node name="Aim" type="Node3D" parent="player" unique_id=1559727347]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -7.170758e-22, -3.7529765e-07, -8.585809)
+
 [connection signal="timeout" from="player/shot time" to="player" method="_on_timer_timeout"]
 [connection signal="area_entered" from="player/Area3D" to="player" method="_on_area_3d_area_entered"]
+[connection signal="timeout" from="player/shooter/Timer" to="player/shooter" method="_on_timer_timeout"]
+[connection signal="timeout" from="player/shooter2/Timer" to="player/shooter2" method="_on_timer_timeout"]
+[connection signal="timeout" from="player/shooter3/Timer" to="player/shooter3" method="_on_timer_timeout"]
+[connection signal="timeout" from="player/shooter4/Timer" to="player/shooter4" method="_on_timer_timeout"]

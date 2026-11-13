@@ -121,8 +121,8 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ncmkc")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ufl0"]
-radius = 2.020996
-height = 5.2278366
+radius = 1.4921875
+height = 3.9142113
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nd0ps"]
 emission_shape = 1
@@ -305,6 +305,42 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EnemyVersion1:transparency")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Helice:transparency")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CAT2:transparency")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.23333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
 
 [sub_resource type="Animation" id="Animation_rt4ng"]
 length = 4.4
@@ -392,6 +428,42 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EnemyVersion1:transparency")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.38, 2.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Helice:transparency")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CAT2:transparency")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_afpow"]
 _data = {
@@ -400,11 +472,12 @@ _data = {
 &"RESET": SubResource("Animation_rt4ng")
 }
 
-[node name="Enemy" type="AnimatableBody3D" unique_id=1187248273]
-transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 0)
-visible = false
+[node name="Enemy" type="RigidBody3D" unique_id=994715128]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 collision_layer = 4
-collision_mask = 2
+collision_mask = 4
+axis_lock_linear_y = true
+axis_lock_linear_z = true
 script = ExtResource("1_1f0kj")
 ScoreValue = 10
 
@@ -413,22 +486,25 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -
 shape = SubResource("CapsuleShape3D_qy1ch")
 
 [node name="EnemyVersion1" type="MeshInstance3D" parent="." unique_id=631592828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025194168, 0.41226673, -1.8020751e-08)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.025194168, 0.41226673, -1.8020751e-08)
 visible = false
 material_override = SubResource("StandardMaterial3D_j3r8q")
+transparency = 1.0
 mesh = SubResource("ArrayMesh_niogr")
 
 [node name="Helice" type="MeshInstance3D" parent="." unique_id=77668991]
-transform = Transform3D(1, 0, 0, 0, 1, 1.3909066e-08, 0, -1.3909066e-08, 1, 0.03038907, 0.020503119, 2.3806531)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 6.954533e-09, 0, -6.954533e-09, 0.5, 0.03038907, 0.020503063, 1.104218)
 visible = false
 material_override = SubResource("StandardMaterial3D_hbvi8")
+transparency = 1.0
 mesh = SubResource("ArrayMesh_sjmaw")
 script = ExtResource("2_afpow")
 
 [node name="CAT2" type="MeshInstance3D" parent="." unique_id=105867604]
-transform = Transform3D(1, 0, 0, 0, 0.999032, 0.043989327, 0, -0.043989327, 0.999032, 0.022596598, 1.2513832, 0.1796377)
+transform = Transform3D(0.5, 0, 0, 0, 0.499516, 0.021994662, 0, -0.021994662, 0.499516, 0.022596598, 0.8445054, 0.17963773)
 visible = false
 material_override = SubResource("StandardMaterial3D_gykph")
+transparency = 1.0
 mesh = SubResource("ArrayMesh_86o7g")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1046256579 groups=["enemy"]]
@@ -437,7 +513,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1599350984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058872223, 0.016045073)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7156849, 0.016045073)
 shape = SubResource("CapsuleShape3D_2ufl0")
 disabled = true
 
@@ -460,7 +536,7 @@ autoplay = &"Entrada"
 script = ExtResource("2_1f0kj")
 
 [node name="Fire" type="Marker3D" parent="." unique_id=1913085360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021897972, 1.2699218, 1.5925312)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021897972, 0.27322808, 0.76006067)
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]
