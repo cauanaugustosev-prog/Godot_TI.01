@@ -6,6 +6,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
 vertex_color_use_as_albedo = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlljx"]
 
@@ -43,6 +44,7 @@ shadow_mesh = SubResource("ArrayMesh_gt11q")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
 vertex_color_use_as_albedo = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3y3vo"]
 
@@ -78,6 +80,195 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_o6mkb")
 
+[sub_resource type="Animation" id="Animation_k4f3d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Mago/Cylinder:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Mago/Cylinder_001:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Mago/Cylinder:material_overlay")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Mago/Cylinder:material_overlay:emission")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Mago/Cylinder_001:material_overlay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Mago/Cylinder_001:material_overlay:emission")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Mago/Cylinder_001:material_overlay:emission_enabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgvuh"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vi3sj"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_i6vk7"]
+resource_name = "hit"
+length = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Mago/Cylinder:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Mago/Cylinder_001:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Mago/Cylinder:material_overlay")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.009936939, 0.016625263, 0.024077967, 0.073953755),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [null, null, SubResource("StandardMaterial3D_lgvuh"), null]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Mago/Cylinder:material_overlay:emission")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.024077967),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Mago/Cylinder_001:material_overlay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.024460157, 0.07376266),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_vi3sj"), null]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Mago/Cylinder_001:material_overlay:emission")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.024460157),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Mago/Cylinder_001:material_overlay:emission_enabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.016625263, 0.024269063, 0.07357157),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r6xba"]
+_data = {
+&"RESET": SubResource("Animation_k4f3d"),
+&"hit": SubResource("Animation_i6vk7")
+}
+
 [sub_resource type="Animation" id="Animation_usruj"]
 length = 0.001
 tracks/0/type = "value"
@@ -103,6 +294,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, -0.16936326, -0.169662)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lef:enabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig:enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_tgrf3"]
@@ -134,10 +349,39 @@ tracks/1/keys = {
 "values": [Vector3(0, -0.16936326, -0.169662), Vector3(0, 0, 0), Vector3(0, 0.182899, 0), Vector3(0, 0, 0), Vector3(0, -0.2602961, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_1w3vh"]
+resource_name = "recur"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lef:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.94),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_k4f3d"]
 _data = {
 &"RESET": SubResource("Animation_usruj"),
-&"idle": SubResource("Animation_tgrf3")
+&"idle": SubResource("Animation_tgrf3"),
+&"recur": SubResource("Animation_1w3vh")
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
@@ -205,6 +449,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_vi3sj"]
 resource_name = "entrace"
@@ -252,10 +508,22 @@ tracks/3/path = NodePath("Area3D/CollisionShape3D:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.03, 1.39),
+"times": PackedFloat32Array(0, 1.39),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 1), Vector3(1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_p41i7"]
@@ -280,10 +548,10 @@ tracks/1/path = NodePath("Area3D/CollisionShape3D:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.01, 0.08),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false, true]
+"values": [true]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -317,6 +585,47 @@ _data = {
 &"out": SubResource("Animation_p41i7")
 }
 
+[sub_resource type="Animation" id="Animation_r6xba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/ProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ult1j"]
+resource_name = "random"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/ProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.9666667, 1.5, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1w3vh"]
+_data = {
+&"RESET": SubResource("Animation_r6xba"),
+&"random": SubResource("Animation_ult1j")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g4v7s"]
+viewport_path = NodePath("SubViewport")
+
 [node name="maige" type="RigidBody3D" unique_id=1494616798]
 transform = Transform3D(-1.1313343e-08, -4.2221956e-08, -1.0000001, -0.96592593, 0.25881904, 0, 0.2588191, 0.9659257, -4.3711392e-08, 0, 0, 0)
 axis_lock_linear_y = true
@@ -339,6 +648,10 @@ material_override = SubResource("StandardMaterial3D_57qmd")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_viibf")
 
+[node name="hitanimator" type="AnimationPlayer" parent="Mago" unique_id=1876991667]
+root_node = NodePath("../../AnimationPlayer2")
+libraries/ = SubResource("AnimationLibrary_r6xba")
+
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=701099443]
 libraries/ = SubResource("AnimationLibrary_k4f3d")
 autoplay = &"idle"
@@ -353,7 +666,7 @@ collision_mask = 12
 collide_with_areas = true
 
 [node name="timeforattack" type="Timer" parent="." unique_id=932634776]
-wait_time = 7.0
+wait_time = 6.5
 autostart = true
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1130678092]
@@ -384,33 +697,27 @@ mesh = SubResource("SphereMesh_g4v7s")
 libraries/ = SubResource("AnimationLibrary_v5hix")
 autoplay = &"entrace"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=755080092]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1042120137]
+transparent_bg = true
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1728458887]
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=1788715227]
+self_modulate = Color(5.198121e-06, 0.58594084, 0.7694036, 1)
 anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.998
-offset_right = 1.0
-offset_bottom = 0.29595947
-
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=570940087]
-disable_3d = true
-handle_input_locally = false
-size_2d_override = Vector2i(512, 512)
-size_2d_override_stretch = true
-view_count = 3
-render_target_update_mode = 4
-
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1374906065]
-anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 2.2340002
-anchor_bottom = 1.25
-offset_top = -27.0
-offset_right = 0.19189453
+anchor_bottom = 0.179
+offset_bottom = -61.992004
 grow_horizontal = 2
-grow_vertical = 0
-fill_mode = 1
+show_percentage = false
+
+[node name="bar" type="AnimationPlayer" parent="SubViewport/ProgressBar" unique_id=313037368]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_1w3vh")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1202408423]
+transform = Transform3D(0, -8.940697e-08, -1, 0, 1, -8.940697e-08, 0, -3.9081024e-15, -4.371139e-08, -0.80799896, 0.84820974, -2.6671902e-08)
+texture = SubResource("ViewportTexture_g4v7s")
+
+[node name="back to scene" type="Timer" parent="." unique_id=1899825231]
 
 [connection signal="timeout" from="timeforattack" to="." method="_on_timeforattack_timeout"]
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

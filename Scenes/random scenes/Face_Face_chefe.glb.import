@@ -3,16 +3,17 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cf7bwvdedx4g8"
-valid=false
+uid="uid://pae2qk2nj1le"
+path="res://.godot/imported/Face_Face_chefe.glb-c42bea96d4f9b15988f39d7f8fd8d3fd.scn"
 
 [deps]
 
-source_file="res://3D models/cecnario blacagem teste Untitled.blend"
+source_file="res://Scenes/random scenes/Face_Face_chefe.glb"
+dest_files=["res://.godot/imported/Face_Face_chefe.glb-c42bea96d4f9b15988f39d7f8fd8d3fd.scn"]
 
 [params]
 
-nodes/root_type="Node3D"
+nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
@@ -39,24 +40,6 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-blender/nodes/visible=0
-blender/nodes/active_collection_only=false
-blender/nodes/punctual_lights=true
-blender/nodes/cameras=true
-blender/nodes/custom_properties=true
-blender/nodes/modifiers=1
-blender/meshes/vertex_colors=1
-blender/meshes/uvs=true
-blender/meshes/normals=true
-blender/meshes/export_geometry_nodes_instances=false
-blender/meshes/gpu_instances=false
-blender/meshes/tangents=true
-blender/meshes/skins=2
-blender/meshes/export_bones_deforming_mesh_only=false
-blender/materials/unpack_enabled=true
-blender/materials/export_materials=1
-blender/animation/limit_playback=true
-blender/animation/always_sample=true
-blender/animation/group_tracks=true
 gltf/naming_version=2
+gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

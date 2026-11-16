@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brlg5rxrmynqn"]
 
-[ext_resource type="Script" uid="uid://cxjru68rsjfw8" path="res://Objects/Enemys/maige/maige_attack.gd" id="1_ir3ce"]
+[ext_resource type="Script" uid="uid://cxjru68rsjfw8" path="res://Scripts/maige/maige_attack.gd" id="1_ir3ce"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5hix"]
 albedo_color = Color(0, 0, 0, 1)
@@ -348,7 +348,7 @@ libraries/ = SubResource("AnimationLibrary_t0b48")
 autoplay = &"start"
 
 [node name="return" type="Timer" parent="." unique_id=1153308191]
-wait_time = 4.0
+wait_time = 6.0
 
 [node name="particles for animation" type="Node3D" parent="." unique_id=1457122748]
 
@@ -377,4 +377,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.470365, 0.1287942, 0.91815
 transparency = 1.0
 mesh = SubResource("BoxMesh_g4v7s")
 
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="timeout" from="return" to="." method="_on_return_timeout"]

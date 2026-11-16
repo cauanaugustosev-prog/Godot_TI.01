@@ -1,6 +1,5 @@
-
-extends AnimatableBody3D
-var life:int = 1
+extends RigidBody3D
+var life:int = int(3 * GlobalVars.dificuty)
 var morrendo: bool = false
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
 @export var ScoreValue: int
@@ -26,8 +25,8 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		return
 	if area.is_in_group("shot"):
 		area.queue_free() # remove o tiro
-		life = life + 1
-		if life > 3:
+		life -= 1
+		if life <= 0:
 			morrer() 
 			
 			pass

@@ -1,8 +1,8 @@
-extends CharacterBody3D
-var SPEED = 25.0 #oque foi, só faz andar para frente no y
+extends RigidBody3D
+var SPEED = 35.0 #oque foi, só faz andar para frente no y
 
-var direction = Vector3.UP
-var timelive = 6
+@export var direction = Vector3.UP
+var timelive = 3
 
 
 
@@ -13,5 +13,5 @@ func _process(delta: float) -> void:
 		$".".queue_free()
 func _physics_process(delta: float) -> void:
 	top_level = true
-	velocity = direction * SPEED 
-	move_and_slide()
+	linear_velocity = direction * SPEED 
+	

@@ -1,5 +1,5 @@
 extends Node
 
 var DieMonster:int = 0
-
-signal signal_func
+var player_position: Vector3
+var TimerMinTimeWait = 1
