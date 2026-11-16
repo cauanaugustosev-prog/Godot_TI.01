@@ -1,7 +1,7 @@
 extends RigidBody3D
 var direction = 0
 var attacking = false
-var lives = 7
+var lives = 700000000000000000
 var attackpreload = preload("res://Objects/Enemys/maige/maige_attack.tscn")
 @onready var wait = $wait
 @onready var timeattack = $timeforattack
