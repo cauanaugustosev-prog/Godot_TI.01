@@ -2,10 +2,10 @@ extends Node3D
 var opAValue = 100
 var opDValue = 100
 func _ready() -> void:
-	GlobalVars.money += int(GlobalVars.score % 10)
+	GlobalVars.money += int(GlobalVars.score)
 	updateStore()
 	update()
-
+	GlobalVars.score = 0
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -17,6 +17,7 @@ func _process(delta: float) -> void:
 		opC()
 	if Input.is_action_pressed("D"):
 		opD()
+	updateStore()
 	
 	
 func opA():
@@ -96,5 +97,7 @@ func _on_option_4_button_down() -> void:
 
 func _on_return_game_button_down() -> void:
 	print(GlobalVars.dificuty)
+	$CanvasLayer/FadeIn/AnimationPlayer.play("fade out")
+	await $CanvasLayer/FadeIn/AnimationPlayer.animation_finished
 	get_tree().change_scene_to_file("res://Scenes/normal/game scene.tscn")
 	pass # Replace with function body.

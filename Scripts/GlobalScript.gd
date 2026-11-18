@@ -2,4 +2,4 @@ extends Node
 
 var DieMonster:int = 0
 var player_position: Vector3
-var TimerMinTimeWait = 1
+var TimerMinTimeWait = 3 #3

@@ -3,6 +3,16 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GlobalVars.dificuty = 1
+	GlobalVars.score = 0
+	GlobalVars.limitlives = 3
+	GlobalVars.howManyShooters = 0
+	GlobalVars.lives = 3
+	GlobalVars.LockAim = false
+	GlobalVars.money = 0
+	GlobalVars.shootersWaitTime = 0.6
+	GlobalVars.livesbuy = 0
+	GlobalScript.TimerMinTimeWait = 3
 	pass # Replace with function body.
 
 

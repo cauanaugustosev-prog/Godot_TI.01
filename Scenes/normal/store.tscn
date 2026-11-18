@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cpmuwpt1r1xae" path="res://arts/store/pixil-frame-0.png" id="2_b2qca"]
 [ext_resource type="Texture2D" uid="uid://b721f5kv4r70" path="res://arts/store/pixil-frame-0 (1).png" id="3_bt7q6"]
 [ext_resource type="PackedScene" uid="uid://cc4er5el6vvbb" path="res://Scenes/random scenes/store_map.tscn" id="4_b2qca"]
+[ext_resource type="Texture2D" uid="uid://cpc0sypahekx5" path="res://arts/store/fade in.png" id="4_bt7q6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4v7s"]
 texture = ExtResource("2_b2qca")
@@ -18,6 +19,60 @@ modulate_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bt7q6"]
 texture = ExtResource("3_bt7q6")
 modulate_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+
+[sub_resource type="Animation" id="Animation_ke5la"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_x7lnn"]
+resource_name = "fade in"
+length = 1.4666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.93333334, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bt7q6"]
+resource_name = "fade out"
+length = 2.0032847
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3573427),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wuwbh"]
+_data = {
+&"RESET": SubResource("Animation_ke5la"),
+&"fade in": SubResource("Animation_x7lnn"),
+&"fade out": SubResource("Animation_bt7q6")
+}
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -249,6 +304,16 @@ offset_right = -972.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Retornar ao jogo"
+
+[node name="FadeIn" type="Sprite2D" parent="CanvasLayer" unique_id=1526487704]
+position = Vector2(188, 149)
+rotation = 3.1415925
+scale = Vector2(-19437.553, -109.40853)
+texture = ExtResource("4_bt7q6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/FadeIn" unique_id=1925151301]
+libraries/ = SubResource("AnimationLibrary_wuwbh")
+autoplay = &"fade in"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1371554419]
 environment = SubResource("Environment_g4v7s")

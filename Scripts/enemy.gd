@@ -26,6 +26,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("shot"):
 		area.queue_free() # remove o tiro
 		life -= 1
+		$huts.play("hurt")
 		if life <= 0:
 			morrer() 
 			

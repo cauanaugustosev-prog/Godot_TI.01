@@ -59,7 +59,7 @@ func _on_timeforattack_timeout() -> void:
 func _on_wait_timeout() -> void:
 	attacking = false
 	wait.stop()
-	timeattack.wait_time = 8
+	timeattack.wait_time = 9
 	timeattack.start()
 	var rand = [1,-1]
 	direction = rand.pick_random()

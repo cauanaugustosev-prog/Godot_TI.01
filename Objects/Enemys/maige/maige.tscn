@@ -628,8 +628,12 @@ viewport_path = NodePath("SubViewport")
 
 [node name="maige" type="RigidBody3D" unique_id=1494616798]
 transform = Transform3D(-1.1313343e-08, -4.2221956e-08, -1.0000001, -0.96592593, 0.25881904, 0, 0.2588191, 0.9659257, -4.3711392e-08, 0, 0, 0)
-axis_lock_linear_y = true
 axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 0.001
+gravity_scale = 0.0
 script = ExtResource("1_vi3sj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1503958150]
@@ -666,7 +670,7 @@ collision_mask = 12
 collide_with_areas = true
 
 [node name="timeforattack" type="Timer" parent="." unique_id=932634776]
-wait_time = 6.5
+wait_time = 7.2
 autostart = true
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1130678092]

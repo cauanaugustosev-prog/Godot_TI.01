@@ -5,9 +5,6 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 radius = 0.2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(0.17019653, 0.18261719, 0.71429443)
-
 [sub_resource type="Animation" id="Animation_mbgdf"]
 length = 0.001
 tracks/0/type = "value"
@@ -136,11 +133,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lp1vu")
 
-[node name="Enemy Shoot" type="CharacterBody3D" unique_id=2139363547 groups=["enemy shoot"]]
+[node name="Enemy Shoot" type="Node3D" unique_id=832144920 groups=["enemy shoot"]]
 transform = Transform3D(1, -1.7484555e-07, -1.6530385e-14, -3.907985e-14, -3.2782555e-07, 1, -1.7484552e-07, -1, -3.2782555e-07, 0, 0, 0)
-collision_layer = 16
-slide_on_ceiling = false
-platform_on_leave = 2
 script = ExtResource("1_lp1vu")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=147040297 groups=["enemy shoot"]]
@@ -151,11 +145,6 @@ collision_mask = 17
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1379220171 groups=["enemy shoot"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7740931e-08, 4.507745e-08, -0.15865964)
 shape = SubResource("SphereShape3D_g4v7s")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734097320 groups=["enemy shoot"]]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.012736976, 0.09086436, 0.0058338344)
-shape = SubResource("BoxShape3D_g4v7s")
-disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505891498 groups=["enemy shoot"]]
 libraries/ = SubResource("AnimationLibrary_vo12h")
