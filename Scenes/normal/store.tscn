@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgai8jr1s7u02" path="res://Scripts/store/store.gd" id="1_xugem"]
 [ext_resource type="Texture2D" uid="uid://cpmuwpt1r1xae" path="res://arts/store/pixil-frame-0.png" id="2_b2qca"]
+[ext_resource type="PackedScene" uid="uid://bye60ym3oj5ew" path="res://Scenes/normal/game scene.tscn" id="2_ke5la"]
 [ext_resource type="Texture2D" uid="uid://b721f5kv4r70" path="res://arts/store/pixil-frame-0 (1).png" id="3_bt7q6"]
 [ext_resource type="PackedScene" uid="uid://cc4er5el6vvbb" path="res://Scenes/random scenes/store_map.tscn" id="4_b2qca"]
 [ext_resource type="Texture2D" uid="uid://cpc0sypahekx5" path="res://arts/store/fade in.png" id="4_bt7q6"]
@@ -88,6 +89,7 @@ emission_energy_multiplier = 1.5
 
 [node name="Store" type="Node3D" unique_id=929035336]
 script = ExtResource("1_xugem")
+game = ExtResource("2_ke5la")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1998488242]
 
@@ -336,8 +338,12 @@ mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="store map" parent="." unique_id=1269291508 instance=ExtResource("4_b2qca")]
 
+[node name="delay" type="Timer" parent="." unique_id=879559951]
+wait_time = 0.5
+
 [connection signal="button_down" from="CanvasLayer/Panel/Option1" to="." method="_on_option_1_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option2" to="." method="_on_option_2_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option3" to="." method="_on_option_3_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option4" to="." method="_on_option_4_button_down"]
 [connection signal="button_down" from="CanvasLayer/return game" to="." method="_on_return_game_button_down"]
+[connection signal="timeout" from="delay" to="." method="_on_delay_timeout"]

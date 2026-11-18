@@ -1,25 +1,35 @@
 extends Node3D
 var opAValue = 100
 var opDValue = 100
+@export var game: PackedScene 
+var Exit = false
+var wait = false
 func _ready() -> void:
 	GlobalVars.money += int(GlobalVars.score)
 	updateStore()
 	update()
 	GlobalVars.score = 0
+	GlobalVars.dificuty += 0.3
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("A"):
-		opA()
-	if Input.is_action_pressed("B"):
-		opB()
-	if Input.is_action_pressed("C"):
-		opC()
-	if Input.is_action_pressed("D"):
-		opD()
-	if Input.is_action_pressed("ui_accept"):
-		out()
-	updateStore()
+	if wait == false:
+		wait = true
+		if Exit == false:
+			if Input.is_action_pressed("A"):
+				opA()
+			if Input.is_action_pressed("B"):
+				opB()
+			if Input.is_action_pressed("C"):
+				opC()
+			if Input.is_action_pressed("D"):
+				opD()
+			$delay.start()
+	if Exit == false:			
+		if Input.is_action_pressed("ui_accept"):
+			Exit = true
+			out(game)
+		
 	
 	
 func opA():
@@ -27,8 +37,8 @@ func opA():
 		if GlobalVars.howManyShooters < 4:
 			GlobalVars.howManyShooters += 1
 			GlobalVars.dificuty += 0.1
-			update()
 			buy(opAValue)
+			update()
 			print(GlobalVars.howManyShooters)
 		elif GlobalVars.shootersWaitTime > 0.15:
 			GlobalVars.shootersWaitTime -= 0.1
@@ -48,9 +58,9 @@ func opD():
 		if GlobalVars.lives < 3:
 			GlobalVars.lives += 1
 			GlobalVars.livesbuy += 1
-			GlobalVars.dificuty += 0.1
-			update()
+			GlobalVars.dificuty += 0.2
 			buy(opDValue)
+			update()
 		else:
 			$CanvasLayer/Panel/Option4/Label.text = "Max"
 		pass
@@ -69,6 +79,7 @@ func buy(value: int):
 
 func updateStore():
 	$CanvasLayer/money.text = str(GlobalVars.money)
+	
 func update():
 	opAValue = int(150 * GlobalVars.dificuty / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
 	$CanvasLayer/Panel/Option1/price1.text = str(opAValue)
@@ -98,10 +109,16 @@ func _on_option_4_button_down() -> void:
 
 
 func _on_return_game_button_down() -> void:
-	out()
-func out():
+	out(game)
+func out(Game: PackedScene):
 	print(GlobalVars.dificuty)
 	$CanvasLayer/FadeIn/AnimationPlayer.play("fade out")
 	await $CanvasLayer/FadeIn/AnimationPlayer.animation_finished
-	get_tree().change_scene_to_file("res://Scenes/normal/game scene.tscn")
+	get_tree().change_scene_to_packed(Game)
+	pass # Replace with function body.
+
+
+func _on_delay_timeout() -> void:
+	wait = false
+	$delay.stop()
 	pass # Replace with function body.

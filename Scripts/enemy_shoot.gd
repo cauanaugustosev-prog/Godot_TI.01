@@ -6,8 +6,8 @@ var direction = 0
 var timelive = 10
 
 func _ready() -> void:
-	look_at(GlobalScript.player_position,Vector3(0,0,1))
-	direction = position.direction_to(GlobalScript.player_position)
+	direction = global_position.direction_to(GlobalScript.player_position)
+	direction = direction.normalized()
 
 func _process(delta: float) -> void:
 	timelive = timelive - delta

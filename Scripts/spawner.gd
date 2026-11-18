@@ -11,6 +11,7 @@ var score_spawn = 0
 @onready var timer = $Timer
 var timerMinWait = GlobalScript.TimerMinTimeWait
 @onready var progress = $"../../CanvasLayer/ProgressBar"
+var parts = 0
 func _ready() -> void:
 	if timerMinWait < 0.3:
 		timerMinWait = 0.3
@@ -18,6 +19,8 @@ func _ready() -> void:
 	GlobalScript.DieMonster = 1
 	GlobalScript.TimerMinTimeWait = 3
 	progress.max_value = score_for_boss
+	parts = score_for_boss / 4
+	
 func _process(delta: float) -> void:
 	if progress.value < score_spawn:
 		progress.value += delta * 3
@@ -30,6 +33,10 @@ func _on_timer_timeout() -> void:
 func summon():
 	var type = randi_range(1,6)
 	change_place()
+	if score_spawn > parts:
+		GlobalScript.TimerMinTimeWait -= 1
+		parts *= 2
+	
 	if score_spawn < score_for_boss:
 		if GlobalScript.DieMonster <= max_inimigos:
 			GlobalScript.DieMonster += 1
