@@ -6,5 +6,5 @@ var lives = 3 #3
 var money = 0 #0
 var howManyShooters = 0 #0
 var shootersWaitTime = 0.6 #0.6
-var LockAim = false #false
+var LockAim = true #false
 var livesbuy = 0 #0

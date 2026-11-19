@@ -9,7 +9,6 @@ func _ready() -> void:
 	updateStore()
 	update()
 	GlobalVars.score = 0
-	GlobalVars.dificuty += 0.3
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -111,6 +110,7 @@ func _on_option_4_button_down() -> void:
 func _on_return_game_button_down() -> void:
 	out(game)
 func out(Game: PackedScene):
+	GlobalVars.dificuty += 0.3
 	print(GlobalVars.dificuty)
 	$CanvasLayer/FadeIn/AnimationPlayer.play("fade out")
 	await $CanvasLayer/FadeIn/AnimationPlayer.animation_finished

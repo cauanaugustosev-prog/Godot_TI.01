@@ -217,6 +217,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CAT3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.93),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_yefc4"]
 resource_name = "Entrada"
@@ -341,6 +353,42 @@ tracks/9/keys = {
 "update": 0,
 "values": [1.0, 0.0]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CAT3:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.62),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.029523317, 0.99676925, 1.5239123)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CAT3:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.48),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CAT3:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_rt4ng"]
 length = 4.4
@@ -464,6 +512,42 @@ tracks/9/keys = {
 "update": 0,
 "values": [1.0]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CAT3:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.029523317, 0.99676925, 1.5239123)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CAT3:transparency")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CAT3:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_afpow"]
 _data = {
@@ -569,6 +653,9 @@ _data = {
 &"hurt": SubResource("Animation_287tu")
 }
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_jl155"]
+viewport_path = NodePath("SubViewport")
+
 [node name="Enemy" type="RigidBody3D" unique_id=994715128]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 collision_layer = 4
@@ -586,14 +673,14 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -
 shape = SubResource("CapsuleShape3D_qy1ch")
 
 [node name="EnemyVersion1" type="MeshInstance3D" parent="." unique_id=631592828]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.025194168, 0.41226673, -1.8020751e-08)
+transform = Transform3D(-0.5, -1.9106855e-15, -4.371139e-08, 1.9106855e-15, 0.5, -4.371139e-08, 4.371139e-08, -4.371139e-08, -0.5, 0.026925761, 0.41226676, 0.85590386)
 visible = false
 material_override = SubResource("StandardMaterial3D_j3r8q")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_niogr")
 
 [node name="Helice" type="MeshInstance3D" parent="." unique_id=77668991]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 6.954533e-09, 0, -6.954533e-09, 0.5, 0.03038907, 0.020503063, 1.104218)
+transform = Transform3D(-1.378, -8.73467e-15, -1.3574522e-07, 5.2658492e-15, 1.2, -6.608882e-08, 2.0807222e-07, -8.821645e-08, -0.899, 0.021730762, 0.251419, -0.29336476)
 visible = false
 material_override = SubResource("StandardMaterial3D_hbvi8")
 transparency = 1.0
@@ -601,10 +688,16 @@ mesh = SubResource("ArrayMesh_sjmaw")
 script = ExtResource("2_afpow")
 
 [node name="CAT2" type="MeshInstance3D" parent="." unique_id=105867604]
-transform = Transform3D(0.5, 0, 0, 0, 0.499516, 0.021994662, 0, -0.021994662, 0.499516, 0.022596598, 0.8445054, 0.17963773)
+transform = Transform3D(-0.5, 1.9228323e-09, -4.3669075e-08, 1.9106855e-15, 0.499516, 0.021994617, 4.371139e-08, 0.021994617, -0.499516, 0.029523317, 0.8445054, 0.676266)
 visible = false
 material_override = SubResource("StandardMaterial3D_gykph")
 transparency = 1.0
+mesh = SubResource("ArrayMesh_86o7g")
+
+[node name="CAT3" type="MeshInstance3D" parent="." unique_id=1160573950]
+transform = Transform3D(0.49434134, -0.0032996775, 0.07493834, -3.278833e-09, 0.499516, 0.021994662, -0.07501095, -0.021745741, 0.49386284, 0.029523317, 0.99676925, 1.5239123)
+visible = false
+material_override = SubResource("StandardMaterial3D_gykph")
 mesh = SubResource("ArrayMesh_86o7g")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1046256579 groups=["enemy"]]
@@ -618,7 +711,7 @@ shape = SubResource("CapsuleShape3D_2ufl0")
 disabled = true
 
 [node name="TimerShoot" type="Timer" parent="." unique_id=167185314 groups=["shot"]]
-wait_time = 2.1
+wait_time = 0.1
 autostart = true
 
 [node name="Smoke" type="GPUParticles3D" parent="." unique_id=1873577681]
@@ -636,10 +729,26 @@ autoplay = &"Entrada"
 script = ExtResource("2_1f0kj")
 
 [node name="Fire" type="Marker3D" parent="." unique_id=1913085360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021897972, 0.27322808, 0.76006067)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021897972, 1.0201873, 1.615273)
 
 [node name="huts" type="AnimationPlayer" parent="." unique_id=1096435564]
 libraries/ = SubResource("AnimationLibrary_0830c")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1089920435]
+transparent_bg = true
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=874826767]
+self_modulate = Color(1, 0, 0, 1)
+anchors_preset = -1
+anchor_right = 0.99700004
+anchor_bottom = 0.042000003
+offset_right = 0.45593262
+offset_bottom = 5.4959984
+show_percentage = false
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1144916114]
+transform = Transform3D(-1, 3.821371e-15, 8.742278e-08, -3.821371e-15, 1, -8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -1.005843, -1.5310602)
+texture = SubResource("ViewportTexture_jl155")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]

@@ -3,11 +3,14 @@ var life:int = int(3 * GlobalVars.dificuty)
 var morrendo: bool = false
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
 @export var ScoreValue: int
+@onready var progresslive = $SubViewport/ProgressBar
 func _ready() -> void:
+	$TimerShoot.wait_time = 0.5
 	var animation = $Animation
 	animation.play("Entrada")
-
-
+	progresslive.max_value = life
+	progresslive.value = life
+	$TimerShoot.start()
 func _on_timer_shoot_timeout() -> void:
 	if morrendo:
 		return
@@ -15,7 +18,7 @@ func _on_timer_shoot_timeout() -> void:
 	add_child(EnemyShoot)
 	EnemyShoot.top_level = true
 	EnemyShoot.global_position = $Fire.global_position
-	$TimerShoot.wait_time = 6
+	$TimerShoot.wait_time = 2
 	
 
 	pass # Replace with function body.
@@ -26,6 +29,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("shot"):
 		area.queue_free() # remove o tiro
 		life -= 1
+		progresslive.value -= 1
 		$huts.play("hurt")
 		if life <= 0:
 			morrer() 
