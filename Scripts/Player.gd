@@ -25,12 +25,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = direction.x * SPEED 
 	else:
-		if velocity.x > 0:
-			velocity.x -= 0.5
-		elif velocity.x < 0:
-			velocity.x += 0.5
-		if velocity.x > -0.8 and velocity.x < 0.8:
-			velocity.x = 0
+		velocity.x = 0
 	if direction.y:
 		velocity.y = direction.y * SPEED * 2
 	else:
