@@ -9,52 +9,54 @@ var score_spawn = 0
 @export var listHard: Array[PackedScene]
 @export var boss: Array[PackedScene]
 @onready var timer = $Timer
-var timerMinWait = GlobalScript.TimerMinTimeWait
 @onready var progress = $"../../CanvasLayer/ProgressBar"
 var parts = 0
 func _ready() -> void:
-	if timerMinWait < 0.3:
-		timerMinWait = 0.3
 	timer.start()
-	GlobalScript.DieMonster = 1
-	GlobalScript.TimerMinTimeWait = 3
+	GlobalScript.DieMonster = 0
+	GlobalScript.TimerMinTimeWait = 4
 	progress.max_value = score_for_boss
-	parts = score_for_boss / 4
-	
+	@warning_ignore("integer_division")
+	parts = int(score_for_boss / 4)
+
+
+
+
 func _process(delta: float) -> void:
 	if progress.value < score_spawn:
 		progress.value += delta * 3
-	pass
+
+
 func _on_timer_timeout() -> void:
 	if GlobalScript.DieMonster <= 0:
-		GlobalScript.TimerMinTimeWait -= 1
+		if GlobalScript.TimerMinTimeWait > 0.5:
+			GlobalScript.TimerMinTimeWait -= 0.5
 	summon()
 
 func summon():
 	var type = randi_range(1,6)
 	change_place()
 	if score_spawn > parts:
-		GlobalScript.TimerMinTimeWait -= 1
-		parts *= 2
+		if GlobalScript.TimerMinTimeWait > 1:
+			GlobalScript.TimerMinTimeWait -= 1
+			parts *= 2
 	
 	if score_spawn < score_for_boss:
-		if GlobalScript.DieMonster <= max_inimigos:
-			GlobalScript.DieMonster += 1
-			print("type " + str(type))
+		if GlobalScript.DieMonster < max_inimigos:
 			if type <= 3:
 				score_spawn += 3
-				timerTimeChoose(-0.5)
+				timerTimeChoose(1)
 				what_enemy(1)
 			elif type <= 5:
 				score_spawn += 5
-				timerTimeChoose(0.5)
+				timerTimeChoose(2)
 				what_enemy(2)
 			else:
 				what_enemy(3)
 				score_spawn += 8
-				timerTimeChoose(1.5)
+				timerTimeChoose(4)
 		if score_spawn >= score_for_boss:
-			print("pre boss spawn")
+	
 			summonBoss()
 			pass
 
@@ -62,13 +64,11 @@ func summon():
 
 
 func summonBoss():
-	print("boss spawn")		
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(7).timeout
 	$"../../change time".play("get night")
 	timer.stop()
 	await $"../../change time".animation_finished
-	if not boss.is_empty():
-		print("entrou aqui sem querer")
+	if not boss.is_empty() and GlobalVars.dificuty > 2:
 		spawn_enemy_type(boss.pick_random())
 	else:
 		$"../../fade in/fade in anim".play("fade out")
@@ -99,12 +99,14 @@ func what_enemy(numb: int):
 
 
 func spawn_enemy_type(Enemyname: PackedScene):
+	if GlobalScript.DieMonster < max_inimigos:
 		var Enemyloader = Enemyname.instantiate()
 		add_sibling(Enemyloader)
 		Enemyloader.position = self.position
+		GlobalScript.DieMonster += 1
 	
 func change_place():
-	position.x = randi_range(-10,14)
+	position.x = randi_range(-9,14)
 	position.y = randi_range(10,14)
 
 func SpecifitPlace(x: float, y: float):
@@ -113,6 +115,8 @@ func SpecifitPlace(x: float, y: float):
 
 
 func timerTimeChoose(time: float):
-	timer.wait_time = randf_range(timerMinWait,timerMinWait + 1.5 + time)
+	timer.wait_time = randf_range(GlobalScript.TimerMinTimeWait + time,GlobalScript.TimerMinTimeWait + 1.5 + time)
+	print(timer.wait_time)
+	print(GlobalScript.TimerMinTimeWait)
 	timer.start()
 	pass

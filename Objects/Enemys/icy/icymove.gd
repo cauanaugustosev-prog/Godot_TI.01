@@ -1,0 +1,37 @@
+extends RigidBody3D
+var live = int(8 * GlobalVars.dificuty)
+var die = false
+@onready var progress = $SubViewport/ProgressBar
+func _ready() -> void:
+	progress.max_value = live
+	progress.value = live
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if global_position.x < 3.5:
+		global_position.x += delta * 1
+	if global_position.x > 4:
+		global_position.x -= delta * 1
+
+
+
+@warning_ignore("unused_parameter")
+func _on_bullet_collisor_area_entered(area: Area3D) -> void:
+	if die == false:
+		area.queue_free()
+		$AnimationPlayer.play("hurt")
+		live -= 1
+		progress.value = live
+		if live <= 0:
+			die = true
+			GlobalScript.DieMonster -= 1
+			$AnimationPlayer.play("die")			
+			for child in $IceEnemy2/IceEnemy.get_children():
+				child.queue_free()
+			await $AnimationPlayer.animation_finished
+			GlobalVars.score += 100
+			$AnimationPlayer.play("wait")
+			await $AnimationPlayer.animation_finished			
+			queue_free()
+		
+	pass # Replace with function body.

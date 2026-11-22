@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		linear_velocity.y = 0 
 	
-	if position.x > 29 or position.x < -29:
+	if position.x > 29 or position.x < -15:
 		$AnimationPlayer.play("entrace")
 		position = Vector3(0,14,-19)
 

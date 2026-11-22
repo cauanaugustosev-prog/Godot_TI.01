@@ -4,13 +4,21 @@ var opDValue = 100
 @export var game: PackedScene 
 var Exit = false
 var wait = false
+var canBuy = false
 func _ready() -> void:
-	GlobalVars.money += int(GlobalVars.score)
-	updateStore()
-	update()
-	GlobalVars.score = 0
+	if GlobalVars.dificuty >= 1:
+		canBuy = true
+		GlobalVars.money += int(GlobalVars.score)
+		updateStore()
+		update()
+		GlobalVars.score = 0
+	else:
+		cantbuy()
+	print(GlobalVars.money)
+		
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if wait == false:
 		wait = true
@@ -32,21 +40,22 @@ func _process(delta: float) -> void:
 	
 	
 func opA():
-	if checkRecurses(opAValue) == true:
-		if GlobalVars.howManyShooters < 4:
-			GlobalVars.howManyShooters += 1
-			GlobalVars.dificuty += 0.1
-			buy(opAValue)
-			update()
-			print(GlobalVars.howManyShooters)
-		elif GlobalVars.shootersWaitTime > 0.15:
-			GlobalVars.shootersWaitTime -= 0.1
-			GlobalVars.dificuty += 0.1
-			update()
-			buy(opAValue)
-			print(GlobalVars.shootersWaitTime)
-		else:
-			$CanvasLayer/Panel/Option1/Label.text = "Max"
+	if canBuy == true:
+		if checkRecurses(opAValue) == true:
+			if GlobalVars.howManyShooters < 4:
+				GlobalVars.howManyShooters += 1
+				GlobalVars.dificuty += 0.1
+				buy(opAValue)
+				update()
+				print(GlobalVars.howManyShooters)
+			elif GlobalVars.shootersWaitTime > 0.15:
+				GlobalVars.shootersWaitTime -= 0.1
+				GlobalVars.dificuty += 0.1
+				update()
+				buy(opAValue)
+				print(GlobalVars.shootersWaitTime)
+			else:
+				$CanvasLayer/Panel/Option1/Label.text = "Max"
 	
 func opB():
 	pass
@@ -54,8 +63,8 @@ func opC():
 	pass
 func opD():
 	if checkRecurses(opDValue) == true:
-		if GlobalVars.lives < 3:
-			GlobalVars.lives += 1
+		if GlobalVars.lives < GlobalVars.limitlives:
+			GlobalVars.lives += 3
 			GlobalVars.livesbuy += 1
 			GlobalVars.dificuty += 0.2
 			buy(opDValue)
@@ -82,7 +91,7 @@ func updateStore():
 func update():
 	opAValue = int(150 * GlobalVars.dificuty / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
 	$CanvasLayer/Panel/Option1/price1.text = str(opAValue)
-	opDValue = int(100 * (GlobalVars.livesbuy + 1 * GlobalVars.dificuty))
+	opDValue = int(300 * (GlobalVars.livesbuy + 1 * GlobalVars.dificuty))
 	$CanvasLayer/Panel/Option4/price4.text = str(opDValue)
 	
 
@@ -117,7 +126,10 @@ func out(Game: PackedScene):
 	get_tree().change_scene_to_packed(Game)
 	pass # Replace with function body.
 
-
+func cantbuy():
+	$CanvasLayer/Panel/Option1/price1.text = "sem estoque"
+	$CanvasLayer/Panel/Option2/price2.text = "sem estoque"
+	$CanvasLayer/Panel/Option3/price3.text = "sem estoque"
 func _on_delay_timeout() -> void:
 	wait = false
 	$delay.stop()
