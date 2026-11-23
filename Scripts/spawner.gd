@@ -15,6 +15,7 @@ func _ready() -> void:
 	timer.start()
 	GlobalScript.DieMonster = 0
 	GlobalScript.TimerMinTimeWait = 4
+	GlobalScript.howmanyHards = 0
 	progress.max_value = score_for_boss
 	@warning_ignore("integer_division")
 	parts = int(score_for_boss / 4)
@@ -24,20 +25,29 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if progress.value < score_spawn:
-		progress.value += delta * 3
+		progress.value += delta * 5
 
 
 func _on_timer_timeout() -> void:
 	if GlobalScript.DieMonster <= 0:
-		if GlobalScript.TimerMinTimeWait > 0.5:
+		if GlobalScript.TimerMinTimeWait > 2:
 			GlobalScript.TimerMinTimeWait -= 0.5
-	summon()
+	summon(randi_range(1,6))
+	if randi_range(0,20) == 10:
+		timerTimeChoose(7)
+		await get_tree().create_timer(2).timeout
+		summon(1)
+		await get_tree().create_timer(0.2).timeout
+		summon(1)
+		await get_tree().create_timer(0.2).timeout
+		summon(4)
+		score_spawn += 13
+		timerTimeChoose(10)
 
-func summon():
-	var type = randi_range(1,6)
+func summon(type: int):
 	change_place()
 	if score_spawn > parts:
-		if GlobalScript.TimerMinTimeWait > 1:
+		if GlobalScript.TimerMinTimeWait > 2:
 			GlobalScript.TimerMinTimeWait -= 1
 			parts *= 2
 	
@@ -52,11 +62,14 @@ func summon():
 				timerTimeChoose(2)
 				what_enemy(2)
 			else:
-				what_enemy(3)
-				score_spawn += 8
-				timerTimeChoose(4)
+				if GlobalScript.howmanyHards < 2:
+					what_enemy(3)
+					score_spawn += 8
+					GlobalScript.howmanyHards += 1
+					timerTimeChoose(4)
+				else:
+					summon(randi_range(2,5))
 		if score_spawn >= score_for_boss:
-	
 			summonBoss()
 			pass
 
@@ -115,7 +128,8 @@ func SpecifitPlace(x: float, y: float):
 
 
 func timerTimeChoose(time: float):
-	timer.wait_time = randf_range(GlobalScript.TimerMinTimeWait + time,GlobalScript.TimerMinTimeWait + 1.5 + time)
+	@warning_ignore("integer_division")
+	timer.wait_time = randf_range(GlobalScript.TimerMinTimeWait * (GlobalScript.DieMonster / 2) + time,GlobalScript.TimerMinTimeWait * (GlobalScript.DieMonster / 2) + 1.5 + time)
 	print(timer.wait_time)
 	print(GlobalScript.TimerMinTimeWait)
 	timer.start()

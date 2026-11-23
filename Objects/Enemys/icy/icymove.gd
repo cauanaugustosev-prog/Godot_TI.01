@@ -25,6 +25,7 @@ func _on_bullet_collisor_area_entered(area: Area3D) -> void:
 		if live <= 0:
 			die = true
 			GlobalScript.DieMonster -= 1
+			GlobalScript.howmanyHards -= 1
 			$AnimationPlayer.play("die")			
 			for child in $IceEnemy2/IceEnemy.get_children():
 				child.queue_free()

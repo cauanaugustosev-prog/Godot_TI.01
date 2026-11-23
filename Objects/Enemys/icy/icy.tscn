@@ -351,7 +351,7 @@ script = ExtResource("1_q8pjs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
 
 [node name="Timer" type="Timer" parent="." unique_id=1302695770]
-wait_time = 3.0
+wait_time = 5.0
 autostart = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313834100]

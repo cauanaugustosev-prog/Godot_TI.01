@@ -5,9 +5,9 @@ extends Control
 func _ready() -> void:
 	GlobalVars.dificuty = 1
 	GlobalVars.score = 0
-	GlobalVars.limitlives = 10
+	GlobalVars.limitlives = 15
 	GlobalVars.howManyShooters = 0
-	GlobalVars.lives = 10
+	GlobalVars.lives = 15
 	GlobalVars.LockAim = false
 	GlobalVars.money = 0
 	GlobalVars.shootersWaitTime = 0.6

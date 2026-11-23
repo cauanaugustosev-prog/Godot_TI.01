@@ -10,6 +10,16 @@ func _ready() -> void:
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "modulate:a", 1.0, 0.35)
+	GlobalVars.dificuty = 1
+	GlobalVars.score = 0
+	GlobalVars.limitlives = 15
+	GlobalVars.howManyShooters = 0
+	GlobalVars.lives = 15
+	GlobalVars.LockAim = false
+	GlobalVars.money = 0
+	GlobalVars.shootersWaitTime = 0.6
+	GlobalVars.livesbuy = 0
+	GlobalScript.TimerMinTimeWait = 3
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

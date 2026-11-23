@@ -78,6 +78,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	else:
 		$Mago/hitanimator.play("hit")
 		GlobalScript.DieMonster -= 1
+		GlobalScript.howmanyHards -= 1
 		var animator = $AnimationPlayer
 		wait.stop()
 		timeattack.stop()

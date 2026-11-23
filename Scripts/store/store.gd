@@ -66,7 +66,7 @@ func opD():
 		if GlobalVars.lives < GlobalVars.limitlives:
 			GlobalVars.lives += 3
 			GlobalVars.livesbuy += 1
-			GlobalVars.dificuty += 0.2
+			GlobalVars.dificuty += 0.3
 			buy(opDValue)
 			update()
 		else:
@@ -91,7 +91,7 @@ func updateStore():
 func update():
 	opAValue = int(150 * GlobalVars.dificuty / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
 	$CanvasLayer/Panel/Option1/price1.text = str(opAValue)
-	opDValue = int(300 * (GlobalVars.livesbuy + 1 * GlobalVars.dificuty))
+	opDValue = int(200 * (GlobalVars.livesbuy * GlobalVars.dificuty))
 	$CanvasLayer/Panel/Option4/price4.text = str(opDValue)
 	
 
@@ -119,11 +119,13 @@ func _on_option_4_button_down() -> void:
 func _on_return_game_button_down() -> void:
 	out(game)
 func out(Game: PackedScene):
-	GlobalVars.dificuty += 0.3
-	print(GlobalVars.dificuty)
-	$CanvasLayer/FadeIn/AnimationPlayer.play("fade out")
-	await $CanvasLayer/FadeIn/AnimationPlayer.animation_finished
-	get_tree().change_scene_to_packed(Game)
+	if Exit == false:
+		Exit = true
+		GlobalVars.dificuty += 0.3
+		print(GlobalVars.dificuty)
+		$CanvasLayer/FadeIn/AnimationPlayer.play("fade out")
+		await $CanvasLayer/FadeIn/AnimationPlayer.animation_finished
+		get_tree().change_scene_to_file("res://Scenes/normal/game scene.tscn")
 	pass # Replace with function body.
 
 func cantbuy():
