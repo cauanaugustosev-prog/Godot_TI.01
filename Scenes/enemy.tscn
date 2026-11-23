@@ -156,7 +156,8 @@ orientation = 2
 
 [sub_resource type="Animation" id="Animation_nd0ps"]
 resource_name = "Dead"
-length = 3.0000000000000004
+length = 5.0
+step = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -164,7 +165,7 @@ tracks/0/path = NodePath("Area3D/CollisionShape3D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.2),
+"times": PackedFloat32Array(4),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -176,7 +177,7 @@ tracks/1/path = NodePath("EnemyVersion1:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1),
+"times": PackedFloat32Array(4),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -188,7 +189,7 @@ tracks/2/path = NodePath("Helice:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1),
+"times": PackedFloat32Array(4),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -200,7 +201,7 @@ tracks/3/path = NodePath("CAT2:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(1),
+"times": PackedFloat32Array(4),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -212,7 +213,7 @@ tracks/4/path = NodePath(".:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(2.3),
+"times": PackedFloat32Array(4),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -572,6 +573,8 @@ _data = {
 [sub_resource type="ViewportTexture" id="ViewportTexture_jl155"]
 viewport_path = NodePath("SubViewport")
 
+[sub_resource type="QuadMesh" id="QuadMesh_2ufl0"]
+
 [node name="Enemy" type="RigidBody3D" unique_id=994715128]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 collision_layer = 4
@@ -660,6 +663,9 @@ show_percentage = false
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1144916114]
 transform = Transform3D(-1, 3.821371e-15, 8.742278e-08, -3.821371e-15, 1, -8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -1.005843, -1.5310602)
 texture = SubResource("ViewportTexture_jl155")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1501513897]
+mesh = SubResource("QuadMesh_2ufl0")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]

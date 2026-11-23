@@ -2,11 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bhmac3cqv7bod" path="res://Scenes/enemy.tscn" id="1_jlpx1"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_373a3"]
+viewport_path = NodePath("SubViewport")
+
 [node name="Enemy Move" type="Node3D" unique_id=1665855702]
 
 [node name="Enemy" parent="." unique_id=1187248273 instance=ExtResource("1_jlpx1")]
+visible = false
 
 [node name="TimerShoot" parent="Enemy" index="5" unique_id=167185314]
 wait_time = 4.0
+
+[node name="Sprite3D" parent="Enemy" index="11" unique_id=1144916114]
+texture = SubResource("ViewportTexture_373a3")
 
 [editable path="Enemy"]

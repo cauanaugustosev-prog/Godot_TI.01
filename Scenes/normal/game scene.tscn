@@ -8,14 +8,13 @@
 [ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
 [ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
 [ext_resource type="PackedScene" uid="uid://yexcmosvk0ui" path="res://Objects/Enemys/maige/maige.tscn" id="6_rt4ng"]
-[ext_resource type="PackedScene" uid="uid://df60tuvlduum7" path="res://Objects/Enemys/Takoika/takoika.tscn" id="7_nd0ps"]
+[ext_resource type="PackedScene" uid="uid://m47q7lyphti1" path="res://Objects/Enemys/icy/icy.tscn" id="7_icy01"]
+[ext_resource type="PackedScene" uid="uid://olyldcoevccj" path="res://Objects/Enemys/Winds/Winds.tscn" id="8_bcuua"]
 [ext_resource type="Texture2D" uid="uid://c5epghp4iphva" path="res://arts/HUD/progress_bar/progress_bar_empty.png" id="9_quqex"]
 [ext_resource type="Texture2D" uid="uid://5ay41i37yeej" path="res://arts/HUD/progress_bar/progress_bar.png" id="10_qs14a"]
 [ext_resource type="Texture2D" uid="uid://dwbajh0e6h3k5" path="res://arts/HUD/progress_bar/finish_line.png" id="11_qs14a"]
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
-[ext_resource type="PackedScene" uid="uid://m47q7lyphti1" path="res://Objects/Enemys/icy/icy.tscn" id="7_icy01"]
-[ext_resource type="PackedScene" uid="uid://olyldcoevccj" path="res://Objects/Enemys/Winds/Winds.tscn" id="8_bcuua"]
 
 [sub_resource type="Environment" id="Environment_yefc4"]
 
@@ -280,8 +279,8 @@ shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall3" type="StaticBody3D" parent="Walls" unique_id=2072396744]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 12.912294, 5.003043, 0)
-collision_layer = 8
-collision_mask = 8
+collision_layer = 128
+collision_mask = 128
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall3" unique_id=1551864906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.532709, 12.242126, -19.655396)

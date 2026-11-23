@@ -234,9 +234,13 @@ autostart = true
 [node name="Aim" type="Node3D" parent="player" unique_id=1559727347]
 transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -7.170758e-22, -3.7529765e-07, -8.585809)
 
+[node name="reset collisor" type="Timer" parent="." unique_id=689288064]
+wait_time = 5.0
+
 [connection signal="timeout" from="player/shot time" to="player" method="_on_timer_timeout"]
 [connection signal="area_entered" from="player/Area3D" to="player" method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="player/shooter/Timer" to="player/shooter" method="_on_timer_timeout"]
 [connection signal="timeout" from="player/shooter2/Timer" to="player/shooter2" method="_on_timer_timeout"]
 [connection signal="timeout" from="player/shooter3/Timer" to="player/shooter3" method="_on_timer_timeout"]
 [connection signal="timeout" from="player/shooter4/Timer" to="player/shooter4" method="_on_timer_timeout"]
+[connection signal="timeout" from="reset collisor" to="player" method="_on_reset_collisor_timeout"]

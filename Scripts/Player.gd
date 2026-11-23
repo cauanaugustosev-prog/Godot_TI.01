@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 @export var SPEED = 6.0
 @onready var PlayerBody = $"."
-
+@onready var camera: Camera3D = $"../../Camera3D"
 
 var shootloader = preload("res://Scenes/shoot.tscn")
 func _ready() -> void:
@@ -43,6 +43,8 @@ func _on_timer_timeout() -> void:
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
+		camera.shake(0.5, 0.5)
+		$"../reset collisor".start()
 		GlobalScript.TimerMinTimeWait += 1
 		if GlobalVars.lives > 0:
 			$Area3D/CollisionShape3D.disabled = true
@@ -53,3 +55,8 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
 	pass # Replace with function body.
 	
+
+
+func _on_reset_collisor_timeout() -> void:
+	$Area3D/CollisionShape3D.disabled = false
+	pass # Replace with function body.

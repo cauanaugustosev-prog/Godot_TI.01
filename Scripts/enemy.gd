@@ -43,10 +43,12 @@ func morrer() -> void:
 	GlobalScript.DieMonster -= 1
 	var animator = $Animation
 	animator.play("Dead")
-
 	GlobalVars.score += ScoreValue
 	$Smoke.restart()
+	
+	linear_velocity = Vector3(0, -16, 0)
+	
 	await $Animation.animation_finished
 	queue_free()
 	
-	pass
+pass

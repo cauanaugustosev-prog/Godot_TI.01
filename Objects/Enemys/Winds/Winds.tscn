@@ -917,13 +917,13 @@ script = ExtResource("1_igbf1")
 transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.9541276, -0.25565776)
 
 [node name="Braço-E" type="MeshInstance3D" parent="BonecodeNeve" unique_id=2016952586]
-transform = Transform3D(0.9557276, 0.28422758, 0.07615863, -0.28422764, 0.95869315, -0.011068118, -0.07615857, -0.011068271, 0.9970351, 0.6444286, 1.3601367, 0.010698631)
+transform = Transform3D(0.95572746, 0.28422755, 0.07615861, -0.2842276, 0.958693, -0.011068117, -0.07615855, -0.011068269, 0.99703497, 0.6444286, 1.3601367, 0.010698631)
 material_override = SubResource("StandardMaterial3D_2463d")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_1r4y1")
 
 [node name="Snowman" type="MeshInstance3D" parent="BonecodeNeve/Braço-E" unique_id=1439671564]
-transform = Transform3D(0.94690937, -0.31054634, -0.08321068, 0.31054655, 0.950465, -0.013272768, 0.08321073, -0.013272674, 0.9964434, -0.44243112, -0.64556086, -0.051219583)
+transform = Transform3D(0.94690937, -0.3105463, -0.08321067, 0.31054655, 0.95046496, -0.013272768, 0.08321073, -0.013272673, 0.99644333, -0.44243112, -0.64556086, -0.051219583)
 material_override = SubResource("StandardMaterial3D_0ehk1")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_do4iv")
