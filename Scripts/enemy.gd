@@ -5,7 +5,7 @@ var shootloader = preload("res://Scenes/enemy_shoot.tscn")
 @export var ScoreValue: int
 @onready var progresslive = $SubViewport/ProgressBar
 func _ready() -> void:
-	$TimerShoot.wait_time = 0.5
+	$TimerShoot.wait_time = 1.2
 	var animation = $Animation
 	animation.play("Entrada")
 	progresslive.max_value = life

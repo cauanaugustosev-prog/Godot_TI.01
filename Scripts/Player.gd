@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 
-@export var SPEED = 5.0
+@export var SPEED = 6.0
 @onready var PlayerBody = $"."
 
 
@@ -23,16 +23,11 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("Shift"):
 			velocity.x = direction.x * SPEED * 2
 		else:
-			velocity.x = direction.x * SPEED
+			velocity.x = direction.x * SPEED 
 	else:
-		if velocity.x > 0:
-			velocity.x -= 0.5
-		elif velocity.x < 0:
-			velocity.x += 0.5
-		if velocity.x > -0.8 and velocity.x < 0.8:
-			velocity.x = 0
+		velocity.x = 0
 	if direction.y:
-		velocity.y = direction.y * SPEED * 1.4
+		velocity.y = direction.y * SPEED * 2
 	else:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
@@ -50,8 +45,8 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
 		GlobalScript.TimerMinTimeWait += 1
 		if GlobalVars.lives > 0:
+			$Area3D/CollisionShape3D.disabled = true
 			GlobalVars.lives -= 1
-			print(GlobalVars.lives)
 			var animator = $AnimationPlayer
 			animator.play("Imunity")
 		if GlobalVars.lives <= 0:
