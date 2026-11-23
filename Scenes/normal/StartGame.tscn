@@ -2,6 +2,28 @@
 
 [ext_resource type="Script" uid="uid://bio0g82kibomy" path="res://Scripts/Start.gd" id="1_nj1t7"]
 [ext_resource type="Texture2D" uid="uid://v7pdrbrw8e67" path="res://Objects/art.png" id="2_4xud7"]
+[ext_resource type="Texture2D" uid="uid://4nw2tl5mpyhq" path="res://arts/Menu/Buttoms/JOGAR.png" id="3_58wfn"]
+[ext_resource type="Texture2D" uid="uid://c3e12jvo4yna4" path="res://arts/Menu/Buttoms/OPÇÕES.png" id="4_bl8vy"]
+[ext_resource type="Texture2D" uid="uid://gdurepie08is" path="res://arts/Menu/Buttoms/TUTORIAL.png" id="5_j2a2a"]
+[ext_resource type="Texture2D" uid="uid://c4wncslv23qvf" path="res://arts/Menu/Buttoms/CREDITOS.png" id="6_lywid"]
+[ext_resource type="Texture2D" uid="uid://71eyqd4ikd2l" path="res://arts/Menu/Buttoms/FECHAR.png" id="7_j2a2a"]
+[ext_resource type="PackedScene" uid="uid://n4o57e011xrp" path="res://Scenes/creditos.tscn" id="8_04ppy"]
+[ext_resource type="PackedScene" uid="uid://cl23nnhbqgcxs" path="res://Scenes/options.tscn" id="9_04ppy"]
+
+[sub_resource type="Animation" id="Animation_nj1t7"]
+length = 0.76666665
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_4xud7"]
+resource_name = "colorisad text"
+length = 2.2
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58wfn"]
+_data = {
+&"RESET": SubResource("Animation_nj1t7"),
+&"colorisad text": SubResource("Animation_4xud7")
+}
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mx6jq"]
 
@@ -10,47 +32,6 @@ bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58wfn"]
 bg_color = Color(0.5137255, 0.5372549, 1, 1)
-
-[sub_resource type="Animation" id="Animation_nj1t7"]
-length = 0.76666665
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../credits:self_modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 0, 0, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_4xud7"]
-resource_name = "colorisad text"
-length = 2.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../credits:self_modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(0, 0, 1, 1), Color(0, 1, 0, 1), Color(1, 0.67170715, 0.3472638, 1), Color(0, 0.8311795, 0.5184178, 1), Color(1.6364455e-06, 0.65213484, 0.8106972, 1), Color(0.5495791, 0.2561217, 1, 1), Color(0.7117419, 0.3029487, 0.2289322, 1), Color(0.22327253, 0.52311635, 0.42396814, 1), Color(0.7857957, 0.62587464, 0.3666137, 1), Color(6.160736e-06, 0.8801404, 0.753861, 1), Color(1, 0, 0, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_58wfn"]
-_data = {
-&"RESET": SubResource("Animation_nj1t7"),
-&"colorisad text": SubResource("Animation_4xud7")
-}
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
 
 [node name="Control" type="Control" unique_id=209553125]
 layout_mode = 3
@@ -71,18 +52,20 @@ grow_vertical = 2
 texture = ExtResource("2_4xud7")
 expand_mode = 1
 
-[node name="Button" type="Button" parent="TextureRect" unique_id=1194930093]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1459045900]
+libraries/ = SubResource("AnimationLibrary_58wfn")
+autoplay = &"colorisad text"
+
+[node name="Play" type="Button" parent="." unique_id=1194930093]
 custom_maximum_size = Vector2(-1, 100)
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.846
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 426.5
-offset_top = -100.20801
-offset_right = -425.5
-grow_horizontal = 2
-grow_vertical = 0
+anchor_left = 0.08329861
+anchor_top = 0.1783179
+anchor_right = 0.26211804
+anchor_bottom = 0.31103396
+offset_left = 6.0
+offset_right = 6.0
 theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
 theme_override_constants/outline_size = 22
@@ -90,21 +73,140 @@ theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
-text = "Start"
+icon = ExtResource("3_58wfn")
+flat = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1459045900]
-libraries/ = SubResource("AnimationLibrary_58wfn")
-autoplay = &"colorisad text"
+[node name="Options" type="Button" parent="." unique_id=980893292]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08329861
+anchor_top = 0.32337964
+anchor_right = 0.28381944
+anchor_bottom = 0.45609567
+offset_left = 6.0
+offset_right = 6.0
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
+icon = ExtResource("4_bl8vy")
+flat = true
 
-[node name="credits" type="Button" parent="." unique_id=537522249]
-self_modulate = Color(1, 0, 0, 1)
+[node name="Tutorial" type="Button" parent="." unique_id=1586583042]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08329861
+anchor_top = 0.46844134
+anchor_right = 0.32635415
+anchor_bottom = 0.60115737
+offset_left = 6.0
+offset_right = 6.0000305
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
+icon = ExtResource("5_j2a2a")
+flat = true
+
+[node name="Credits" type="Button" parent="." unique_id=1427570472]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08329861
+anchor_top = 0.61350304
+anchor_right = 0.32635415
+anchor_bottom = 0.7462191
+offset_left = 6.0
+offset_top = 3.0517578e-05
+offset_right = 6.0000305
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
+icon = ExtResource("6_lywid")
+flat = true
+
+[node name="Quit" type="Button" parent="." unique_id=1704551738]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08329861
+anchor_top = 0.7585648
+anchor_right = 0.2838194
+anchor_bottom = 0.89128083
+offset_left = 6.0
+offset_top = 3.0517578e-05
+offset_right = 6.0000305
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
+icon = ExtResource("7_j2a2a")
+flat = true
+
+[node name="Creditos" parent="." unique_id=2010975405 instance=ExtResource("8_04ppy")]
+visible = false
 layout_mode = 0
-offset_right = 188.0
-offset_bottom = 107.0
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxEmpty_57qmd")
-text = "Creditos
-"
+offset_left = 902.0
+offset_top = 498.0
+offset_right = 942.0
+offset_bottom = 538.0
 
-[connection signal="button_down" from="TextureRect/Button" to="." method="_on_button_button_down"]
-[connection signal="button_down" from="credits" to="." method="_on_credits_button_down"]
+[node name="Creditos_Image" parent="Creditos" index="0" unique_id=1696352453]
+anchor_left = -12.2
+anchor_top = -10.35
+anchor_right = 5.25
+anchor_bottom = 1.5250031
+
+[node name="X_Creditos" parent="Creditos" index="1" unique_id=1739999509]
+anchor_left = 2.775
+anchor_top = -10.075
+anchor_right = 4.55
+anchor_bottom = -8.825
+
+[node name="Options2" parent="." unique_id=1744667630 instance=ExtResource("9_04ppy")]
+visible = false
+layout_mode = 1
+
+[node name="TextureRect" parent="Options2" index="0" unique_id=436217114]
+offset_left = 3.0
+offset_right = 3.0
+
+[node name="VBoxContainer" parent="Options2" index="1" unique_id=264603825]
+offset_left = 664.0
+offset_right = -317.0
+
+[node name="X" parent="Options2" index="4" unique_id=1489652021]
+offset_left = 804.0
+offset_right = 845.0
+
+[node name="Contato" parent="Options2" index="5" unique_id=442500290]
+offset_left = 3.0
+offset_right = 192.0
+
+[node name="AjudaButtom" parent="Options2" index="6" unique_id=118645225]
+offset_left = 3.0
+offset_right = 181.0
+
+[connection signal="button_down" from="Play" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Creditos/X_Creditos" to="." method="_on_x_creditos_pressed"]
+
+[editable path="Creditos"]
+[editable path="Options2"]

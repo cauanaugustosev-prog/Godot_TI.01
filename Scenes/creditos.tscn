@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://n4o57e011xrp"]
+
+[ext_resource type="Texture2D" uid="uid://byv0jioumnt0f" path="res://arts/Menu/Creditos/Creditos.png" id="1_ykkye"]
+[ext_resource type="Texture2D" uid="uid://maltrxedhtwc" path="res://arts/Menu/Options/X.png" id="2_ompal"]
+
+[node name="Creditos" type="Control" unique_id=2010975405]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 451.0
+offset_top = 249.0
+offset_right = 491.0
+offset_bottom = 289.0
+
+[node name="Creditos_Image" type="TextureRect" parent="." unique_id=1696352453]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.35
+anchor_top = -4.2
+anchor_right = 16.1
+anchor_bottom = 7.675003
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ykkye")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="X_Creditos" type="TextureButton" parent="." unique_id=1739999509]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 13.675
+anchor_top = -3.825
+anchor_right = 15.45
+anchor_bottom = -2.575
+texture_normal = ExtResource("2_ompal")
+ignore_texture_size = true
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="X_Creditos" to="." method="_on_x_creditos_pressed"]

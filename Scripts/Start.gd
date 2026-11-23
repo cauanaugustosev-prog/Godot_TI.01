@@ -1,10 +1,16 @@
 extends Control
 
-
+@onready var popup_creditos: Control = $Creditos
+@onready var popup_options: Control = $Options2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	popup_options.visible = false
+	popup_creditos.visible = false
+	modulate.a = 0.0
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 1.0, 0.35)
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -18,6 +24,24 @@ func _on_button_button_down() -> void:
 	pass # Replace with function body.
 
 
-func _on_credits_button_down() -> void:
-	get_tree().change_scene_to_file("res://Scenes/normal/credits.tscn")
-	pass # Replace with function body.
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_options_pressed() -> void:
+	if popup_options.visible:
+		popup_options.visible = false
+	else:
+		popup_options.visible = true
+		popup_creditos.visible = false
+
+func _on_credits_pressed() -> void:
+	if popup_creditos.visible:
+		popup_creditos.visible = false
+	else:
+		popup_creditos.visible = true
+		popup_options.visible = false
+
+
+func _on_x_creditos_pressed() -> void:
+	popup_creditos.visible = false

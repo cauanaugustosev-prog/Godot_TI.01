@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://cl23nnhbqgcxs"]
+
+[ext_resource type="Texture2D" uid="uid://dq670yglphlgv" path="res://arts/Menu/Options/base.png" id="1_4tmxy"]
+[ext_resource type="Script" uid="uid://cvsr5lvu8n3us" path="res://Scripts/options.gd" id="1_38txh"]
+[ext_resource type="Texture2D" uid="uid://c5t03oml0ku5g" path="res://arts/Menu/Options/switch 4.png" id="2_qyyw6"]
+[ext_resource type="Texture2D" uid="uid://b6aly4nipcd7k" path="res://arts/Menu/Options/baixo.png" id="4_5a0sy"]
+[ext_resource type="Texture2D" uid="uid://beq3iy0qi6dp" path="res://arts/Menu/Options/tela cheia.png" id="5_38txh"]
+[ext_resource type="Texture2D" uid="uid://drjc76weqoac6" path="res://arts/Menu/Options/médio.png" id="5_g5vgl"]
+[ext_resource type="Texture2D" uid="uid://ebnjvdv0yd26" path="res://arts/Menu/Options/janela.png" id="5_hvj8k"]
+[ext_resource type="Texture2D" uid="uid://cv4rwl2mb33ww" path="res://arts/Menu/Options/alto.png" id="7_hvj8k"]
+[ext_resource type="Texture2D" uid="uid://odcspn0e5g12" path="res://arts/Menu/Options/contato.png" id="11_srb65"]
+[ext_resource type="Texture2D" uid="uid://boaiegtujcal3" path="res://arts/Menu/Options/ajuda.png" id="12_fpdr8"]
+[ext_resource type="Texture2D" uid="uid://cnb2810yd2l5p" path="res://arts/Menu/Contato/Contato.png" id="12_qcivb"]
+[ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="13_aag3x"]
+[ext_resource type="Texture2D" uid="uid://44xladc0dfmg" path="res://arts/Menu/Ajuda/Ajuda.png" id="14_033dp"]
+[ext_resource type="Texture2D" uid="uid://maltrxedhtwc" path="res://arts/Menu/Options/X.png" id="16_ojj2c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0e0s"]
+texture = ExtResource("2_qyyw6")
+expand_margin_left = 1.0
+expand_margin_top = 9.0
+expand_margin_right = 1.0
+expand_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nyan4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qcivb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aag3x"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_033dp"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[node name="Options" type="Control" unique_id=1744667630]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("1_38txh")
+janela = ExtResource("5_hvj8k")
+tela_cheia = ExtResource("5_38txh")
+graficos = Array[Texture2D]([ExtResource("4_5a0sy"), ExtResource("5_g5vgl"), ExtResource("7_hvj8k")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=436217114]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34895834
+anchor_top = 0.10493827
+anchor_right = 0.7439236
+anchor_bottom = 0.9106481
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4tmxy")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=264603825]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 661.0
+offset_top = -48.0
+offset_right = -320.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer" unique_id=1678056112]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1732345118]
+layout_mode = 2
+theme_override_constants/separation = 23
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nyan4")
+
+[node name="Music" type="HSlider" parent="VBoxContainer" unique_id=1005856247]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=2023961624]
+layout_mode = 2
+theme_override_constants/separation = 24
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nyan4")
+
+[node name="Vibration" type="HSlider" parent="VBoxContainer" unique_id=1995390837]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=2134940534]
+layout_mode = 2
+theme_override_constants/separation = 26
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nyan4")
+
+[node name="Saturacao" type="HSlider" parent="VBoxContainer" unique_id=611692211]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Graficos" type="TextureButton" parent="." unique_id=284000403]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 195.0
+offset_right = 614.0
+offset_bottom = 259.0
+texture_normal = ExtResource("7_hvj8k")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=768308671]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 195.0
+offset_right = 841.0
+offset_bottom = 257.0
+texture_normal = ExtResource("5_38txh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="X" type="TextureButton" parent="." unique_id=1489652021]
+layout_mode = 0
+offset_left = 802.0
+offset_top = 78.0
+offset_right = 843.0
+offset_bottom = 120.0
+texture_normal = ExtResource("16_ojj2c")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Contato" type="Button" parent="." unique_id=442500290]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3732639
+anchor_top = 0.7839506
+anchor_right = 0.5373264
+anchor_bottom = 0.8611111
+offset_right = 189.0
+offset_bottom = 50.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qcivb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aag3x")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_033dp")
+icon = ExtResource("11_srb65")
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="AjudaButtom" type="Button" parent="." unique_id=118645225]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5642361
+anchor_top = 0.7839506
+anchor_right = 0.71875
+anchor_bottom = 0.8611111
+offset_right = 178.0
+offset_bottom = 50.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qcivb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aag3x")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_033dp")
+icon = ExtResource("12_fpdr8")
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Contato_popup" type="Control" parent="." unique_id=283022300]
+visible = false
+anchors_preset = 0
+anchor_left = 0.39149305
+anchor_top = 0.38425925
+anchor_right = 0.4262153
+anchor_bottom = 0.44598764
+metadata/_edit_use_anchors_ = true
+
+[node name="Contato_Image" type="TextureRect" parent="Contato_popup" unique_id=2041011527]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.025
+anchor_top = 0.05
+anchor_right = 9.525
+anchor_bottom = 4.45
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_qcivb")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="X2" type="TextureButton" parent="Contato_popup" unique_id=1990428458]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 9.0
+offset_right = 360.0
+offset_bottom = 46.0
+texture_normal = ExtResource("16_ojj2c")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="forum" type="LinkButton" parent="Contato_popup" unique_id=470563375]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.35
+anchor_top = 1.6
+anchor_right = 8.825
+anchor_bottom = 2.175
+theme_override_fonts/font = ExtResource("13_aag3x")
+theme_override_font_sizes/font_size = 15
+text = "itch.io/community"
+uri = "https://omnissus.itch.io/overcarrot/community"
+metadata/_edit_use_anchors_ = true
+
+[node name="feedback" type="LinkButton" parent="Contato_popup" unique_id=892506644]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.35
+anchor_top = 2.625
+anchor_right = 8.825
+anchor_bottom = 3.2
+theme_override_fonts/font = ExtResource("13_aag3x")
+theme_override_font_sizes/font_size = 15
+text = "forms/google"
+uri = "https://forms.gle/oN7rRf4mYVtJ7pk9A"
+metadata/_edit_use_anchors_ = true
+
+[node name="Ajuda" type="Control" parent="." unique_id=878181858]
+visible = false
+anchors_preset = 0
+offset_left = 451.0
+offset_top = 249.0
+offset_right = 491.0
+offset_bottom = 289.0
+
+[node name="Contato_Image" type="TextureRect" parent="Ajuda" unique_id=1809170044]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.225
+anchor_top = -2.65
+anchor_right = 10.1
+anchor_bottom = 6.325
+offset_right = 0.00012207031
+offset_bottom = 0.00012207031
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_033dp")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="X3" type="TextureButton" parent="Ajuda" unique_id=187956245]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.9
+anchor_top = -2.3
+anchor_right = 9.85
+anchor_bottom = -1.375
+texture_normal = ExtResource("16_ojj2c")
+ignore_texture_size = true
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[connection signal="value_changed" from="VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Music" to="." method="_on_music_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Vibration" to="." method="_on_vibration_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Saturacao" to="." method="_on_saturacao_value_changed"]
+[connection signal="pressed" from="Graficos" to="." method="_on_graficos_pressed"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="X" to="." method="_on_x_pressed"]
+[connection signal="pressed" from="Contato" to="." method="_on_contato_pressed"]
+[connection signal="pressed" from="AjudaButtom" to="." method="_on_ajuda_buttom_pressed"]
+[connection signal="pressed" from="Contato_popup/X2" to="." method="_on_x_2_pressed"]
+[connection signal="pressed" from="Ajuda/X3" to="." method="_on_x_3_pressed"]
