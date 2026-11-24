@@ -631,7 +631,6 @@ colors = PackedColorArray(0.71533334, 0.74, 0.703, 0.20392157, 0.55, 0.55, 0.55,
 
 [node name="Enemy" type="RigidBody3D" unique_id=994715128]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-visible = false
 collision_layer = 4
 collision_mask = 12
 axis_lock_linear_z = true
