@@ -16,7 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
 
-[sub_resource type="Environment" id="Environment_yefc4"]
+[sub_resource type="Environment" id="Environment_ykqjq"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cjvnb"]
 
@@ -188,7 +190,7 @@ environment = ExtResource("1_bcuua")
 
 [node name="Camera3D" parent="." unique_id=1733883479 instance=ExtResource("2_cqi46")]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 2.891388, -0.24687195, -11.557312)
-environment = SubResource("Environment_yefc4")
+environment = SubResource("Environment_ykqjq")
 fov = 76.0
 far = 4000.0
 
