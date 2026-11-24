@@ -44,7 +44,6 @@ func morrer() -> void:
 	var animator = $Animation
 	animator.play("Dead")
 	GlobalVars.score += ScoreValue
-	$Smoke.restart()
 	
 	linear_velocity = Vector3(0, -16, 0)
 	

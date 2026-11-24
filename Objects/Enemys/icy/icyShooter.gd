@@ -4,7 +4,9 @@ var shoot = preload("res://Objects/Enemys/icy/icy_shoot.tscn")
 @onready var mymarker = $Marker
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"../../../Timer".timeout.connect(_on_timer_timeout)
+	if not $"../../../Timer".timeout.is_connected(_on_timer_timeout):
+		$"../../../Timer".timeout.connect(_on_timer_timeout)
+
 	shootdirection = mymarker.global_rotation
 
 
