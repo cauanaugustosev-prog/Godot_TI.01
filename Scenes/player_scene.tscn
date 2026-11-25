@@ -12,6 +12,10 @@ margin = 0.0
 height = 2.643931
 radius = 0.82177734
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e13mc"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
 [sub_resource type="Animation" id="Animation_7cibt"]
 resource_name = "Imunity"
 length = 5.0
@@ -34,7 +38,7 @@ tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-0.033333335, 0.53333336, 1.14, 1.6733334, 2.333333, 2.7333333, 3.1999996, 3.4666667, 3.8, 3.9666667, 4.3, 4.4333334, 4.866667),
+"times": PackedFloat32Array(-0.099999994, 0.5333, 1.14, 1.6733334, 2.333333, 2.7333333, 3.1999996, 3.4666667, 3.8, 3.9666667, 4.3, 4.4333334, 4.866667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
@@ -42,83 +46,19 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Bonbon_final_fixed_size/Cube:visible")
+tracks/2/path = NodePath("Bonbon_final_fixed_size/Cube:material_overlay")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.1383332, 0.5549999, 1.1816665, 1.7149999, 2.3816664, 2.7749999, 3.2483332, 3.475, 3.8, 3.9666667, 4.3333335, 4.4333334, 4.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.43333334, 0.55, 1.1333333, 1.69, 2.18, 2.71, 3.14, 3.5, 3.7666667, 3.9666667, 4.21, 4.41, 4.5333333, 4.6666665, 4.7264714, 4.766667, 4.812284, 4.8333335, 4.859626, 4.866667, 4.9, 4.907041, 4.964973, 4.972014),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [true, false, true, false, true, false, true, false, true, false, true, false, true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Helice:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.13, 0.555, 1.1816666, 1.7150002, 2.3816667, 2.775, 3.2483335, 3.4750001, 3.8000002, 3.966667, 4.3333335, 4.4333334, 4.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [true, false, true, false, true, false, true, false, true, false, true, false, true]
-}
-
-[sub_resource type="Animation" id="Animation_e13mc"]
-length = 5.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Area3D/CollisionShape3D:disabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Bonbon_final_fixed_size/Cube:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Helice:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"values": [null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e13mc"]
 _data = {
-&"Imunity": SubResource("Animation_7cibt"),
-&"RESET": SubResource("Animation_e13mc")
+&"Imunity": SubResource("Animation_7cibt")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgvuh"]
@@ -164,7 +104,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_efena")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e13mc"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0huo"]
 vertex_color_use_as_albedo = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m31xh"]
@@ -235,11 +175,12 @@ transform = Transform3D(0.4999999, 0, 0, 0, 0.4999999, 0, 0, 0, 0.5, -0.00092208
 
 [node name="Cube" type="MeshInstance3D" parent="player/Bonbon_final_fixed_size" unique_id=1911193826]
 material_override = SubResource("StandardMaterial3D_lgvuh")
+transparency = 0.15790305
 mesh = SubResource("ArrayMesh_jggjn")
 
 [node name="Helice" type="MeshInstance3D" parent="player" unique_id=387810388]
 transform = Transform3D(1, 0, 0, 0, 1, 1.3909066e-08, 0, -1.3909066e-08, 1, -0.027780652, 0.25918844, -0.8948406)
-material_override = SubResource("StandardMaterial3D_e13mc")
+material_override = SubResource("StandardMaterial3D_q0huo")
 mesh = SubResource("ArrayMesh_q0huo")
 script = ExtResource("2_7cibt")
 

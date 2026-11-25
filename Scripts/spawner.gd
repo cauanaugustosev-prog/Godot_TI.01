@@ -33,7 +33,7 @@ func _on_timer_timeout() -> void:
 		if GlobalScript.TimerMinTimeWait > 2:
 			GlobalScript.TimerMinTimeWait -= 0.5
 	summon(randi_range(1,6))
-	if randi_range(0,20) == 10:
+	if randi_range(0,10) == 5 and GlobalScript.DieMonster < 3 and GlobalScript.howmanyHards <= 1:
 		timerTimeChoose(7)
 		await get_tree().create_timer(2).timeout
 		summon(1)
@@ -41,7 +41,7 @@ func _on_timer_timeout() -> void:
 		summon(1)
 		await get_tree().create_timer(0.2).timeout
 		summon(4)
-		score_spawn += 13
+		score_spawn += 15
 		timerTimeChoose(10)
 
 func summon(type: int):
