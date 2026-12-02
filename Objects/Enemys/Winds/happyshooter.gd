@@ -6,7 +6,7 @@ extends Node3D
 func _ready() -> void:
 	$"../../attack".timeout.connect(_on_attack_timeout)
 func _on_attack_timeout() -> void:
-	
+	$attack.wait_time = 5
 	var shoot1 = shoot.instantiate()
 	get_parent().get_parent().add_sibling(shoot1)
 	shoot1.global_position = global_position
@@ -25,7 +25,7 @@ func _on_attack_timeout() -> void:
 	shoot5.speed = 7
 	shoot5.direction = shoot5.global_position - mymarker3.global_position
 	
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.5).timeout
 	
 	var shoot2 = shoot.instantiate()
 	get_parent().get_parent().add_sibling(shoot2)

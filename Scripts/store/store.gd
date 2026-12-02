@@ -43,8 +43,8 @@ func opA():
 	if canBuy == true:
 		if checkRecurses(opAValue) == true:
 			if GlobalVars.howManyShooters < 4:
-				GlobalVars.howManyShooters += 1
-				GlobalVars.dificuty += 0.1
+				GlobalVars.howManyShooters += 2
+				GlobalVars.dificuty += 0.2
 				buy(opAValue)
 				update()
 				print(GlobalVars.howManyShooters)
@@ -89,7 +89,7 @@ func updateStore():
 	$CanvasLayer/money.text = str(GlobalVars.money)
 	
 func update():
-	opAValue = int(150 * GlobalVars.dificuty / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
+	opAValue = int(150 * GlobalVars.dificuty * 1.5 / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
 	$CanvasLayer/Panel/Option1/price1.text = str(opAValue)
 	opDValue = int(200 * (GlobalVars.livesbuy * GlobalVars.dificuty))
 	$CanvasLayer/Panel/Option4/price4.text = str(opDValue)

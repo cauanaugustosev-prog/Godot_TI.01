@@ -198,30 +198,38 @@ attributes = SubResource("CameraAttributesPractical_cjvnb")
 fov = 76.0
 far = 4000.0
 
-[node name="lives" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="1" unique_id=1376010905]
-anchor_left = -4.0054946
-anchor_top = 0.07087828
-anchor_right = -3.226923
-anchor_bottom = 0.12045455
+[node name="panel R" parent="Camera3D/CanvasLayer" parent_id_path=PackedInt32Array(1733883479, 1734479952) index="0" unique_id=183317914]
+anchor_left = 0.0
+anchor_top = 0.0
+offset_left = 1139.0
+offset_top = -0.024000019
+
+[node name="lives" parent="Camera3D/CanvasLayer/panel R" index="1" unique_id=1376010905]
+anchor_left = -5.0290003
+anchor_top = 0.067
+anchor_right = -4.183311
+anchor_bottom = 0.11686935
+offset_left = 0.07330322
+offset_top = 0.3223877
 offset_right = 294.3
 offset_bottom = 66.825
 max_value = 1.0
 value = 1.0
 
-[node name="TextureRect" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="2" unique_id=909500529]
+[node name="TextureRect" parent="Camera3D/CanvasLayer/panel R" index="2" unique_id=909500529]
 anchor_left = -4.313188
 anchor_right = -3.967033
 
-[node name="points_bar" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="3" unique_id=198362516]
+[node name="points_bar" parent="Camera3D/CanvasLayer/panel R" index="3" unique_id=198362516]
 anchor_left = -1.0769228
 anchor_right = -0.25824177
 scale = Vector2(1.2, 1)
 
-[node name="Coin" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="4" unique_id=582863141]
+[node name="Coin" parent="Camera3D/CanvasLayer/panel R" index="4" unique_id=582863141]
 anchor_left = -1.3461539
 anchor_right = -1.0
 
-[node name="points" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="5" unique_id=600730885]
+[node name="points" parent="Camera3D/CanvasLayer/panel R" index="5" unique_id=600730885]
 anchor_left = -0.97252744
 anchor_top = 0.0816641
 anchor_right = -0.41758233
@@ -231,6 +239,11 @@ theme_override_font_sizes/font_size = 17
 text = "Pontos: 0
 
 "
+
+[node name="panel L" parent="Camera3D/CanvasLayer" parent_id_path=PackedInt32Array(1733883479, 1734479952) index="1" unique_id=1279525494]
+anchor_right = 1.0
+offset_right = -1111.54
+offset_bottom = -4.0
 
 [node name="Pause_Buttom" type="Button" parent="Camera3D/CanvasLayer" parent_id_path=PackedInt32Array(1733883479, 1734479952) index="2" unique_id=1277425239]
 process_mode = 3
@@ -333,16 +346,15 @@ autoplay = &"fadeIn"
 
 [node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1733846206]
 anchors_preset = -1
-anchor_left = 0.37586802
-anchor_top = 0.06944449
-anchor_right = 0.62319446
-anchor_bottom = 0.12138894
-offset_left = -11.0
-offset_right = 542.07996
-offset_bottom = 65.34
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -636.0003
+offset_top = -6.16168
+offset_right = 1402.0005
+offset_bottom = 25.383911
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.33, 0.34)
+scale = Vector2(0.095, 0.1)
 step = 0.0
 texture_under = ExtResource("9_quqex")
 texture_progress = ExtResource("10_qs14a")

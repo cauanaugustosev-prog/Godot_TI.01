@@ -663,7 +663,7 @@ mesh = SubResource("ArrayMesh_sjmaw")
 script = ExtResource("2_afpow")
 
 [node name="CAT2" type="MeshInstance3D" parent="." unique_id=105867604]
-transform = Transform3D(0.5, 6.661338e-16, 0, -2.6541036e-16, 0.499516, 0.021994662, 1.16014555e-23, -0.021994662, 0.499516, 0.024328256, 0.8445055, 0.7050926)
+transform = Transform3D(1, 5.303069e-16, 2.3350422e-17, -5.308207e-16, 0.999032, 0.043989323, 2.1506696e-23, -0.043989323, 0.999032, 0.024328256, 0.8445055, 0.7050926)
 visible = false
 material_override = SubResource("StandardMaterial3D_gykph")
 transparency = 1.0
