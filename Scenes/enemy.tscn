@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dtinvasig5ele" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Script" uid="uid://bojcjs6te1lcp" path="res://Scripts/animation.gd" id="2_1f0kj"]
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_afpow"]
+[ext_resource type="Texture2D" uid="uid://cmmlhip8maeat" path="res://arts/particles/alpha/smoke_04_a.png" id="4_287tu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qy1ch"]
 radius = 2.0006104
@@ -223,6 +224,18 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CollisionShape3D:disabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_yefc4"]
@@ -507,6 +520,18 @@ tracks/12/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CollisionShape3D:disabled")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_afpow"]
 _data = {
@@ -616,22 +641,21 @@ _data = {
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afpow"]
+transparency = 1
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.8627451, 1, 0.14117648, 1)
+albedo_texture = ExtResource("4_287tu")
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_b5mq5"]
 material = SubResource("StandardMaterial3D_afpow")
 
 [sub_resource type="Gradient" id="Gradient_dy4ix"]
 offsets = PackedFloat32Array(0.0038461538, 0.30384615, 0.6269231, 1)
-colors = PackedColorArray(7.9643917, 7.457638, 0, 0.2, 0.72, 0, 0, 0.3019608, 0, 0, 0, 0.34509805, 0, 0, 0, 0.28627452)
-
-[sub_resource type="Gradient" id="Gradient_287tu"]
-colors = PackedColorArray(0.71533334, 0.74, 0.703, 0.20392157, 0.55, 0.55, 0.55, 0.21568628)
+colors = PackedColorArray(7.9643917, 7.457638, 0, 1, 0.72, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [node name="Enemy" type="RigidBody3D" unique_id=994715128]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-visible = false
 collision_layer = 4
 collision_mask = 12
 axis_lock_linear_z = true
@@ -646,6 +670,7 @@ ScoreValue = 25
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2089428451]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.0025230374, -0.11297111)
 shape = SubResource("CapsuleShape3D_qy1ch")
+disabled = true
 
 [node name="EnemyVersion1" type="MeshInstance3D" parent="." unique_id=631592828]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.026925828, 0.41226676, 0.5254549)
@@ -713,7 +738,7 @@ texture = SubResource("ViewportTexture_jl155")
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1501513897]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.7485356e-08, -0.6287918)
 emitting = false
-amount = 50
+amount = 100
 lifetime = 2.0
 mesh = SubResource("QuadMesh_b5mq5")
 emission_shape = 3
@@ -724,7 +749,6 @@ initial_velocity_min = 1.0
 initial_velocity_max = 2.0
 color = Color(8.213695, 7.038051, 0, 1)
 color_ramp = SubResource("Gradient_dy4ix")
-color_initial_ramp = SubResource("Gradient_287tu")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]

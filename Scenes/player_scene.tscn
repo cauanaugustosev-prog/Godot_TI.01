@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_7cibt"]
 [ext_resource type="Script" uid="uid://epfdrbscony5" path="res://Scripts/shooter.gd" id="3_e13mc"]
+[ext_resource type="Texture2D" uid="uid://b3yoh6n37t68n" path="res://arts/particles/alpha/smoke_07_strong_a.png" id="4_q0huo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -141,6 +142,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yvgk4")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy1ch"]
+transparency = 1
+albedo_texture = ExtResource("4_q0huo")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2ufl0"]
+material = SubResource("StandardMaterial3D_qy1ch")
+size = Vector2(0.5, 3)
+
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1207398269]
@@ -222,6 +233,18 @@ autostart = true
 
 [node name="Aim" type="Node3D" parent="player" unique_id=1559727347]
 transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -7.170758e-22, -3.7529765e-07, -8.585809)
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="player" unique_id=1845484589]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -2.046131, 5.2788064e-08, 1.2076502)
+amount = 2
+lifetime = 0.3
+mesh = SubResource("QuadMesh_2ufl0")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="player" unique_id=267475313]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 2.0332499, 5.6817566e-08, 1.2998341)
+amount = 2
+lifetime = 0.3
+mesh = SubResource("QuadMesh_2ufl0")
 
 [node name="reset collisor" type="Timer" parent="." unique_id=689288064]
 wait_time = 5.0

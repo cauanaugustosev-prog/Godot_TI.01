@@ -22,8 +22,12 @@ func _physics_process(delta: float) -> void:
 	if direction.x:
 		if Input.is_action_pressed("Shift"):
 			velocity.x = direction.x * SPEED * 2
+			$CPUParticles3D.emitting = true
+			$CPUParticles3D2.emitting = true
 		else:
 			velocity.x = direction.x * SPEED 
+			$CPUParticles3D.emitting = false
+			$CPUParticles3D2.emitting = false
 	else:
 		velocity.x = 0
 	if direction.y:
