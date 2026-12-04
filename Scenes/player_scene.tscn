@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_7cibt"]
+[ext_resource type="Texture2D" uid="uid://yxowoo4jkw47" path="res://arts/particles/alpha/trace_06_a.png" id="2_q0huo"]
 [ext_resource type="Script" uid="uid://epfdrbscony5" path="res://Scripts/shooter.gd" id="3_e13mc"]
-[ext_resource type="Texture2D" uid="uid://b3yoh6n37t68n" path="res://arts/particles/alpha/smoke_07_strong_a.png" id="4_q0huo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -144,7 +144,7 @@ shadow_mesh = SubResource("ArrayMesh_yvgk4")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy1ch"]
 transparency = 1
-albedo_texture = ExtResource("4_q0huo")
+albedo_texture = ExtResource("2_q0huo")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 
