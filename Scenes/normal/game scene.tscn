@@ -293,7 +293,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall" unique_id=1387453397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.005486, 10.606567, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.512806, 10.606567, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall3" type="StaticBody3D" parent="Walls" unique_id=2072396744]
@@ -314,7 +314,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall2" unique_id=432383356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.297944, 14.02417, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.502555, 14.02417, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall4" type="StaticBody3D" parent="Walls" unique_id=44083331]

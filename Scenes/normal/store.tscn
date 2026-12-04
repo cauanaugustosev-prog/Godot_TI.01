@@ -339,7 +339,8 @@ mesh = SubResource("SphereMesh_g4v7s")
 [node name="store map" parent="." unique_id=1269291508 instance=ExtResource("4_b2qca")]
 
 [node name="delay" type="Timer" parent="." unique_id=879559951]
-wait_time = 0.5
+wait_time = 0.1
+one_shot = true
 
 [connection signal="button_down" from="CanvasLayer/Panel/Option1" to="." method="_on_option_1_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option2" to="." method="_on_option_2_button_down"]

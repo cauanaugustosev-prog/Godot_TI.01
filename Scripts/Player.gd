@@ -4,7 +4,7 @@ extends CharacterBody3D
 @export var SPEED = 6.0
 @onready var PlayerBody = $"."
 @onready var camera: Camera3D = $"../../Camera3D"
-
+var SpeedUp = false
 var shootloader = preload("res://Scenes/shoot.tscn")
 func _ready() -> void:
 	$"shot time".wait_time = GlobalVars.shootersWaitTime
@@ -12,22 +12,30 @@ func _ready() -> void:
 		GlobalVars.lives = GlobalVars.limitlives
 	GlobalVars.score = 0
 
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	GlobalScript.player_position = global_position
+	
 
+@warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("Shift"):
+		SpeedUp = not SpeedUp
+	if SpeedUp == true:
+		$CPUParticles3D.emitting = true
+		$CPUParticles3D2.emitting = true
+	else:
+		$CPUParticles3D.emitting = false
+		$CPUParticles3D2.emitting = false
 		# toda esta parte serve para input de computador, pegando as teclas de setas
 	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction.x:
-		if Input.is_action_pressed("Shift"):
+		
+		if SpeedUp == true:
 			velocity.x = direction.x * SPEED * 2
-			$CPUParticles3D.emitting = true
-			$CPUParticles3D2.emitting = true
 		else:
 			velocity.x = direction.x * SPEED 
-			$CPUParticles3D.emitting = false
-			$CPUParticles3D2.emitting = false
 	else:
 		velocity.x = 0
 	if direction.y:

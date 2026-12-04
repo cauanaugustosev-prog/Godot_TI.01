@@ -8,3 +8,23 @@ var howManyShooters = 0 #0
 var shootersWaitTime = 0.6 #0.6
 var LockAim = true #false
 var livesbuy = 0 #0
+var regenerateLife = false
+var cheats = false
+func _process(delta: float) -> void:
+	if cheats == true:
+		if Input.is_action_just_pressed("C Dificult down"):
+			if dificuty > 0.7:
+				dificuty -= 0.5
+		if Input.is_action_just_pressed("C Dificult up"):
+			dificuty += 0.5
+		if Input.is_action_just_pressed("C Imortal"):
+			regenerateLife = not regenerateLife
+		if Input.is_action_just_pressed("C Money"):
+			money += 2000
+		if Input.is_action_just_pressed("C Shooter"):
+			howManyShooters += 2
+		if regenerateLife == true:
+			lives = limitlives
+	if Input.is_action_just_pressed("Cheats"):
+		cheats = true
+	

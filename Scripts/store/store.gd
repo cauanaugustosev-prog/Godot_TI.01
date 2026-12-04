@@ -10,16 +10,17 @@ func _ready() -> void:
 		canBuy = true
 		GlobalVars.money += int(GlobalVars.score)
 		updateStore()
-		update()
+		
 		GlobalVars.score = 0
 	else:
 		cantbuy()
 	print(GlobalVars.money)
-		
+	$CanvasLayer/Panel/Option1.grab_focus()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
+	updateStore()
 	if wait == false:
 		wait = true
 		if Exit == false:

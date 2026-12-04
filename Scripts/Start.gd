@@ -20,13 +20,9 @@ func _ready() -> void:
 	GlobalVars.shootersWaitTime = 0.6
 	GlobalVars.livesbuy = 0
 	GlobalScript.TimerMinTimeWait = 3
+	$Play.grab_focus.call_deferred()
 	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if Input.is_action_pressed("ui_accept"):
-		get_tree().change_scene_to_file("res://Scenes/normal/game scene.tscn")
-	pass
 
 
 func _on_button_button_down() -> void:

@@ -14,7 +14,7 @@ func _ready() -> void:
 	GlobalVars.livesbuy = 0
 	GlobalScript.TimerMinTimeWait = 3
 	pass # Replace with function body.
-
+	$Button2.grab_focus()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
