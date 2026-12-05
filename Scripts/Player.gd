@@ -65,6 +65,17 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			animator.play("Imunity")
 		if GlobalVars.lives <= 0:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
+
+	if area.is_in_group("POWER UP"):
+		match area.tipo:
+			"vida":
+				GlobalVars.lives = min(GlobalVars.lives + 1, GlobalVars.limitlives)
+					
+
+			#"escudo":
+				#ativar_escudo()
+
+		area.collect()
 	pass # Replace with function body.
 	
 
@@ -72,3 +83,5 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 func _on_reset_collisor_timeout() -> void:
 	$Area3D/CollisionShape3D.disabled = false
 	pass # Replace with function body.
+	
+	

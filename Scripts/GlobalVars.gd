@@ -10,6 +10,8 @@ var LockAim = true #false
 var livesbuy = 0 #0
 var regenerateLife = false
 var cheats = false
+var coin_scene: PackedScene = preload("res://Scenes/coin.tscn")
+var coin_lifetime: float = 5.0
 func _process(delta: float) -> void:
 	if cheats == true:
 		if Input.is_action_just_pressed("C Dificult down"):

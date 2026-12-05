@@ -2,6 +2,7 @@ extends RigidBody3D
 var life:int = int(3 * GlobalVars.dificuty)
 var morrendo: bool = false
 var shootloader = preload("res://Scenes/enemy_shoot.tscn")
+@export var coin_amount: int = 1
 @export var ScoreValue: int
 @onready var progresslive = $SubViewport/ProgressBar
 func _ready() -> void:
@@ -44,10 +45,16 @@ func morrer() -> void:
 	var animator = $Animation
 	animator.play("Dead")
 	GlobalVars.score += ScoreValue
-	
+	spawn_coins()
 	linear_velocity = Vector3(0, -16, 0)
 	
 	await $Animation.animation_finished
 	queue_free()
 	
 pass
+
+func spawn_coins() -> void:
+	for i in coin_amount:
+		var coin = GlobalVars.coin_scene.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position + Vector3(i * 1, 0, 0)

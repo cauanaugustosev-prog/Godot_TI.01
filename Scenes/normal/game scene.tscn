@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dwbajh0e6h3k5" path="res://arts/HUD/progress_bar/finish_line.png" id="11_qs14a"]
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
+[ext_resource type="PackedScene" uid="uid://bixf6calwgqvr" path="res://Scenes/spawner_power_ups.tscn" id="16_p5gyr"]
 
 [sub_resource type="Environment" id="Environment_ykqjq"]
 ambient_light_source = 2
@@ -400,6 +401,9 @@ script = ExtResource("13_345u8")
 
 [node name="Options" parent="Pause" index="2" unique_id=1744667630]
 visible = false
+
+[node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
 
 [connection signal="pressed" from="Camera3D/CanvasLayer/Pause_Buttom" to="Pause" method="_on_pause_buttom_pressed"]
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]

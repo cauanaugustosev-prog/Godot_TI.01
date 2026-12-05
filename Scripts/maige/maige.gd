@@ -3,6 +3,7 @@ var direction = 0
 var attacking = false
 var lives = int(7 * GlobalVars.dificuty)
 var attackpreload = preload("res://Objects/Enemys/maige/maige_attack.tscn")
+@export var coin_amount: int = 3
 @onready var wait = $wait
 @onready var timeattack = $timeforattack
 @onready var lifebar = $SubViewport/ProgressBar
@@ -85,6 +86,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		animator.play("out")
 		await animator.animation_finished
 		GlobalVars.score += 100
+		spawn_coins()
 		self.queue_free()
 	if lives == 0:
 		var anim = $SubViewport/ProgressBar/bar
@@ -93,3 +95,9 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		
 		
 	pass # Replace with function body.
+
+func spawn_coins() -> void:
+	for i in coin_amount:
+		var coin = GlobalVars.coin_scene.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position + Vector3(i * 1, 0, 0)

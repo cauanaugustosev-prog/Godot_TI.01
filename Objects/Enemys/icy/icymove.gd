@@ -1,6 +1,7 @@
 extends RigidBody3D
 var live = int(8 * GlobalVars.dificuty)
 var die = false
+@export var coin_amount: int = 3
 @onready var progress = $SubViewport/ProgressBar
 func _ready() -> void:
 	progress.max_value = live
@@ -24,6 +25,7 @@ func _on_bullet_collisor_area_entered(area: Area3D) -> void:
 		progress.value = live
 		if live <= 0:
 			die = true
+			spawn_coins()
 			GlobalScript.DieMonster -= 1
 			GlobalScript.howmanyHards -= 1
 			$AnimationPlayer.play("die")			
@@ -36,3 +38,9 @@ func _on_bullet_collisor_area_entered(area: Area3D) -> void:
 			queue_free()
 		
 	pass # Replace with function body.
+	
+func spawn_coins() -> void:
+	for i in coin_amount:
+		var coin = GlobalVars.coin_scene.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position + Vector3(i * 1, 0, 0)
