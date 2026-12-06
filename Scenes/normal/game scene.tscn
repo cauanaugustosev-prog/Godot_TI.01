@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://da3qslwvthw0j" path="res://Scenes/player_scene.tscn" id="1_adyvh"]
 [ext_resource type="Environment" uid="uid://dam7pgx8o2a8u" path="res://arts/Assets_godot/environment.tres" id="1_bcuua"]
 [ext_resource type="PackedScene" uid="uid://dp4mofxk73l78" path="res://Scenes/camera_3d.tscn" id="2_cqi46"]
-[ext_resource type="Texture2D" uid="uid://d1i1wwwvfti2o" path="res://arts/Pause/pause icon.png" id="3_1kyww"]
+[ext_resource type="Texture2D" uid="uid://c12getdwnlevl" path="res://arts/Pause/pause.png" id="3_cjvnb"]
+[ext_resource type="Script" uid="uid://bjn1kfjj8e8c5" path="res://Scenes/normal/proportion_HUD.gd" id="3_edujq"]
 [ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/enemy_move.tscn" id="5_rt4ng"]
 [ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
 [ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
@@ -13,8 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://c5epghp4iphva" path="res://arts/HUD/progress_bar/progress_bar_empty.png" id="9_quqex"]
 [ext_resource type="Texture2D" uid="uid://5ay41i37yeej" path="res://arts/HUD/progress_bar/progress_bar.png" id="10_qs14a"]
 [ext_resource type="Texture2D" uid="uid://dwbajh0e6h3k5" path="res://arts/HUD/progress_bar/finish_line.png" id="11_qs14a"]
+[ext_resource type="Script" uid="uid://c1l11lda88rr3" path="res://Scenes/normal/canvas_layer.gd" id="11_ve7y7"]
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
+[ext_resource type="Script" uid="uid://cluwdaoqws4rq" path="res://Scenes/normal/texture_size_progress_bar.gd" id="13_p5gyr"]
 
 [sub_resource type="Environment" id="Environment_ykqjq"]
 ambient_light_source = 2
@@ -30,6 +33,10 @@ bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ve7y7"]
 bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ve7y7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5gyr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bdrw4"]
 size = Vector3(1, 39.44763, 40.31079)
@@ -198,53 +205,17 @@ attributes = SubResource("CameraAttributesPractical_cjvnb")
 fov = 76.0
 far = 4000.0
 
-[node name="lives" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="1" unique_id=1376010905]
-anchor_left = -4.0054946
-anchor_top = 0.07087828
-anchor_right = -3.226923
-anchor_bottom = 0.12045455
-offset_right = 294.3
-offset_bottom = 66.825
-max_value = 1.0
-value = 1.0
+[node name="CanvasLayer" parent="Camera3D" index="0" unique_id=1734479952]
+script = ExtResource("3_edujq")
 
-[node name="TextureRect" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="2" unique_id=909500529]
-anchor_left = -4.313188
-anchor_right = -3.967033
-
-[node name="points_bar" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="3" unique_id=198362516]
-anchor_left = -1.0769228
-anchor_right = -0.25824177
-scale = Vector2(1.2, 1)
-
-[node name="Coin" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="4" unique_id=582863141]
-anchor_left = -1.3461539
-anchor_right = -1.0
-
-[node name="points" parent="Camera3D/CanvasLayer/panel R" parent_id_path=PackedInt32Array(1733883479, 183317914) index="5" unique_id=600730885]
-anchor_left = -0.97252744
-anchor_top = 0.0816641
-anchor_right = -0.41758233
-anchor_bottom = 0.21571648
-offset_bottom = 0.0
-theme_override_font_sizes/font_size = 17
-text = "Pontos: 0
-
-"
-
-[node name="Pause_Buttom" type="Button" parent="Camera3D/CanvasLayer" parent_id_path=PackedInt32Array(1733883479, 1734479952) index="2" unique_id=1277425239]
+[node name="Pause_Buttom" type="Button" parent="Camera3D/CanvasLayer" index="0" unique_id=1277425239]
 process_mode = 3
 custom_maximum_size = Vector2(-1, 100)
-anchors_preset = -1
-anchor_left = 0.47135416
-anchor_top = 0.39660493
-anchor_right = 0.54347223
-anchor_bottom = 0.5
-offset_left = 488.0
-offset_top = -229.0
-offset_right = 528.92
-offset_bottom = -196.0
-scale = Vector2(0.67, 0.67)
+offset_left = 1056.9999
+offset_top = 29.000002
+offset_right = 1198.9999
+offset_bottom = 129.0
+scale = Vector2(0.4, 0.4)
 theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
 theme_override_constants/outline_size = 22
@@ -252,9 +223,60 @@ theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cjvnb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_p5gyr")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ve7y7")
-icon = ExtResource("3_1kyww")
+icon = ExtResource("3_cjvnb")
 flat = true
-metadata/_edit_use_anchors_ = true
+
+[node name="panel R" parent="Camera3D/CanvasLayer" index="1" unique_id=183317914]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ve7y7")
+
+[node name="lives" parent="Camera3D/CanvasLayer/panel R" index="1" unique_id=1376010905]
+anchors_preset = -1
+anchor_left = -4.0824175
+anchor_top = 0.07087828
+anchor_right = -3.3038456
+anchor_bottom = 0.12045455
+offset_left = 235.37192
+offset_right = 670.7739
+max_value = 1.0
+value = 1.0
+
+[node name="TextureRect" parent="Camera3D/CanvasLayer/panel R" index="2" unique_id=909500529]
+anchors_preset = -1
+anchor_left = -4.3901124
+anchor_right = -4.0439568
+offset_left = 183.3719
+offset_right = 248.3719
+
+[node name="points_bar" parent="Camera3D/CanvasLayer/panel R" index="3" unique_id=198362516]
+anchors_preset = -1
+anchor_left = -1.0109887
+anchor_right = -0.19230777
+offset_left = 767.37195
+offset_right = 935.3718
+scale = Vector2(1.2, 1)
+
+[node name="Coin" parent="Camera3D/CanvasLayer/panel R" index="4" unique_id=582863141]
+anchors_preset = -1
+anchor_left = -1.2802198
+anchor_right = -0.934066
+offset_left = 720.3719
+offset_right = 785.3719
+
+[node name="points" parent="Camera3D/CanvasLayer/panel R" index="5" unique_id=600730885]
+anchors_preset = -1
+anchor_left = -0.9065934
+anchor_top = 0.0816641
+anchor_right = -0.35164827
+anchor_bottom = 0.21571648
+offset_left = 791.3719
+offset_top = 37.0
+offset_right = 886.9456
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 17
+text = "Pontos: 0"
+
+[node name="panel L" parent="Camera3D/CanvasLayer" index="2" unique_id=1279525494]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_p5gyr")
 
 [node name="Spawner" type="Node3D" parent="." unique_id=219604992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.874157, -0.670311)
@@ -330,48 +352,39 @@ libraries/ = SubResource("AnimationLibrary_104do")
 autoplay = &"fadeIn"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=352767973]
+script = ExtResource("11_ve7y7")
 
 [node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1733846206]
-anchors_preset = -1
-anchor_left = 0.37586802
-anchor_top = 0.06944449
-anchor_right = 0.62319446
-anchor_bottom = 0.12138894
-offset_left = -11.0
-offset_right = 542.07996
-offset_bottom = 65.34
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.33, 0.34)
+offset_left = 405.3719
+offset_top = 31.000006
+offset_right = 1243.372
+offset_bottom = 130.0
+scale = Vector2(0.35, 0.361)
+size_flags_horizontal = 4
 step = 0.0
 texture_under = ExtResource("9_quqex")
 texture_progress = ExtResource("10_qs14a")
 texture_progress_offset = Vector2(22, 22)
-metadata/_edit_use_anchors_ = true
+script = ExtResource("13_p5gyr")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1652870027]
 anchors_preset = -1
-anchor_left = 0.483
-anchor_right = 0.521
-anchor_bottom = 0.035
-offset_left = 3.5839844
-offset_top = 35.0
-offset_right = 0.8079834
-offset_bottom = 35.32
+anchor_left = 0.4861111
+anchor_top = 0.054012347
+anchor_right = 0.5217014
+anchor_bottom = 0.08950617
 grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=894364256]
-anchors_preset = -1
-anchor_left = 0.6050347
-anchor_top = 0.040123455
-anchor_right = 0.6354167
-anchor_bottom = 0.12791999
-offset_left = -18.0
-offset_right = -18.0
+visible = false
+offset_left = 678.0
+offset_top = 30.0
+offset_right = 728.0
+offset_bottom = 99.0
 texture = ExtResource("11_qs14a")
 expand_mode = 1
 stretch_mode = 5
-metadata/_edit_use_anchors_ = true
 
 [node name="change time" type="AnimationPlayer" parent="." unique_id=744827495]
 libraries/ = SubResource("AnimationLibrary_quqex")
@@ -379,23 +392,27 @@ libraries/ = SubResource("AnimationLibrary_quqex")
 [node name="Pause" parent="." unique_id=1877802314 instance=ExtResource("12_jkiog")]
 process_mode = 3
 visible = false
-offset_left = 73.99999
-offset_top = 60.999992
-offset_right = 74.0
-offset_bottom = 61.0
-scale = Vector2(0.85, 0.85)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 28.00001
+offset_bottom = 28.000017
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.55, 0.55)
 script = ExtResource("13_345u8")
-
-[node name="Options" parent="Pause" index="2" unique_id=1744667630]
-visible = false
 
 [connection signal="pressed" from="Camera3D/CanvasLayer/Pause_Buttom" to="Pause" method="_on_pause_buttom_pressed"]
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]
 [connection signal="pressed" from="Pause/VBoxContainer/Voltar" to="Pause" method="_on_voltar_pressed"]
 [connection signal="pressed" from="Pause/VBoxContainer/opçoes" to="Pause" method="_on_opçoes_pressed"]
+[connection signal="pressed" from="Pause/VBoxContainer/ajuda_pause" to="Pause" method="_on_ajuda_pause_pressed"]
 [connection signal="pressed" from="Pause/VBoxContainer/reiniciar" to="Pause" method="_on_reiniciar_pressed"]
 [connection signal="pressed" from="Pause/VBoxContainer/fechar" to="Pause" method="_on_fechar_pressed"]
+[connection signal="pressed" from="Pause/Ajuda/X3" to="Pause" method="_on_x_3_pressed"]
 
 [editable path="Camera3D"]
 [editable path="Mapa2_0"]
 [editable path="Pause"]
+[editable path="Pause/Options"]
+[editable path="Pause/Ajuda"]

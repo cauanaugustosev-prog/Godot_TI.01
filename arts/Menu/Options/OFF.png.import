@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1i1wwwvfti2o"
-path="res://.godot/imported/pause icon.png-0cf6abf603c14561c900af6fc3127052.ctex"
+uid="uid://2dlawljtdscu"
+path="res://.godot/imported/OFF.png-4eef68ca1ed014b1a875814787819741.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Pause/pause icon.png"
-dest_files=["res://.godot/imported/pause icon.png-0cf6abf603c14561c900af6fc3127052.ctex"]
+source_file="res://arts/Menu/Options/OFF.png"
+dest_files=["res://.godot/imported/OFF.png-4eef68ca1ed014b1a875814787819741.ctex"]
 
 [params]
 

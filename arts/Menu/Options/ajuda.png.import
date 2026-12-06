@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://boaiegtujcal3"
-path="res://.godot/imported/ajuda.png-e54a2efd6f3f316f7f6098afce99b9e8.ctex"
+uid="uid://dymh1wgjuc6f7"
+path="res://.godot/imported/AJUDA.png-9fee4da97e10f11e7805c0b962f92a06.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Menu/Options/ajuda.png"
-dest_files=["res://.godot/imported/ajuda.png-e54a2efd6f3f316f7f6098afce99b9e8.ctex"]
+source_file="res://arts/Menu/Options/AJUDA.png"
+dest_files=["res://.godot/imported/AJUDA.png-9fee4da97e10f11e7805c0b962f92a06.ctex"]
 
 [params]
 

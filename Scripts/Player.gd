@@ -8,6 +8,8 @@ extends CharacterBody3D
 var shootloader = preload("res://Scenes/shoot.tscn")
 func _ready() -> void:
 	$"shot time".wait_time = GlobalVars.shootersWaitTime
+	GlobalVars.lives = GlobalVars.limitlives
+	GlobalVars.score = 0
 	if GlobalVars.lives > GlobalVars.limitlives:
 		GlobalVars.lives = GlobalVars.limitlives
 	GlobalVars.score = 0
@@ -44,6 +46,7 @@ func _on_timer_timeout() -> void:
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
 		camera.shake(0.5, 0.5)
+		GlobalVars.vibrar(200, 0.7)
 		$"../reset collisor".start()
 		GlobalScript.TimerMinTimeWait += 1
 		if GlobalVars.lives > 0:
@@ -55,8 +58,6 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
 	pass # Replace with function body.
 	
-
-
 func _on_reset_collisor_timeout() -> void:
 	$Area3D/CollisionShape3D.disabled = false
 	pass # Replace with function body.
