@@ -49,6 +49,7 @@ shot=""
 enemy=""
 joystick_hud=""
 "POWER UP"=""
+
 [gui]
 
 common/snap_controls_to_pixels=false

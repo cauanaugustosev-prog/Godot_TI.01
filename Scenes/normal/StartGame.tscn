@@ -309,6 +309,7 @@ offset_right = 1034.0
 offset_bottom = 181.0
 
 [node name="Options2" parent="." unique_id=1744667630 instance=ExtResource("9_04ppy")]
+visible = false
 layout_mode = 0
 
 [node name="X" parent="Options2" index="2" unique_id=1489652021]
