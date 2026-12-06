@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var SPEED = 6.0
 @onready var PlayerBody = $"."
 @onready var camera: Camera3D = $"../../Camera3D"
+@export var shield_scene: PackedScene
 var SpeedUp = false
 var shootloader = preload("res://Scenes/shoot.tscn")
 func _ready() -> void:
@@ -56,29 +57,28 @@ func _on_timer_timeout() -> void:
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
+	if area.is_in_group("POWER UP"):
+		match area.tipo:
+			"vida":
+				GlobalVars.lives = min(GlobalVars.lives + 1, GlobalVars.limitlives)
+	
+			"escudo":
+				$Shieldplayer.ativar()
+		area.collect()
+		
+	if $Shieldplayer.visible:
+		return
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
 		camera.shake(0.5, 0.5)
 		GlobalVars.vibrar(200, 0.7)
 		$"../reset collisor".start()
 		GlobalScript.TimerMinTimeWait += 1
 		if GlobalVars.lives > 0:
-			$Area3D/CollisionShape3D.disabled = true
 			GlobalVars.lives -= 1
 			var animator = $AnimationPlayer
 			animator.play("Imunity")
 		if GlobalVars.lives <= 0:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
-
-	if area.is_in_group("POWER UP"):
-		match area.tipo:
-			"vida":
-				GlobalVars.lives = min(GlobalVars.lives + 1, GlobalVars.limitlives)
-					
-
-			#"escudo":
-				#ativar_escudo()
-
-		area.collect()
 	pass # Replace with function body.
 	
 func _on_reset_collisor_timeout() -> void:

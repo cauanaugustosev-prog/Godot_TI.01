@@ -1,9 +1,9 @@
 extends Marker3D
 
-@export var powerup_scene: PackedScene
+@export var powerup_scenes: Array[PackedScene]
 
-@export var spawn_delay_min: float = 20.0
-@export var spawn_delay_max: float = 40.0
+@export var spawn_delay_min: float = 15.0
+@export var spawn_delay_max: float = 20.0
 
 @export var spawn_height: float = 8.0
 @export var fall_time: float = 2.0
@@ -33,11 +33,11 @@ func summon() -> void:
 	if not game_active:
 		return
 
-	if powerup_scene == null:
-		print("POWER UP SCENE ESTA VAZIO")
+	if powerup_scenes.is_empty():
 		return
 
-	active_powerup = powerup_scene.instantiate() as Node3D
+	var chosen_scene = powerup_scenes.pick_random()
+	active_powerup = chosen_scene.instantiate() as Node3D
 
 	if active_powerup == null:
 		return
