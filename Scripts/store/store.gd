@@ -10,16 +10,17 @@ func _ready() -> void:
 		canBuy = true
 		GlobalVars.money += int(GlobalVars.score)
 		updateStore()
-		update()
+		
 		GlobalVars.score = 0
 	else:
 		cantbuy()
 	print(GlobalVars.money)
-		
+	$CanvasLayer/Panel/Option1.grab_focus()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
+	updateStore()
 	if wait == false:
 		wait = true
 		if Exit == false:
@@ -43,8 +44,8 @@ func opA():
 	if canBuy == true:
 		if checkRecurses(opAValue) == true:
 			if GlobalVars.howManyShooters < 4:
-				GlobalVars.howManyShooters += 1
-				GlobalVars.dificuty += 0.1
+				GlobalVars.howManyShooters += 2
+				GlobalVars.dificuty += 0.2
 				buy(opAValue)
 				update()
 				print(GlobalVars.howManyShooters)
@@ -89,7 +90,7 @@ func updateStore():
 	$CanvasLayer/money.text = str(GlobalVars.money)
 	
 func update():
-	opAValue = int(150 * GlobalVars.dificuty / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
+	opAValue = int(150 * GlobalVars.dificuty * 1.5 / GlobalVars.shootersWaitTime * (GlobalVars.howManyShooters + 1))
 	$CanvasLayer/Panel/Option1/price1.text = str(opAValue)
 	opDValue = int(200 * (GlobalVars.livesbuy * GlobalVars.dificuty))
 	$CanvasLayer/Panel/Option4/price4.text = str(opDValue)

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
 [ext_resource type="Script" uid="uid://cluwdaoqws4rq" path="res://Scenes/normal/texture_size_progress_bar.gd" id="13_p5gyr"]
+[ext_resource type="PackedScene" uid="uid://bixf6calwgqvr" path="res://Scenes/spawner_power_ups.tscn" id="16_p5gyr"]
 
 [sub_resource type="Environment" id="Environment_ykqjq"]
 ambient_light_source = 2
@@ -302,7 +303,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall" unique_id=1387453397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.005486, 10.606567, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.512806, 10.606567, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall3" type="StaticBody3D" parent="Walls" unique_id=2072396744]
@@ -323,7 +324,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall2" unique_id=432383356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.297944, 14.02417, -19.655396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.502555, 14.02417, -19.655396)
 shape = SubResource("BoxShape3D_bdrw4")
 
 [node name="wall4" type="StaticBody3D" parent="Walls" unique_id=44083331]
@@ -401,6 +402,9 @@ grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(0.55, 0.55)
 script = ExtResource("13_345u8")
+
+[node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
 
 [connection signal="pressed" from="Camera3D/CanvasLayer/Pause_Buttom" to="Pause" method="_on_pause_buttom_pressed"]
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]

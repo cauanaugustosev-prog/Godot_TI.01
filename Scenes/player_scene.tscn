@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dj7s037ko146u" path="res://Scripts/Player.gd" id="1_7cibt"]
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_7cibt"]
 [ext_resource type="Script" uid="uid://epfdrbscony5" path="res://Scripts/shooter.gd" id="3_e13mc"]
+[ext_resource type="Texture2D" uid="uid://btij0yspjgasv" path="res://arts/particles/alpha/smoke_08_a.png" id="4_q0huo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -11,6 +12,10 @@ radius = 0.312
 margin = 0.0
 height = 2.643931
 radius = 0.82177734
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e13mc"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_7cibt"]
 resource_name = "Imunity"
@@ -34,43 +39,27 @@ tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.53333336, 1.14, 1.6733334, 2.333333, 2.7333333, 3.1999996, 3.4666667, 3.8, 3.9666667, 4.3, 4.4333334, 4.866667),
+"times": PackedFloat32Array(-0.099999994, 0.5333, 1.14, 1.6733334, 2.333333, 2.7333333, 3.1999996, 3.4666667, 3.8, 3.9666667, 4.3, 4.4333334, 4.866667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
 }
-
-[sub_resource type="Animation" id="Animation_e13mc"]
-length = 5.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Area3D/CollisionShape3D:disabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bonbon_final_fixed_size/Cube:material_overlay")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.55, 1.1333333, 1.69, 2.18, 2.71, 3.14, 3.5, 3.7666667, 3.9666667, 4.21, 4.41, 4.5333333, 4.6666665, 4.7264714, 4.766667, 4.812284, 4.8333335, 4.859626, 4.866667, 4.9, 4.907041, 4.964973, 4.972014),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0]
+"values": [null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e13mc"]
 _data = {
-&"Imunity": SubResource("Animation_7cibt"),
-&"RESET": SubResource("Animation_e13mc")
+&"Imunity": SubResource("Animation_7cibt")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgvuh"]
@@ -116,7 +105,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_efena")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e13mc"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0huo"]
 vertex_color_use_as_albedo = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m31xh"]
@@ -153,6 +142,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yvgk4")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy1ch"]
+transparency = 1
+albedo_texture = ExtResource("4_q0huo")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2ufl0"]
+material = SubResource("StandardMaterial3D_qy1ch")
+size = Vector2(0.5, 1)
+
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1207398269]
@@ -172,7 +171,7 @@ wait_time = 0.6
 autostart = true
 
 [node name="Area3D" type="Area3D" parent="player" unique_id=157607832 groups=["enemy shoot"]]
-collision_mask = 20
+collision_mask = 148
 priority = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player/Area3D" unique_id=1208246128]
@@ -187,11 +186,12 @@ transform = Transform3D(0.4999999, 0, 0, 0, 0.4999999, 0, 0, 0, 0.5, -0.00092208
 
 [node name="Cube" type="MeshInstance3D" parent="player/Bonbon_final_fixed_size" unique_id=1911193826]
 material_override = SubResource("StandardMaterial3D_lgvuh")
+transparency = 0.15790305
 mesh = SubResource("ArrayMesh_jggjn")
 
 [node name="Helice" type="MeshInstance3D" parent="player" unique_id=387810388]
 transform = Transform3D(1, 0, 0, 0, 1, 1.3909066e-08, 0, -1.3909066e-08, 1, -0.027780652, 0.25918844, -0.8948406)
-material_override = SubResource("StandardMaterial3D_e13mc")
+material_override = SubResource("StandardMaterial3D_q0huo")
 mesh = SubResource("ArrayMesh_q0huo")
 script = ExtResource("2_7cibt")
 
@@ -233,6 +233,27 @@ autostart = true
 
 [node name="Aim" type="Node3D" parent="player" unique_id=1559727347]
 transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -7.170758e-22, -3.7529765e-07, -8.585809)
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="player" unique_id=1845484589]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.046130896, 6.406878e-08, 1.4657227)
+amount = 30
+lifetime = 0.5
+mesh = SubResource("QuadMesh_2ufl0")
+direction = Vector3(0, -1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 10.0
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="player" unique_id=267475313]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.033249855, 6.809827e-08, 1.5579066)
+emitting = false
+amount = 30
+lifetime = 0.5
+mesh = SubResource("QuadMesh_2ufl0")
+direction = Vector3(0, -1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 10.0
 
 [node name="reset collisor" type="Timer" parent="." unique_id=689288064]
 wait_time = 5.0

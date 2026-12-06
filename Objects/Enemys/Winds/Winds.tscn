@@ -255,6 +255,69 @@ emission_energy_multiplier = 16.0
 [sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
 size = Vector3(0.032165527, 2.1132813, 0.045898438)
 
+[sub_resource type="Animation" id="Animation_0x1c5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goin up/effect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Goin up/effect2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Goin up/effect3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Goin up/effect4:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Goin up/effect5:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_dp5to"]
 resource_name = "moves winds"
 length = 1.5
@@ -426,9 +489,70 @@ tracks/13/keys = {
 "update": 0,
 "values": [0.5, 0.5, 1.0]
 }
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Goin up/effect:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.05, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Goin up/effect2:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(1.04, 1.12, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Goin up/effect3:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.07, 1.41),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Goin up/effect4:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(1.17, 1.22, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Goin up/effect5:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(1.24, 1.34, 1.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5nkke"]
 _data = {
+&"RESET": SubResource("Animation_0x1c5"),
 &"moves winds": SubResource("Animation_dp5to")
 }
 
@@ -917,13 +1041,13 @@ script = ExtResource("1_igbf1")
 transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.9541276, -0.25565776)
 
 [node name="Braço-E" type="MeshInstance3D" parent="BonecodeNeve" unique_id=2016952586]
-transform = Transform3D(0.95572746, 0.28422755, 0.07615861, -0.2842276, 0.958693, -0.011068117, -0.07615855, -0.011068269, 0.99703497, 0.6444286, 1.3601367, 0.010698631)
+transform = Transform3D(0.9557272, 0.2842275, 0.076158606, -0.28422755, 0.95869285, -0.011068115, -0.07615854, -0.011068267, 0.99703485, 0.6444286, 1.3601367, 0.010698631)
 material_override = SubResource("StandardMaterial3D_2463d")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_1r4y1")
 
 [node name="Snowman" type="MeshInstance3D" parent="BonecodeNeve/Braço-E" unique_id=1439671564]
-transform = Transform3D(0.94690937, -0.3105463, -0.08321067, 0.31054655, 0.95046496, -0.013272768, 0.08321073, -0.013272673, 0.99644333, -0.44243112, -0.64556086, -0.051219583)
+transform = Transform3D(0.94690937, -0.31054628, -0.08321066, 0.31054655, 0.9504649, -0.013272766, 0.08321073, -0.013272672, 0.9964432, -0.44243112, -0.64556086, -0.051219583)
 material_override = SubResource("StandardMaterial3D_0ehk1")
 transparency = 1.0
 mesh = SubResource("ArrayMesh_do4iv")
@@ -953,36 +1077,41 @@ script = ExtResource("2_6o6bu")
 shape = SubResource("SphereShape3D_sjs3p")
 
 [node name="Goin up" type="Node3D" parent="." unique_id=194346134]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, -8.940697e-08, 0, 8.940697e-08, 1.3, 0, -0.7478835, -0.20039481)
+transform = Transform3D(1.3, 0, 0, 0, 1.3, -8.940697e-08, 0, 8.940697e-08, 1.3, 0, 2.1184778, 0.5676445)
 
 [node name="effect" type="MeshInstance3D" parent="Goin up" unique_id=104285853]
-transform = Transform3D(1.1513511, 0, 0, 0, 1, 0, 0, 0, 1.0648987, 0.44786865, 1.3888208, 1.4205228)
+transform = Transform3D(1.1513511, 0, 0, 0, 1, 0, 0, 0, 1.0648987, 0.44786865, 0.9681559, 1.307806)
+visible = false
 material_override = SubResource("StandardMaterial3D_du1vx")
 transparency = 1.0
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="effect2" type="MeshInstance3D" parent="Goin up" unique_id=1715764151]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0.23472464, 1.0614069, -0.36663064)
+transform = Transform3D(1.727, 0, 0, 0, 1.5, 0, 0, 0, 1.598, 0.23472464, 0.6304189, -0.4821135)
+visible = false
 material_override = SubResource("StandardMaterial3D_du1vx")
-transparency = 0.5
+transparency = 1.0
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="effect3" type="MeshInstance3D" parent="Goin up" unique_id=1022599787]
-transform = Transform3D(1.1513511, 0, 0, 0, 1, 0, 0, 0, 1.0648987, -0.7887036, 0.99422395, 0.6294858)
+transform = Transform3D(1.1513511, 0, 0, 0, 1, 0, 0, 0, 1.0648987, -0.7887036, 1.9589206, 0.8879755)
+visible = false
 material_override = SubResource("StandardMaterial3D_du1vx")
 transparency = 1.0
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="effect4" type="MeshInstance3D" parent="Goin up" unique_id=1272940538]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 2.358673, 2.0280628, -0.09345001)
+transform = Transform3D(1.151, 0, 0, 0, 1, 0, 0, 0, 1.065, 2.358673, 1.6011477, -0.20784153)
+visible = false
 material_override = SubResource("StandardMaterial3D_du1vx")
-transparency = 0.5
+transparency = 1.0
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="effect5" type="MeshInstance3D" parent="Goin up" unique_id=132057887]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 1.3579164, 0.30423126, 0.24478486)
+transform = Transform3D(1.1513511, 0, 0, 0, 1, 0, 0, 0, 1.0648987, 1.3579998, 2.4928434, 0.6147901)
+visible = false
 material_override = SubResource("StandardMaterial3D_du1vx")
-transparency = 0.5
+transparency = 1.0
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="winds move" type="AnimationPlayer" parent="Goin up" unique_id=1292163736]

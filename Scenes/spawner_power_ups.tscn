@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bixf6calwgqvr"]
+
+[ext_resource type="Script" uid="uid://cxckp4frjg0cp" path="res://Scenes/spawner_power_ups.gd" id="1_qxrow"]
+[ext_resource type="PackedScene" uid="uid://ddmmno7v2ox76" path="res://Scenes/power_uplife.tscn" id="2_6lep4"]
+
+[node name="SpawnerPowerUps" type="Marker3D" unique_id=1050182521]
+script = ExtResource("1_qxrow")
+powerup_scene = ExtResource("2_6lep4")
+
+[node name="Timer" type="Timer" parent="." unique_id=694119561]
+wait_time = 5.0
+one_shot = true

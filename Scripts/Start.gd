@@ -36,6 +36,7 @@ func _ready() -> void:
 	GlobalVars.shootersWaitTime = 0.6
 	GlobalVars.livesbuy = 0
 	GlobalScript.TimerMinTimeWait = 3
+	$Play.grab_focus.call_deferred()
 	pass
 
 func _process(delta: float) -> void:

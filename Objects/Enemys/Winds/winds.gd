@@ -1,4 +1,5 @@
 extends CharacterBody3D
+@export var coin_amount: int = 2
 @onready var R = $R
 @onready var L = $L
 var lives = int(4 * GlobalVars.dificuty)
@@ -73,6 +74,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		if lives <= 0:
 			die = true
 			Return()
+			spawn_coins()
 			$CollisionShape3D.disabled = true
 			$attack.stop()
 			$stat.play("die already")
@@ -80,3 +82,10 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			GlobalScript.DieMonster -= 1
 			GlobalVars.score += 50
 			queue_free()
+	
+	
+func spawn_coins() -> void:
+	for i in coin_amount:
+		var coin = GlobalVars.coin_scene.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position + Vector3(i * 1, 0, 0)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bjigqno0rjdml" path="res://Scripts/shoot.gd" id="1_tqo62"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 0.2
+radius = 0.29593375
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbgdf"]
 albedo_color = Color(0.9308453, 0.35300276, 1.92523e-07, 1)
@@ -158,7 +158,7 @@ shape = SubResource("SphereShape3D_g4v7s")
 transform = Transform3D(0.9989842, 1.012836e-09, 0.045056168, 0.045056168, -4.4938385e-08, -0.9989842, 1.0128358e-09, 1, -4.4938375e-08, 0, 0, 0.12065685)
 
 [node name="Cylinder" type="MeshInstance3D" parent="Area3D/CollisionShape3D/carrot_2" unique_id=1614408544]
-transform = Transform3D(0.29999995, 3.2196468e-15, -1.8626451e-09, -2.6367797e-15, 0.29999998, 0, 1.8626451e-09, -1.7763568e-15, 0.29999995, 0, 0, 0)
+transform = Transform3D(0.6, 2.6367801e-15, -3.725291e-09, -5.2735602e-15, 0.3, 3.552714e-15, 3.725291e-09, -1.776357e-15, 0.6, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_mbgdf")
 mesh = SubResource("ArrayMesh_tqo62")
 

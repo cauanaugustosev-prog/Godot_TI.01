@@ -418,26 +418,6 @@ mesh = SubResource("ArrayMesh_8pwoh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7156823, 0.03983149, 1.4314563)
 mesh = SubResource("ArrayMesh_eth1u")
 
-[node name="tree_023" type="MeshInstance3D" parent="Map1" unique_id=268886639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037934534, 0.03983149, -0.5383976)
-mesh = SubResource("ArrayMesh_eth1u")
-
-[node name="tree_024" type="MeshInstance3D" parent="Map1" unique_id=1141504829]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29205108, 0.03983149, 0.1201126)
-mesh = SubResource("ArrayMesh_eth1u")
-
-[node name="tree_025" type="MeshInstance3D" parent="Map1" unique_id=886341793]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24212861, 0.03983149, 0.31879014)
-mesh = SubResource("ArrayMesh_eth1u")
-
-[node name="tree_026" type="MeshInstance3D" parent="Map1" unique_id=1573666960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24212861, 0.03983149, -1.1618602)
-mesh = SubResource("ArrayMesh_eth1u")
-
-[node name="tree_027" type="MeshInstance3D" parent="Map1" unique_id=1486597176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3555982, 0.03983149, -1.1618602)
-mesh = SubResource("ArrayMesh_eth1u")
-
 [node name="tree_028" type="MeshInstance3D" parent="Map1" unique_id=1931548234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4672482, 0.03983149, 0.9019167)
 mesh = SubResource("ArrayMesh_eth1u")
