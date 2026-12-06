@@ -19,29 +19,18 @@ script = ExtResource("1_86a6h")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1734479952]
 
 [node name="panel R" type="Panel" parent="CanvasLayer" unique_id=183317914]
-anchors_preset = -1
-anchor_left = 0.84702086
-anchor_top = -0.002
-anchor_right = 1.0043403
-anchor_bottom = 1.0
-offset_left = 0.2319336
-offset_top = 0.296
-offset_right = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+offset_right = 0.7680664
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/panel R" unique_id=582437780]
+[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/panel R" unique_id=582437780 groups=["joystick_hud"]]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 74.0
-offset_top = 535.0
-offset_right = -62.0
-offset_bottom = -74.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 114.23193
+offset_top = 550.0
+offset_right = 114.23193
+offset_bottom = 550.0
+grow_horizontal = 0
 joystick_size = 150.0
 tip_size = 45.0
 action_left = &"ui_accept"
@@ -51,102 +40,72 @@ action_down = &"Shift"
 
 [node name="lives" type="TextureProgressBar" parent="CanvasLayer/panel R" unique_id=1376010905]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -3.8681319
-anchor_top = 0.07241908
-anchor_right = -3.0536265
-anchor_bottom = 0.124283485
-offset_right = 287.76
-offset_bottom = 65.39187
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.34, 0.34)
+offset_left = 252.00002
+offset_top = 31.069994
+offset_right = 688.0
+offset_bottom = 130.06999
+scale = Vector2(0.35, 0.35)
 max_value = 5.0
 value = 5.0
 texture_under = ExtResource("2_fxq6n")
 texture_progress = ExtResource("3_jvsei")
 texture_progress_offset = Vector2(15.72, 23)
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/panel R" unique_id=909500529]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -4.175824
-anchor_top = 0.04468413
-anchor_right = -3.8296704
-anchor_bottom = 0.15254237
+offset_left = 200.0
+offset_top = 16.0
+offset_right = 265.0
+offset_bottom = 81.0
 texture = ExtResource("4_u72ve")
 expand_mode = 1
 stretch_mode = 5
-metadata/_edit_use_anchors_ = true
 
 [node name="points_bar" type="TextureRect" parent="CanvasLayer/panel R" unique_id=198362516]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.0604396
-anchor_top = -0.0030816642
-anchor_right = -0.24175824
-anchor_bottom = 0.20030816
+offset_left = 784.00006
+offset_top = 25.999992
+offset_right = 952.0
+offset_bottom = 70.0
 texture = ExtResource("5_37r0i")
 expand_mode = 1
 stretch_mode = 5
-metadata/_edit_use_anchors_ = true
 
 [node name="Coin" type="TextureRect" parent="CanvasLayer/panel R" unique_id=582863141]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.3296703
-anchor_top = 0.040061634
-anchor_right = -0.9835164
-anchor_bottom = 0.14791986
-offset_right = -1.5258789e-05
+offset_left = 737.0
+offset_top = 16.0
+offset_right = 802.0
+offset_bottom = 81.0
 texture = ExtResource("6_0dl0p")
 expand_mode = 1
 stretch_mode = 5
-metadata/_edit_use_anchors_ = true
 
 [node name="points" type="Label" parent="CanvasLayer/panel R" unique_id=600730885]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.9395604
-anchor_top = 0.0770416
-anchor_right = -0.3846154
-anchor_bottom = 0.21109399
-offset_bottom = 0.13404846
+offset_left = 805.0
+offset_top = 36.0
+offset_right = 896.0
+offset_bottom = 60.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("7_4jh8l")
-theme_override_font_sizes/font_size = 21
-text = "Score: 0
-
-"
-metadata/_edit_use_anchors_ = true
+theme_override_font_sizes/font_size = 19
+text = "Score: 0"
 
 [node name="panel L" type="Panel" parent="CanvasLayer" unique_id=1279525494]
-anchors_preset = -1
-anchor_right = 0.14500001
-anchor_bottom = 1.0
-offset_left = -3.0
-offset_top = -1.0
-offset_right = -0.040008545
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+offset_right = 2.9599915
+offset_bottom = 1.0
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/panel L" unique_id=555824167]
+[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/panel L" unique_id=555824167 groups=["joystick_hud"]]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 62.0
-offset_top = 541.0
-offset_right = -58.0
-offset_bottom = -68.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 1040.0
+offset_top = 550.0
+offset_right = 1040.0
+offset_bottom = 550.0
 joystick_size = 132.0
 tip_size = 40.0
-metadata/_edit_use_anchors_ = true
 
 [node name="limite" type="Node3D" parent="." unique_id=1217121985]
 visible = false

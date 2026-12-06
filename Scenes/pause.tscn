@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dmtoftcm86nst" path="res://arts/Pause/Pause_base.png" id="1_3fojq"]
 [ext_resource type="Texture2D" uid="uid://bngbereabicqt" path="res://arts/Pause/voltar.png" id="2_nsogc"]
 [ext_resource type="Texture2D" uid="uid://bg1vuh3ug3qok" path="res://arts/Pause/opções.png" id="3_0pswh"]
+[ext_resource type="Texture2D" uid="uid://b3vog424vp1up" path="res://arts/Menu/Options/ajuda_pause.png" id="4_0pswh"]
 [ext_resource type="Texture2D" uid="uid://b76yyeitfj4us" path="res://arts/Pause/reiniciar.png" id="4_54e2h"]
 [ext_resource type="Texture2D" uid="uid://bbmy87nsfre8g" path="res://arts/Pause/fechar.png" id="5_vfiib"]
 [ext_resource type="PackedScene" uid="uid://cl23nnhbqgcxs" path="res://Scenes/options.tscn" id="6_nsogc"]
+[ext_resource type="PackedScene" uid="uid://dcyc7oawnksjo" path="res://Scenes/normal/ajuda.tscn" id="8_54e2h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qoltt"]
 
@@ -32,28 +34,21 @@ mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=348813063]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.34375
-anchor_top = 0.10339506
-anchor_right = 0.6467014
-anchor_bottom = 0.81635803
+offset_left = 408.0
+offset_top = 88.0
+offset_right = 713.0
+offset_bottom = 531.0
 texture = ExtResource("1_3fojq")
 expand_mode = 1
 stretch_mode = 5
-metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=833855534]
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -141.0
-offset_top = 165.0
-offset_right = 137.0
-offset_bottom = 165.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 446.00003
+offset_top = 178.0
+offset_right = 724.0
+offset_bottom = 578.0
+scale = Vector2(0.82, 0.82)
 
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=812683930]
 custom_maximum_size = Vector2(-1, 100)
@@ -91,6 +86,24 @@ layout_mode = 2
 theme_override_constants/separation = 7
 theme_override_styles/separator = SubResource("StyleBoxFlat_nsogc")
 
+[node name="ajuda_pause" type="Button" parent="VBoxContainer" unique_id=1171127921]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qoltt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2vhw8")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_r7l8j")
+icon = ExtResource("4_0pswh")
+flat = true
+
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer" unique_id=524431394]
+layout_mode = 2
+theme_override_constants/separation = 7
+theme_override_styles/separator = SubResource("StyleBoxFlat_nsogc")
+
 [node name="reiniciar" type="Button" parent="VBoxContainer" unique_id=403570624]
 custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
@@ -124,5 +137,50 @@ flat = true
 
 [node name="Options" parent="." unique_id=1744667630 instance=ExtResource("6_nsogc")]
 layout_mode = 1
-offset_left = -57.0
-offset_right = -57.0
+offset_left = 84.99999
+offset_top = 61.0
+offset_right = 99.56954
+offset_bottom = 76.89404
+scale = Vector2(0.755, 0.755)
+
+[node name="TextureRect" parent="Options" index="0" unique_id=436217114]
+offset_left = 773.51
+offset_right = 1206.51
+
+[node name="VBoxContainer" parent="Options" index="1" unique_id=264603825]
+offset_left = 993.51
+offset_right = 1191.51
+
+[node name="X" parent="Options" index="2" unique_id=1489652021]
+offset_left = 1150.51
+offset_right = 1191.51
+
+[node name="Vibration" parent="Options" index="3" unique_id=1807604487]
+offset_left = 1066.51
+offset_right = 1165.51
+
+[node name="Joystick" parent="Options" index="4" unique_id=426505842]
+offset_left = 1066.51
+offset_right = 1165.51
+
+[node name="FullScream" parent="Options" index="5" unique_id=663222695]
+offset_left = 1066.51
+offset_right = 1165.51
+
+[node name="Ajuda" parent="." unique_id=1971055962 instance=ExtResource("8_54e2h")]
+layout_mode = 0
+
+[node name="Contato_Image" parent="Ajuda" index="0" unique_id=43775526]
+offset_left = 665.0
+offset_top = 105.45453
+offset_right = 1117.7273
+offset_bottom = 500.45453
+
+[node name="X3" parent="Ajuda" index="1" unique_id=604908122]
+offset_left = 1053.4546
+offset_top = 111.45453
+offset_right = 1103.4546
+offset_bottom = 161.45453
+
+[editable path="Options"]
+[editable path="Ajuda"]

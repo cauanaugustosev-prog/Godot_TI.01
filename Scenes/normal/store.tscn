@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://b721f5kv4r70" path="res://arts/store/pixil-frame-0 (1).png" id="3_bt7q6"]
 [ext_resource type="PackedScene" uid="uid://cc4er5el6vvbb" path="res://Scenes/random scenes/store_map.tscn" id="4_b2qca"]
 [ext_resource type="Texture2D" uid="uid://cpc0sypahekx5" path="res://arts/store/fade in.png" id="4_bt7q6"]
+[ext_resource type="Texture2D" uid="uid://cbhf4v33go2mo" path="res://arts/HUD/points/points_bar.png" id="5_e2ke8"]
+[ext_resource type="Texture2D" uid="uid://dwhwltor62ywf" path="res://arts/HUD/points/Coin_Icon.png" id="6_edtcb"]
+[ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="7_uyhhk"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4v7s"]
 texture = ExtResource("2_b2qca")
@@ -98,9 +101,9 @@ self_modulate = Color(1, 1, 1, 0.2784314)
 anchors_preset = -1
 anchor_right = 1.001
 anchor_bottom = 0.998
-offset_left = 641.0
+offset_left = -650.0
 offset_top = 519.0
-offset_right = 640.8479
+offset_right = -650.1521
 offset_bottom = 0.29595947
 theme_override_styles/panel = SubResource("StyleBoxTexture_g4v7s")
 
@@ -111,9 +114,9 @@ anchor_left = 0.033
 anchor_top = 0.187
 anchor_right = 0.126
 anchor_bottom = 0.94500005
-offset_left = -0.048999786
+offset_left = 632.951
 offset_top = 0.063999176
-offset_right = -0.27799988
+offset_right = 632.722
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
@@ -155,9 +158,9 @@ anchor_left = 0.135
 anchor_top = 0.187
 anchor_right = 0.22800002
 anchor_bottom = 1.0
-offset_left = 0.34500122
+offset_left = 633.345
 offset_top = 0.063999176
-offset_right = 0.115997314
+offset_right = 633.11597
 offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -201,9 +204,9 @@ anchor_left = 0.23900001
 anchor_top = 0.187
 anchor_right = 0.33200002
 anchor_bottom = 1.0
-offset_left = 0.4329834
+offset_left = 633.433
 offset_top = 0.063999176
-offset_right = 0.20397949
+offset_right = 633.204
 offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -247,9 +250,9 @@ anchor_left = 0.342
 anchor_top = 0.187
 anchor_right = 0.43500003
 anchor_bottom = 0.94500005
-offset_left = -0.3260193
+offset_left = 632.67395
 offset_top = 0.063999176
-offset_right = -0.5550232
+offset_right = 632.44495
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
@@ -286,28 +289,64 @@ grow_vertical = 2
 text = "price"
 horizontal_alignment = 1
 
+[node name="points_bar" type="TextureRect" parent="CanvasLayer" unique_id=337330697]
+offset_left = 76.00006
+offset_top = 458.0
+offset_right = 244.0
+offset_bottom = 502.0
+texture = ExtResource("5_e2ke8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coin" type="TextureRect" parent="CanvasLayer" unique_id=893291170]
+offset_left = 29.0
+offset_top = 448.0
+offset_right = 94.0
+offset_bottom = 513.0
+texture = ExtResource("6_edtcb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="points" type="Label" parent="CanvasLayer" unique_id=87489992]
+offset_left = 97.0
+offset_top = 468.0
+offset_right = 188.0
+offset_bottom = 492.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 19
+text = "Score:"
+
 [node name="money" type="Label" parent="CanvasLayer" unique_id=1748198267]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1060.0
-offset_top = 444.0
-offset_right = -1.0
-offset_bottom = -159.0
+offset_left = 175.0
+offset_top = 468.0
+offset_right = -886.0
+offset_bottom = -135.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 19
 
 [node name="return game" type="Button" parent="CanvasLayer" unique_id=899160051]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 601.0
-offset_right = -972.0
+offset_left = 936.0
+offset_top = 568.0
+offset_right = -36.0
+offset_bottom = -33.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Retornar ao jogo"
 
 [node name="FadeIn" type="Sprite2D" parent="CanvasLayer" unique_id=1526487704]
+visible = false
 position = Vector2(188, 149)
 rotation = 3.1415925
 scale = Vector2(-19437.553, -109.40853)

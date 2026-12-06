@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dcyc7oawnksjo"]
+
+[ext_resource type="Texture2D" uid="uid://btw8a16mqljib" path="res://arts/Menu/Options/ajuda_popup.png" id="1_p08s0"]
+[ext_resource type="Texture2D" uid="uid://maltrxedhtwc" path="res://arts/Menu/Options/X.png" id="2_mf20o"]
+
+[node name="Ajuda" type="Control" unique_id=1971055962]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1.0
+offset_bottom = 1.0
+
+[node name="Contato_Image" type="TextureRect" parent="." unique_id=43775526]
+layout_mode = 1
+offset_left = 409.0
+offset_top = 134.0
+offset_right = 909.0
+offset_bottom = 529.0
+texture = ExtResource("1_p08s0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="X3" type="TextureButton" parent="." unique_id=604908122]
+layout_mode = 1
+offset_left = 821.0
+offset_top = 140.0
+offset_right = 871.0
+offset_bottom = 190.0
+texture_normal = ExtResource("2_mf20o")
+ignore_texture_size = true
+stretch_mode = 5

@@ -25,11 +25,8 @@ GlobalVars="*uid://cmchf1xljuil3"
 
 [display]
 
-window/size/viewport_width=1300
-window/size/viewport_height=1100
 window/size/mode=3
-window/stretch/mode="viewport"
-window/stretch/aspect="expand"
+window/stretch/mode="canvas_items"
 
 [file_customization]
 
@@ -50,7 +47,12 @@ folder_colors={
 shot=""
 "enemy shoot"=""
 enemy=""
+joystick_hud=""
 "POWER UP"=""
+
+[gui]
+
+common/snap_controls_to_pixels=false
 
 [input]
 

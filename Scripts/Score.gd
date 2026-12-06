@@ -10,6 +10,7 @@ var tween: Tween
 var initial_position: Vector3
 
 func _ready() -> void:
+	get_tree().call_group("joystick_hud", "set_visible", GlobalVars.joystick_ativo)
 	liveschange()
 	initial_position = position 
 
