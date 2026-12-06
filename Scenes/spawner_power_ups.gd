@@ -2,8 +2,8 @@ extends Marker3D
 
 @export var powerup_scene: PackedScene
 
-@export var spawn_delay_min: float = 1.0
-@export var spawn_delay_max: float = 2.0
+@export var spawn_delay_min: float = 20.0
+@export var spawn_delay_max: float = 40.0
 
 @export var spawn_height: float = 8.0
 @export var fall_time: float = 2.0
