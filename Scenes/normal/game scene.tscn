@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/enemy_move.tscn" id="5_rt4ng"]
 [ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
 [ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
+[ext_resource type="Texture2D" uid="uid://c0dxssuiuc337" path="res://arts/HUD/points/pontos.png" id="5_yoroj"]
 [ext_resource type="PackedScene" uid="uid://yexcmosvk0ui" path="res://Objects/Enemys/maige/maige.tscn" id="6_rt4ng"]
 [ext_resource type="PackedScene" uid="uid://m47q7lyphti1" path="res://Objects/Enemys/icy/icy.tscn" id="7_icy01"]
 [ext_resource type="PackedScene" uid="uid://olyldcoevccj" path="res://Objects/Enemys/Winds/Winds.tscn" id="8_bcuua"]
@@ -19,6 +20,12 @@
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
 [ext_resource type="Script" uid="uid://cluwdaoqws4rq" path="res://Scenes/normal/texture_size_progress_bar.gd" id="13_p5gyr"]
 [ext_resource type="PackedScene" uid="uid://bixf6calwgqvr" path="res://Scenes/spawner_power_ups.tscn" id="16_p5gyr"]
+[ext_resource type="Texture2D" uid="uid://c8mjjmmwxgwxs" path="res://arts/HUD/level/Nivel.png" id="20_mabm6"]
+[ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="21_y04wd"]
+[ext_resource type="Script" uid="uid://bajyhwht1xs17" path="res://Scenes/normal/nivel.gd" id="22_y04wd"]
+[ext_resource type="Texture2D" uid="uid://cge0jvkggm3p0" path="res://arts/HUD/fuel/Fuel.png" id="24_7264e"]
+[ext_resource type="Texture2D" uid="uid://1ejd5o3uvl4f" path="res://arts/store/Bomba.png" id="25_7264e"]
+[ext_resource type="Script" uid="uid://c3rc1huxyaak5" path="res://Scenes/normal/fuel_3.gd" id="25_vae8g"]
 
 [sub_resource type="Environment" id="Environment_ykqjq"]
 ambient_light_source = 2
@@ -262,6 +269,7 @@ anchor_left = -1.2802198
 anchor_right = -0.934066
 offset_left = 720.3719
 offset_right = 785.3719
+texture = ExtResource("5_yoroj")
 
 [node name="points" parent="Camera3D/CanvasLayer/panel R" index="5" unique_id=600730885]
 anchors_preset = -1
@@ -356,11 +364,11 @@ autoplay = &"fadeIn"
 script = ExtResource("11_ve7y7")
 
 [node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1733846206]
-offset_left = 405.3719
-offset_top = 31.000006
-offset_right = 1243.372
-offset_bottom = 130.0
-scale = Vector2(0.35, 0.361)
+offset_left = 459.0
+offset_top = 71.0
+offset_right = 1297.0
+offset_bottom = 170.0
+scale = Vector2(0.225, 0.234)
 size_flags_horizontal = 4
 step = 0.0
 texture_under = ExtResource("9_quqex")
@@ -405,6 +413,65 @@ script = ExtResource("13_345u8")
 
 [node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
+
+[node name="Nivel_box" type="TextureRect" parent="." unique_id=309269662]
+offset_left = 405.0
+offset_top = 6.0
+offset_right = 699.0
+offset_bottom = 67.0
+texture = ExtResource("20_mabm6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nivel" type="Label" parent="." unique_id=1791985986]
+offset_left = 592.0
+offset_top = 19.0
+offset_right = 630.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("21_y04wd")
+theme_override_font_sizes/font_size = 30
+text = "1"
+script = ExtResource("22_y04wd")
+
+[node name="Fuel" type="TextureRect" parent="." unique_id=1222661975]
+offset_left = 20.0
+offset_top = 127.0
+offset_right = 104.0
+offset_bottom = 205.0
+texture = ExtResource("24_7264e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fuel_3" type="Label" parent="." unique_id=1506446345]
+offset_left = 112.0
+offset_top = 152.0
+offset_right = 176.0
+offset_bottom = 190.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_y04wd")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
+script = ExtResource("25_vae8g")
+
+[node name="Bomb" type="TextureRect" parent="." unique_id=1293845382]
+offset_left = 20.0
+offset_top = 215.0
+offset_right = 104.0
+offset_bottom = 293.0
+texture = ExtResource("25_7264e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bomb_3" type="Label" parent="." unique_id=842186750]
+offset_left = 112.0
+offset_top = 234.0
+offset_right = 176.0
+offset_bottom = 272.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_y04wd")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
 
 [connection signal="pressed" from="Camera3D/CanvasLayer/Pause_Buttom" to="Pause" method="_on_pause_buttom_pressed"]
 [connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]

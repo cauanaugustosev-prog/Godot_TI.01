@@ -3,25 +3,82 @@
 [ext_resource type="Script" uid="uid://cgai8jr1s7u02" path="res://Scripts/store/store.gd" id="1_xugem"]
 [ext_resource type="Texture2D" uid="uid://cpmuwpt1r1xae" path="res://arts/store/pixil-frame-0.png" id="2_b2qca"]
 [ext_resource type="PackedScene" uid="uid://bye60ym3oj5ew" path="res://Scenes/normal/game scene.tscn" id="2_ke5la"]
-[ext_resource type="Texture2D" uid="uid://b721f5kv4r70" path="res://arts/store/pixil-frame-0 (1).png" id="3_bt7q6"]
+[ext_resource type="Texture2D" uid="uid://rn7mll1sqoc4" path="res://arts/store/Bala_icon.png" id="2_p3nol"]
+[ext_resource type="Texture2D" uid="uid://bwcvjxv8ou7nf" path="res://arts/store/balas.png" id="4_2u7gw"]
 [ext_resource type="PackedScene" uid="uid://cc4er5el6vvbb" path="res://Scenes/random scenes/store_map.tscn" id="4_b2qca"]
 [ext_resource type="Texture2D" uid="uid://cpc0sypahekx5" path="res://arts/store/fade in.png" id="4_bt7q6"]
+[ext_resource type="Texture2D" uid="uid://bxpj0smkk8lhu" path="res://arts/store/vida_icon.png" id="4_oh24o"]
 [ext_resource type="Texture2D" uid="uid://cbhf4v33go2mo" path="res://arts/HUD/points/points_bar.png" id="5_e2ke8"]
+[ext_resource type="Texture2D" uid="uid://48glb4b848up" path="res://arts/store/Bomba_store.png" id="6_2u7gw"]
 [ext_resource type="Texture2D" uid="uid://dwhwltor62ywf" path="res://arts/HUD/points/Coin_Icon.png" id="6_edtcb"]
+[ext_resource type="Texture2D" uid="uid://cbdwp30uxax48" path="res://arts/store/Recarga.png" id="7_1plwe"]
 [ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="7_uyhhk"]
+[ext_resource type="Texture2D" uid="uid://dik0qfbef8x1d" path="res://arts/Menu/Options/Continuar.png" id="8_edtcb"]
+[ext_resource type="Texture2D" uid="uid://cfatjccacwsw6" path="res://arts/store/vida.png" id="8_nsyky"]
+[ext_resource type="Texture2D" uid="uid://c12getdwnlevl" path="res://arts/Pause/pause.png" id="14_1a522"]
+[ext_resource type="Texture2D" uid="uid://d16vvpry1e4xx" path="res://arts/HUD/lives/live_bar_empty.png" id="15_ivj6c"]
+[ext_resource type="Texture2D" uid="uid://mrvgt1n8aov0" path="res://arts/HUD/lives/live_bar_full.png" id="16_jo0ip"]
+[ext_resource type="Texture2D" uid="uid://37a1fc81yi1f" path="res://arts/HUD/lives/heart_icon.png" id="17_ys3kj"]
+[ext_resource type="Texture2D" uid="uid://c0dxssuiuc337" path="res://arts/HUD/points/pontos.png" id="18_icxl5"]
+[ext_resource type="Texture2D" uid="uid://c5epghp4iphva" path="res://arts/HUD/progress_bar/progress_bar_empty.png" id="19_ictc2"]
+[ext_resource type="Texture2D" uid="uid://5ay41i37yeej" path="res://arts/HUD/progress_bar/progress_bar.png" id="20_7c51q"]
+[ext_resource type="Texture2D" uid="uid://c8mjjmmwxgwxs" path="res://arts/HUD/level/Nivel.png" id="21_wijh4"]
+[ext_resource type="Texture2D" uid="uid://cge0jvkggm3p0" path="res://arts/HUD/fuel/Fuel.png" id="22_p3nol"]
+[ext_resource type="Texture2D" uid="uid://1ejd5o3uvl4f" path="res://arts/store/Bomba.png" id="23_oh24o"]
+[ext_resource type="Texture2D" uid="uid://dg1sb7gubqc4h" path="res://arts/feedback_buy/Confirmar_compra.png" id="24_ys3kj"]
+[ext_resource type="Texture2D" uid="uid://dfvx0wbwyyf3" path="res://arts/feedback_buy/Compra_realizada.png" id="25_ictc2"]
+[ext_resource type="Texture2D" uid="uid://cbn3h3cgu7647" path="res://arts/feedback_buy/SIM.png" id="25_icxl5"]
+[ext_resource type="Texture2D" uid="uid://cyu40pudq1qq5" path="res://arts/feedback_buy/moedas insuficientes.png" id="26_7c51q"]
+[ext_resource type="Texture2D" uid="uid://mbgpi7fom66g" path="res://arts/feedback_buy/NÃO.png" id="26_ictc2"]
+[ext_resource type="Texture2D" uid="uid://0yyfeoljigbu" path="res://arts/feedback_buy/OK.png" id="28_7c51q"]
+[ext_resource type="Texture2D" uid="uid://baqcnrrqx8c3s" path="res://arts/store/limite_vidas.png" id="29_7uxjk"]
+[ext_resource type="Texture2D" uid="uid://dy75n7xsmin8a" path="res://arts/store/limite_balas.png" id="30_eroei"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4v7s"]
 texture = ExtResource("2_b2qca")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yf5fn"]
-texture = ExtResource("3_bt7q6")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p8eg0"]
+texture = ExtResource("4_2u7gw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kq4nj"]
+texture = ExtResource("4_2u7gw")
+modulate_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gg24p"]
+texture = ExtResource("4_2u7gw")
+modulate_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2u7gw"]
+texture = ExtResource("6_2u7gw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5dt1s"]
+texture = ExtResource("6_2u7gw")
+modulate_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fbrf8"]
+texture = ExtResource("6_2u7gw")
+modulate_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nsyky"]
+texture = ExtResource("7_1plwe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1plwe"]
+texture = ExtResource("7_1plwe")
+modulate_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_whmua"]
+texture = ExtResource("7_1plwe")
+modulate_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2g4w"]
+texture = ExtResource("8_nsyky")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b2qca"]
-texture = ExtResource("3_bt7q6")
+texture = ExtResource("8_nsyky")
 modulate_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bt7q6"]
-texture = ExtResource("3_bt7q6")
+texture = ExtResource("8_nsyky")
 modulate_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
 
 [sub_resource type="Animation" id="Animation_ke5la"]
@@ -90,8 +147,22 @@ emission_energy_multiplier = 1.5
 
 [sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7uxjk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eroei"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajagn"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dnu5"]
+
 [node name="Store" type="Node3D" unique_id=929035336]
 script = ExtResource("1_xugem")
+textura_balas = ExtResource("2_p3nol")
+textura_bomba = ExtResource("23_oh24o")
+textura_recarga = ExtResource("22_p3nol")
+textura_vida = ExtResource("4_oh24o")
 game = ExtResource("2_ke5la")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1998488242]
@@ -101,10 +172,11 @@ self_modulate = Color(1, 1, 1, 0.2784314)
 anchors_preset = -1
 anchor_right = 1.001
 anchor_bottom = 0.998
-offset_left = -650.0
-offset_top = 519.0
-offset_right = -650.1521
-offset_bottom = 0.29595947
+offset_left = -856.00006
+offset_top = 481.0
+offset_right = -856.15216
+offset_bottom = -37.70404
+scale = Vector2(1.31, 1.31)
 theme_override_styles/panel = SubResource("StyleBoxTexture_g4v7s")
 
 [node name="Option1" type="Button" parent="CanvasLayer/Panel" unique_id=498793458]
@@ -120,24 +192,9 @@ offset_right = 632.722
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_b2qca")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bt7q6")
-
-[node name="Label" type="Label" parent="CanvasLayer/Panel/Option1" unique_id=273977831]
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 9.0
-offset_right = -1.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 15
-text = "Better bullets"
-horizontal_alignment = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_p8eg0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kq4nj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gg24p")
 
 [node name="price1" type="Label" parent="CanvasLayer/Panel/Option1" unique_id=1862750084]
 layout_mode = 1
@@ -148,7 +205,9 @@ offset_left = 12.0
 offset_top = 47.0
 offset_right = -11.0
 offset_bottom = -24.030006
-text = "price"
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+text = "valor"
 horizontal_alignment = 1
 
 [node name="Option2" type="Button" parent="CanvasLayer/Panel" unique_id=1695321768]
@@ -164,24 +223,9 @@ offset_right = 633.11597
 offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_b2qca")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bt7q6")
-
-[node name="Label" type="Label" parent="CanvasLayer/Panel/Option2" unique_id=1596387202]
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 9.0
-offset_right = -1.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 15
-text = "Better bullets"
-horizontal_alignment = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_2u7gw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5dt1s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fbrf8")
 
 [node name="price2" type="Label" parent="CanvasLayer/Panel/Option2" unique_id=1395984412]
 layout_mode = 1
@@ -194,53 +238,42 @@ offset_right = -8.0
 offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "price"
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+text = "valor"
 horizontal_alignment = 1
 
-[node name="Option3" type="Button" parent="CanvasLayer/Panel" unique_id=217517274]
+[node name="Option3" type="Button" parent="CanvasLayer/Panel" unique_id=1630365515]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.23900001
+anchor_left = 0.135
 anchor_top = 0.187
-anchor_right = 0.33200002
+anchor_right = 0.22800002
 anchor_bottom = 1.0
-offset_left = 633.433
+offset_left = 753.5054
 offset_top = 0.063999176
-offset_right = 633.204
+offset_right = 753.27637
 offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_b2qca")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bt7q6")
+theme_override_styles/normal = SubResource("StyleBoxTexture_nsyky")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1plwe")
+theme_override_styles/hover = SubResource("StyleBoxTexture_whmua")
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/Option3" unique_id=1357524534]
-self_modulate = Color(1, 0, 0, 1)
+[node name="price3" type="Label" parent="CanvasLayer/Panel/Option3" unique_id=838047291]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 9.0
-offset_right = -1.0
-offset_bottom = 9.0
+offset_left = 12.0
+offset_top = 48.0
+offset_right = -8.0
+offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 15
-text = "Better bullets"
-horizontal_alignment = 1
-
-[node name="price3" type="Label" parent="CanvasLayer/Panel/Option3" unique_id=1307883559]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 50.0
-offset_right = -6.0
-offset_bottom = -21.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "price"
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+text = "valor"
 horizontal_alignment = 1
 
 [node name="Option4" type="Button" parent="CanvasLayer/Panel" unique_id=87624251]
@@ -256,24 +289,9 @@ offset_right = 632.44495
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_yf5fn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_a2g4w")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_b2qca")
 theme_override_styles/hover = SubResource("StyleBoxTexture_bt7q6")
-
-[node name="Label" type="Label" parent="CanvasLayer/Panel/Option4" unique_id=1921567341]
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 9.0
-offset_right = -1.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 15
-text = "Heal"
-horizontal_alignment = 1
 
 [node name="price4" type="Label" parent="CanvasLayer/Panel/Option4" unique_id=1338898374]
 layout_mode = 1
@@ -286,64 +304,64 @@ offset_right = -11.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "price"
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+text = "valor"
 horizontal_alignment = 1
 
 [node name="points_bar" type="TextureRect" parent="CanvasLayer" unique_id=337330697]
-offset_left = 76.00006
-offset_top = 458.0
-offset_right = 244.0
-offset_bottom = 502.0
+offset_left = 56.00006
+offset_top = 412.0
+offset_right = 224.0
+offset_bottom = 456.0
+scale = Vector2(1.195, 1)
 texture = ExtResource("5_e2ke8")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Coin" type="TextureRect" parent="CanvasLayer" unique_id=893291170]
-offset_left = 29.0
-offset_top = 448.0
-offset_right = 94.0
-offset_bottom = 513.0
+offset_left = 14.0
+offset_top = 402.0
+offset_right = 79.0
+offset_bottom = 467.0
 texture = ExtResource("6_edtcb")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="points" type="Label" parent="CanvasLayer" unique_id=87489992]
-offset_left = 97.0
-offset_top = 468.0
-offset_right = 188.0
-offset_bottom = 492.0
+offset_left = 84.0
+offset_top = 423.0
+offset_right = 175.0
+offset_bottom = 447.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("7_uyhhk")
-theme_override_font_sizes/font_size = 19
-text = "Score:"
+theme_override_font_sizes/font_size = 17
+text = "Moedas:"
 
 [node name="money" type="Label" parent="CanvasLayer" unique_id=1748198267]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
-offset_top = 468.0
-offset_right = -886.0
-offset_bottom = -135.0
+offset_left = 166.0
+offset_top = 423.0
+offset_right = -895.0
+offset_bottom = -180.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("7_uyhhk")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 17
 
 [node name="return game" type="Button" parent="CanvasLayer" unique_id=899160051]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 936.0
-offset_top = 568.0
-offset_right = -36.0
-offset_bottom = -33.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Retornar ao jogo"
+offset_left = 829.0
+offset_top = 518.0
+offset_right = 1119.0
+offset_bottom = 616.0
+icon = ExtResource("8_edtcb")
+flat = true
+expand_icon = true
 
 [node name="FadeIn" type="Sprite2D" parent="CanvasLayer" unique_id=1526487704]
 visible = false
@@ -381,9 +399,320 @@ mesh = SubResource("SphereMesh_g4v7s")
 wait_time = 0.1
 one_shot = true
 
+[node name="HUD_life_points_pause" type="CanvasLayer" parent="." unique_id=1531055891]
+
+[node name="Pause_Buttom" type="Button" parent="HUD_life_points_pause" unique_id=2065489701]
+process_mode = 3
+custom_maximum_size = Vector2(-1, 100)
+offset_left = 1056.9999
+offset_top = 29.000002
+offset_right = 1198.9999
+offset_bottom = 129.0
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7uxjk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eroei")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ajagn")
+icon = ExtResource("14_1a522")
+flat = true
+
+[node name="panel R" type="Panel" parent="HUD_life_points_pause" unique_id=222440509]
+offset_right = 0.7680664
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0dnu5")
+
+[node name="lives" type="TextureProgressBar" parent="HUD_life_points_pause/panel R" unique_id=671992518]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -4.0824175
+anchor_top = 0.07087828
+anchor_right = -3.3038456
+anchor_bottom = 0.12045455
+offset_left = 235.37192
+offset_top = 31.069994
+offset_right = 670.7739
+offset_bottom = 130.06999
+scale = Vector2(0.35, 0.35)
+max_value = 1.0
+value = 1.0
+texture_under = ExtResource("15_ivj6c")
+texture_progress = ExtResource("16_jo0ip")
+texture_progress_offset = Vector2(15.72, 23)
+
+[node name="TextureRect" type="TextureRect" parent="HUD_life_points_pause/panel R" unique_id=1016853541]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -4.3901124
+anchor_right = -4.0439568
+offset_left = 183.3719
+offset_top = 16.0
+offset_right = 248.3719
+offset_bottom = 81.0
+texture = ExtResource("17_ys3kj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="points_bar" type="TextureRect" parent="HUD_life_points_pause/panel R" unique_id=266726020]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.0109887
+anchor_right = -0.19230777
+offset_left = 767.37195
+offset_top = 25.999992
+offset_right = 935.3718
+offset_bottom = 70.0
+scale = Vector2(1.285, 1)
+texture = ExtResource("5_e2ke8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coin" type="TextureRect" parent="HUD_life_points_pause/panel R" unique_id=180081175]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.2802198
+anchor_right = -0.934066
+offset_left = 720.3719
+offset_top = 16.0
+offset_right = 785.3719
+offset_bottom = 81.0
+texture = ExtResource("18_icxl5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="points" type="Label" parent="HUD_life_points_pause/panel R" unique_id=1307965062]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.9065934
+anchor_top = 0.0816641
+anchor_right = -0.35164827
+anchor_bottom = 0.21571648
+offset_left = 791.3719
+offset_top = 37.0
+offset_right = 886.9456
+offset_bottom = 59.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 17
+text = "Pontos: 0"
+
+[node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=1710096060]
+offset_left = 459.0
+offset_top = 71.0
+offset_right = 1297.0
+offset_bottom = 170.0
+scale = Vector2(0.225, 0.234)
+size_flags_horizontal = 4
+step = 0.0
+texture_under = ExtResource("19_ictc2")
+texture_progress = ExtResource("20_7c51q")
+texture_progress_offset = Vector2(22, 22)
+
+[node name="Nivel_box" type="TextureRect" parent="." unique_id=1660201053]
+offset_left = 405.0
+offset_top = 6.0
+offset_right = 699.0
+offset_bottom = 67.0
+texture = ExtResource("21_wijh4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fuel" type="TextureRect" parent="." unique_id=1406758655]
+offset_left = 20.0
+offset_top = 127.0
+offset_right = 104.0
+offset_bottom = 205.0
+texture = ExtResource("22_p3nol")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fuel_3" type="Label" parent="." unique_id=897401965]
+offset_left = 112.0
+offset_top = 152.0
+offset_right = 176.0
+offset_bottom = 190.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
+
+[node name="Torpedo" type="TextureRect" parent="." unique_id=1454592500]
+offset_left = 20.0
+offset_top = 215.0
+offset_right = 104.0
+offset_bottom = 293.0
+texture = ExtResource("23_oh24o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Torpedo_3" type="Label" parent="." unique_id=1839944647]
+offset_left = 112.0
+offset_top = 234.0
+offset_right = 176.0
+offset_bottom = 272.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
+
+[node name="Nivel" type="Label" parent="." unique_id=4643744]
+offset_left = 592.0
+offset_top = 19.0
+offset_right = 630.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 30
+text = "1"
+
+[node name="Buy_confirmation" type="TextureRect" parent="." unique_id=177179740]
+visible = false
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("24_ys3kj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buy" type="TextureRect" parent="." unique_id=194865214]
+visible = false
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("25_ictc2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="insufficient_coins" type="TextureRect" parent="." unique_id=1675981695]
+visible = false
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("26_7c51q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="max_lives" type="TextureRect" parent="." unique_id=1399086834]
+visible = false
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("29_7uxjk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="max_balas2" type="TextureRect" parent="." unique_id=1751892094]
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("30_eroei")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Yes" type="Button" parent="." unique_id=1250218787]
+visible = false
+offset_left = 396.0
+offset_top = 346.0
+offset_right = 559.0
+offset_bottom = 429.0
+icon = ExtResource("25_icxl5")
+flat = true
+expand_icon = true
+
+[node name="No" type="Button" parent="." unique_id=1409393259]
+visible = false
+offset_left = 591.0
+offset_top = 346.0
+offset_right = 754.0
+offset_bottom = 429.0
+icon = ExtResource("26_ictc2")
+flat = true
+expand_icon = true
+
+[node name="OK" type="Button" parent="." unique_id=1201962074]
+offset_left = 493.0
+offset_top = 346.0
+offset_right = 656.0
+offset_bottom = 429.0
+icon = ExtResource("28_7c51q")
+flat = true
+expand_icon = true
+
+[node name="OK2" type="Button" parent="." unique_id=790447952]
+visible = false
+offset_left = 493.0
+offset_top = 346.0
+offset_right = 656.0
+offset_bottom = 429.0
+icon = ExtResource("28_7c51q")
+flat = true
+expand_icon = true
+
+[node name="you_buy" type="TextureRect" parent="." unique_id=1935791958]
+visible = false
+offset_left = 660.0
+offset_top = 243.0
+offset_right = 700.0
+offset_bottom = 283.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="current_balance" type="Label" parent="." unique_id=1998113518]
+visible = false
+anchors_preset = -1
+anchor_right = 0.059000004
+anchor_bottom = 0.035
+offset_left = 625.0
+offset_top = 246.0
+offset_right = 597.032
+offset_bottom = 260.32
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="future_balance" type="Label" parent="." unique_id=496093008]
+visible = false
+offset_left = 653.0
+offset_top = 295.0
+offset_right = 693.0
+offset_bottom = 332.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="future_balance2" type="Label" parent="." unique_id=474910230]
+visible = false
+offset_left = 539.0
+offset_top = 295.0
+offset_right = 579.0
+offset_bottom = 332.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 30
+text = "0"
+
 [connection signal="button_down" from="CanvasLayer/Panel/Option1" to="." method="_on_option_1_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option2" to="." method="_on_option_2_button_down"]
-[connection signal="button_down" from="CanvasLayer/Panel/Option3" to="." method="_on_option_3_button_down"]
+[connection signal="button_down" from="CanvasLayer/Panel/Option3" to="." method="_on_option_2_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option4" to="." method="_on_option_4_button_down"]
 [connection signal="button_down" from="CanvasLayer/return game" to="." method="_on_return_game_button_down"]
 [connection signal="timeout" from="delay" to="." method="_on_delay_timeout"]
+[connection signal="pressed" from="Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="No" to="." method="_on_no_pressed"]
+[connection signal="pressed" from="OK" to="." method="_on_ok_pressed"]
+[connection signal="pressed" from="OK2" to="." method="_on_ok_2_pressed"]
