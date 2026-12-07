@@ -19,7 +19,6 @@ func _ready() -> void:
 	if GlobalVars.lives > GlobalVars.limitlives:
 		GlobalVars.lives = GlobalVars.limitlives
 	GlobalVars.score = 0
-	GlobalVars.fuel = 0
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:

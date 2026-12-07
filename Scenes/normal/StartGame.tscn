@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cl23nnhbqgcxs" path="res://Scenes/options.tscn" id="9_04ppy"]
 [ext_resource type="Texture2D" uid="uid://dymh1wgjuc6f7" path="res://arts/Menu/Options/ajuda.png" id="12_u7tcl"]
 [ext_resource type="Texture2D" uid="uid://dlw7u3yamv6sk" path="res://arts/Menu/Options/creditos_popup.png" id="14_u7tcl"]
+[ext_resource type="Texture2D" uid="uid://c6v0vkr2pit3l" path="res://arts/logopuc.jpg" id="16_blisc"]
 
 [sub_resource type="Animation" id="Animation_nj1t7"]
 length = 0.76666665
@@ -312,17 +313,27 @@ offset_bottom = 181.0
 [node name="Options2" parent="." unique_id=1744667630 instance=ExtResource("9_04ppy")]
 visible = false
 layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="X" parent="Options2" index="1" unique_id=1489652021]
 offset_left = 793.0
 offset_top = 141.0
 offset_right = 844.0
 offset_bottom = 196.0
+
+[node name="logopuc" type="TextureRect" parent="." unique_id=1940774069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 957.0
+offset_top = 118.0
+offset_right = -87.0
+offset_bottom = -423.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_blisc")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="TextureRect/Contato_popup/X2" to="." method="_on_x_2_pressed"]
 [connection signal="pressed" from="Contato" to="." method="_on_contato_pressed"]

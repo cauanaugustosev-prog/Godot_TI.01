@@ -38,7 +38,7 @@ func _ready() -> void:
 	GlobalVars.livesbuy = 0
 	GlobalScript.TimerMinTimeWait = 3
 	GlobalVars.max_fuel = 2
-	GlobalVars.fuel = 0
+	GlobalVars.fuel_atual = 0
 	$Play.grab_focus.call_deferred()
 	pass
 

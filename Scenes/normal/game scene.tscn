@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://olyldcoevccj" path="res://Objects/Enemys/Winds/Winds.tscn" id="8_bcuua"]
 [ext_resource type="Texture2D" uid="uid://c5epghp4iphva" path="res://arts/HUD/progress_bar/progress_bar_empty.png" id="9_quqex"]
 [ext_resource type="Texture2D" uid="uid://5ay41i37yeej" path="res://arts/HUD/progress_bar/progress_bar.png" id="10_qs14a"]
-[ext_resource type="Texture2D" uid="uid://dwbajh0e6h3k5" path="res://arts/HUD/progress_bar/finish_line.png" id="11_qs14a"]
 [ext_resource type="Script" uid="uid://c1l11lda88rr3" path="res://Scenes/normal/canvas_layer.gd" id="11_ve7y7"]
 [ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
 [ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
@@ -311,9 +310,9 @@ offset_bottom = 89.0
 anchors_preset = -1
 anchor_left = -1.0109887
 anchor_right = -0.19230777
-offset_left = 767.37195
+offset_left = 799.372
 offset_top = 33.999992
-offset_right = 935.3718
+offset_right = 967.3719
 offset_bottom = 78.0
 scale = Vector2(1.2, 1)
 
@@ -321,9 +320,9 @@ scale = Vector2(1.2, 1)
 anchors_preset = -1
 anchor_left = -1.2802198
 anchor_right = -0.934066
-offset_left = 720.3719
+offset_left = 752.3719
 offset_top = 24.0
-offset_right = 785.3719
+offset_right = 817.3719
 offset_bottom = 89.0
 texture = ExtResource("5_yoroj")
 
@@ -333,9 +332,9 @@ anchor_left = -0.9065934
 anchor_top = 0.0816641
 anchor_right = -0.35164827
 anchor_bottom = 0.21571648
-offset_left = 791.3719
+offset_left = 823.37195
 offset_top = 45.0
-offset_right = 886.9456
+offset_right = 918.9457
 offset_bottom = 67.0
 theme_override_font_sizes/font_size = 17
 text = "Pontos: 0"
@@ -443,15 +442,6 @@ anchor_right = 0.5217014
 anchor_bottom = 0.08950617
 grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=894364256]
-offset_left = 678.0
-offset_top = 30.0
-offset_right = 728.0
-offset_bottom = 99.0
-texture = ExtResource("11_qs14a")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="change time" type="AnimationPlayer" parent="." unique_id=744827495]
 libraries/ = SubResource("AnimationLibrary_quqex")
