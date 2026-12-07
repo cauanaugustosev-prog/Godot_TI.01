@@ -240,7 +240,7 @@ _data = {
 [node name="Node3D" type="Node3D" unique_id=517420337]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566252562]
-transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.98134995, 0.1922279, 0.39141163, -0.17689115, 0.903054, 0, 0, 0)
+transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.9813499, 0.1922279, 0.39141163, -0.17689113, 0.903054, 0, 0, 0)
 light_energy = 2.5
 shadow_enabled = true
 
