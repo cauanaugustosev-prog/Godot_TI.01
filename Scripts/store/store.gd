@@ -203,8 +203,7 @@ func opC():
 	if tem_popup_aberto():
 		return
 	if checkRecurses(opCValue):
-		if GlobalVars.fuel < GlobalVars.max_fuel:
-			GlobalVars.fuel += 1
+			GlobalVars.max_fuel += 2
 			buy(opCValue)
 			update()
 	pass
@@ -257,7 +256,7 @@ func update():
 		$CanvasLayer/Panel/Option4/price4.text = "MAX"
 	else:
 		$CanvasLayer/Panel/Option4/price4.text = str(opDValue)
-	opCValue = int(150 * GlobalVars.dificuty)
+	opCValue = int(150 * GlobalVars.dificuty * (GlobalVars.max_fuel/ 2 ))
 	if GlobalVars.fuel >= GlobalVars.max_fuel:
 		$CanvasLayer/Panel/Option3/price3.text = "MAX"
 	else:
