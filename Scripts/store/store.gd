@@ -20,6 +20,9 @@ var posicao_original_voltar: Vector2
 @onready var saldo_futuro2: Label = $future_balance2
 @onready var popup_limite_vidas: TextureRect = $max_lives
 @onready var popup_limite_balas: TextureRect = $max_balas2
+@onready var popup_limite_recarga: TextureRect = $max_recharge
+@onready var popup_limite_bombs: TextureRect = $max_bombs
+var opBValue: int = 250
 var posicao_original: Vector2
 var item_pendente: String = ""
 var opAValue = 100
@@ -30,6 +33,7 @@ var Exit = false
 var wait = false
 var canBuy = false
 func _ready() -> void:
+	Music.restaurar_volume_normal(0.3)
 	posicao_original = ok.position
 	fechar_popups()
 	if GlobalVars.dificuty >= 1:
@@ -61,6 +65,10 @@ func _process(delta: float) -> void:
 		botao_voltar.scale = escala_desejada
 	var deslocamento: Vector2 = tamanho_original_voltar * (botao_voltar.scale - Vector2.ONE)
 	botao_voltar.position = posicao_original_voltar - (deslocamento / 2.0)
+	animar_botao(sim, delta)
+	animar_botao(nao, delta)
+	animar_botao(ok, delta)
+	animar_botao(ok2, delta)
 	
 	updateStore()
 	if wait == false:
@@ -86,6 +94,7 @@ func fechar_popups() -> void:
 	popup_sem_moedas.visible = false
 	popup_limite_balas.visible = false
 	popup_limite_vidas.visible = false
+	popup_limite_recarga.visible = false
 	sim.visible = false
 	nao.visible = false
 	ok.visible = false
@@ -95,6 +104,7 @@ func fechar_popups() -> void:
 	saldo_atual.visible = false
 	saldo_futuro.visible = false
 	saldo_futuro2.visible = false
+	popup_limite_bombs.visible = false
 	item_pendente = ""
 
 func tem_popup_aberto() -> bool:
@@ -104,6 +114,8 @@ func tem_popup_aberto() -> bool:
 		or popup_sem_moedas.visible
 		or popup_limite_balas.visible
 		or popup_limite_vidas.visible
+		or popup_limite_recarga.visible
+		or popup_limite_bombs.visible
 	)
 func pedir_confirmacao(tipo_item: String) -> void:
 	if not canBuy or tem_popup_aberto():
@@ -129,13 +141,20 @@ func pedir_confirmacao(tipo_item: String) -> void:
 			ok.visible = true
 			return
 	elif tipo_item == "bomba":
-		return
+		preco = opBValue
+		if GlobalVars.bombs >= GlobalVars.max_bombs:
+			fechar_popups()
+			popup_limite_bombs.visible = true
+			ok.position = posicao_original + Vector2(0, -20.0)
+			ok.visible = true
+			return
 	elif tipo_item == "recarga":
 		preco = opCValue
-		if GlobalVars.fuel >= GlobalVars.max_fuel:
+		if GlobalVars.fuel_atual >= GlobalVars.max_fuel:
 			fechar_popups()
-			return
-		elif tipo_item == "bomba":
+			popup_limite_recarga.visible = true
+			ok.position = posicao_original + Vector2(0, -20.0)
+			ok.visible = true
 			return
 	if not pode_evoluir:
 		return
@@ -198,13 +217,18 @@ func opA():
 func opB():
 	if tem_popup_aberto():
 		return
+	if checkRecurses(opBValue):
+		if GlobalVars.bombs < GlobalVars.max_bombs:
+			GlobalVars.bombs += 1
+			buy(opBValue)
+			update()
 	pass
 func opC():
 	if tem_popup_aberto():
 		return
 	if checkRecurses(opCValue):
-		if GlobalVars.fuel < GlobalVars.max_fuel:
-			GlobalVars.fuel += 1
+		if GlobalVars.fuel_atual < GlobalVars.max_fuel:
+			GlobalVars.fuel_atual = min(GlobalVars.fuel_atual + 1.0, GlobalVars.max_fuel)
 			buy(opCValue)
 			update()
 	pass
@@ -257,11 +281,17 @@ func update():
 		$CanvasLayer/Panel/Option4/price4.text = "MAX"
 	else:
 		$CanvasLayer/Panel/Option4/price4.text = str(opDValue)
-	opCValue = int(150 * GlobalVars.dificuty)
-	if GlobalVars.fuel >= GlobalVars.max_fuel:
+	var cargas_cheias: int = int(ceil(GlobalVars.fuel_atual))
+	opCValue = int(200 * GlobalVars.dificuty * max(1, cargas_cheias))
+	if GlobalVars.fuel_atual >= GlobalVars.max_fuel:
 		$CanvasLayer/Panel/Option3/price3.text = "MAX"
 	else:
 		$CanvasLayer/Panel/Option3/price3.text = str(opCValue)
+	opBValue = int(250 * GlobalVars.dificuty * max(1, GlobalVars.bombs))
+	if GlobalVars.bombs >= GlobalVars.max_bombs:
+		$CanvasLayer/Panel/Option2/price2.text = "MAX"
+	else:
+		$CanvasLayer/Panel/Option2/price2.text = str(opBValue)
 func _on_option_1_button_down() -> void:
 	pedir_confirmacao("balas")
 	
@@ -329,3 +359,9 @@ func _on_ok_pressed() -> void:
 
 func _on_ok_2_pressed() -> void:
 	fechar_popups()
+	
+func animar_botao(botao: BaseButton, delta: float) -> void:
+	var escala_alvo: Vector2 = Vector2.ONE
+	if botao.visible and botao.is_hovered():
+		escala_alvo = Vector2(1.08, 1.08)
+	botao.scale = botao.scale.lerp(escala_alvo, 12.0 * delta)

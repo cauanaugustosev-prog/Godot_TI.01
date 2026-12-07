@@ -15,7 +15,6 @@
 [ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="7_uyhhk"]
 [ext_resource type="Texture2D" uid="uid://dik0qfbef8x1d" path="res://arts/Menu/Options/Continuar.png" id="8_edtcb"]
 [ext_resource type="Texture2D" uid="uid://cfatjccacwsw6" path="res://arts/store/vida.png" id="8_nsyky"]
-[ext_resource type="Texture2D" uid="uid://c12getdwnlevl" path="res://arts/Pause/pause.png" id="14_1a522"]
 [ext_resource type="Texture2D" uid="uid://d16vvpry1e4xx" path="res://arts/HUD/lives/live_bar_empty.png" id="15_ivj6c"]
 [ext_resource type="Texture2D" uid="uid://mrvgt1n8aov0" path="res://arts/HUD/lives/live_bar_full.png" id="16_jo0ip"]
 [ext_resource type="Texture2D" uid="uid://37a1fc81yi1f" path="res://arts/HUD/lives/heart_icon.png" id="17_ys3kj"]
@@ -33,6 +32,10 @@
 [ext_resource type="Texture2D" uid="uid://0yyfeoljigbu" path="res://arts/feedback_buy/OK.png" id="28_7c51q"]
 [ext_resource type="Texture2D" uid="uid://baqcnrrqx8c3s" path="res://arts/store/limite_vidas.png" id="29_7uxjk"]
 [ext_resource type="Texture2D" uid="uid://dy75n7xsmin8a" path="res://arts/store/limite_balas.png" id="30_eroei"]
+[ext_resource type="Texture2D" uid="uid://0cxqfjbobiog" path="res://arts/store/limite_recarga.png" id="31_0dnu5"]
+[ext_resource type="Texture2D" uid="uid://cvjayecfbx7fq" path="res://arts/store/limite_bombas.png" id="31_eroei"]
+[ext_resource type="Texture2D" uid="uid://dynnlukvm0x4y" path="res://arts/HUD/fuel/score_bar_2.png" id="35_0dnu5"]
+[ext_resource type="Script" uid="uid://c3rc1huxyaak5" path="res://Scenes/normal/fuel_3.gd" id="36_64d14"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4v7s"]
 texture = ExtResource("2_b2qca")
@@ -146,14 +149,6 @@ emission = Color(0.98519546, 0.71952707, 1.1551381e-06, 1)
 emission_energy_multiplier = 1.5
 
 [sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7uxjk"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eroei"]
-bg_color = Color(0.5137255, 0.5372549, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajagn"]
-bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dnu5"]
 
@@ -401,24 +396,6 @@ one_shot = true
 
 [node name="HUD_life_points_pause" type="CanvasLayer" parent="." unique_id=1531055891]
 
-[node name="Pause_Buttom" type="Button" parent="HUD_life_points_pause" unique_id=2065489701]
-process_mode = 3
-custom_maximum_size = Vector2(-1, 100)
-offset_left = 1056.9999
-offset_top = 29.000002
-offset_right = 1198.9999
-offset_bottom = 129.0
-scale = Vector2(0.4, 0.4)
-theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
-theme_override_constants/outline_size = 22
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxEmpty_7uxjk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_eroei")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ajagn")
-icon = ExtResource("14_1a522")
-flat = true
-
 [node name="panel R" type="Panel" parent="HUD_life_points_pause" unique_id=222440509]
 offset_right = 0.7680664
 theme_override_styles/panel = SubResource("StyleBoxEmpty_0dnu5")
@@ -430,10 +407,10 @@ anchor_left = -4.0824175
 anchor_top = 0.07087828
 anchor_right = -3.3038456
 anchor_bottom = 0.12045455
-offset_left = 235.37192
-offset_top = 31.069994
-offset_right = 670.7739
-offset_bottom = 130.06999
+offset_left = 229.37192
+offset_top = 39.069992
+offset_right = 664.7739
+offset_bottom = 138.06999
 scale = Vector2(0.35, 0.35)
 max_value = 1.0
 value = 1.0
@@ -447,10 +424,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = -4.3901124
 anchor_right = -4.0439568
-offset_left = 183.3719
-offset_top = 16.0
-offset_right = 248.3719
-offset_bottom = 81.0
+offset_left = 177.3719
+offset_top = 24.0
+offset_right = 242.3719
+offset_bottom = 89.0
 texture = ExtResource("17_ys3kj")
 expand_mode = 1
 stretch_mode = 5
@@ -461,9 +438,9 @@ anchors_preset = -1
 anchor_left = -1.0109887
 anchor_right = -0.19230777
 offset_left = 767.37195
-offset_top = 25.999992
+offset_top = 33.999992
 offset_right = 935.3718
-offset_bottom = 70.0
+offset_bottom = 78.0
 scale = Vector2(1.285, 1)
 texture = ExtResource("5_e2ke8")
 expand_mode = 1
@@ -475,9 +452,9 @@ anchors_preset = -1
 anchor_left = -1.2802198
 anchor_right = -0.934066
 offset_left = 720.3719
-offset_top = 16.0
+offset_top = 24.0
 offset_right = 785.3719
-offset_bottom = 81.0
+offset_bottom = 89.0
 texture = ExtResource("18_icxl5")
 expand_mode = 1
 stretch_mode = 5
@@ -490,9 +467,9 @@ anchor_top = 0.0816641
 anchor_right = -0.35164827
 anchor_bottom = 0.21571648
 offset_left = 791.3719
-offset_top = 37.0
+offset_top = 45.0
 offset_right = 886.9456
-offset_bottom = 59.0
+offset_bottom = 67.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("7_uyhhk")
@@ -501,9 +478,9 @@ text = "Pontos: 0"
 
 [node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=1710096060]
 offset_left = 459.0
-offset_top = 71.0
+offset_top = 79.0
 offset_right = 1297.0
-offset_bottom = 170.0
+offset_bottom = 178.0
 scale = Vector2(0.225, 0.234)
 size_flags_horizontal = 4
 step = 0.0
@@ -513,56 +490,18 @@ texture_progress_offset = Vector2(22, 22)
 
 [node name="Nivel_box" type="TextureRect" parent="." unique_id=1660201053]
 offset_left = 405.0
-offset_top = 6.0
+offset_top = 14.0
 offset_right = 699.0
-offset_bottom = 67.0
+offset_bottom = 75.0
 texture = ExtResource("21_wijh4")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Fuel" type="TextureRect" parent="." unique_id=1406758655]
-offset_left = 20.0
-offset_top = 127.0
-offset_right = 104.0
-offset_bottom = 205.0
-texture = ExtResource("22_p3nol")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Fuel_3" type="Label" parent="." unique_id=897401965]
-offset_left = 112.0
-offset_top = 152.0
-offset_right = 176.0
-offset_bottom = 190.0
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("7_uyhhk")
-theme_override_font_sizes/font_size = 31
-text = "1/3"
-
-[node name="Torpedo" type="TextureRect" parent="." unique_id=1454592500]
-offset_left = 20.0
-offset_top = 215.0
-offset_right = 104.0
-offset_bottom = 293.0
-texture = ExtResource("23_oh24o")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Torpedo_3" type="Label" parent="." unique_id=1839944647]
-offset_left = 112.0
-offset_top = 234.0
-offset_right = 176.0
-offset_bottom = 272.0
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("7_uyhhk")
-theme_override_font_sizes/font_size = 31
-text = "1/3"
-
 [node name="Nivel" type="Label" parent="." unique_id=4643744]
 offset_left = 592.0
-offset_top = 19.0
+offset_top = 27.0
 offset_right = 630.0
-offset_bottom = 58.0
+offset_bottom = 66.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("7_uyhhk")
 theme_override_font_sizes/font_size = 30
@@ -613,6 +552,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="max_balas2" type="TextureRect" parent="." unique_id=1751892094]
+visible = false
 offset_left = 345.75
 offset_top = 173.7
 offset_right = 806.25
@@ -622,12 +562,34 @@ texture = ExtResource("30_eroei")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="max_recharge" type="TextureRect" parent="." unique_id=1560567830]
+visible = false
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("31_0dnu5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="max_bombs" type="TextureRect" parent="." unique_id=827802902]
+offset_left = 345.75
+offset_top = 173.7
+offset_right = 806.25
+offset_bottom = 410.2
+mouse_filter = 0
+texture = ExtResource("31_eroei")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Yes" type="Button" parent="." unique_id=1250218787]
 visible = false
 offset_left = 396.0
 offset_top = 346.0
 offset_right = 559.0
 offset_bottom = 429.0
+pivot_offset = Vector2(81.5, 41.5)
 icon = ExtResource("25_icxl5")
 flat = true
 expand_icon = true
@@ -638,6 +600,7 @@ offset_left = 591.0
 offset_top = 346.0
 offset_right = 754.0
 offset_bottom = 429.0
+pivot_offset = Vector2(81.5, 41.5)
 icon = ExtResource("26_ictc2")
 flat = true
 expand_icon = true
@@ -647,6 +610,7 @@ offset_left = 493.0
 offset_top = 346.0
 offset_right = 656.0
 offset_bottom = 429.0
+pivot_offset = Vector2(81.5, 41.5)
 icon = ExtResource("28_7c51q")
 flat = true
 expand_icon = true
@@ -657,6 +621,7 @@ offset_left = 493.0
 offset_top = 346.0
 offset_right = 656.0
 offset_bottom = 429.0
+pivot_offset = Vector2(81.5, 41.5)
 icon = ExtResource("28_7c51q")
 flat = true
 expand_icon = true
@@ -706,9 +671,51 @@ theme_override_fonts/font = ExtResource("7_uyhhk")
 theme_override_font_sizes/font_size = 30
 text = "0"
 
+[node name="Fuel_3" type="TextureProgressBar" parent="." unique_id=1739235485]
+offset_left = 227.99998
+offset_top = 109.0
+offset_right = 1066.0
+offset_bottom = 208.0
+scale = Vector2(0.18, 0.39)
+max_value = 3.0
+step = 0.001
+value = 3.0
+texture_under = ExtResource("19_ictc2")
+texture_progress = ExtResource("35_0dnu5")
+texture_progress_offset = Vector2(37.25, 22.96)
+script = ExtResource("36_64d14")
+
+[node name="Fuel" type="TextureRect" parent="." unique_id=1212548641]
+offset_left = 174.0
+offset_top = 94.0
+offset_right = 239.0
+offset_bottom = 158.0
+texture = ExtResource("22_p3nol")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bomb" type="TextureRect" parent="." unique_id=1017698971]
+offset_left = 54.0
+offset_top = 263.0
+offset_right = 138.0
+offset_bottom = 341.0
+texture = ExtResource("23_oh24o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bomb_3" type="Label" parent="." unique_id=1895164189]
+offset_left = 146.0
+offset_top = 282.0
+offset_right = 210.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_uyhhk")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
+
 [connection signal="button_down" from="CanvasLayer/Panel/Option1" to="." method="_on_option_1_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option2" to="." method="_on_option_2_button_down"]
-[connection signal="button_down" from="CanvasLayer/Panel/Option3" to="." method="_on_option_2_button_down"]
+[connection signal="button_down" from="CanvasLayer/Panel/Option3" to="." method="_on_option_3_button_down"]
 [connection signal="button_down" from="CanvasLayer/Panel/Option4" to="." method="_on_option_4_button_down"]
 [connection signal="button_down" from="CanvasLayer/return game" to="." method="_on_return_game_button_down"]
 [connection signal="timeout" from="delay" to="." method="_on_delay_timeout"]

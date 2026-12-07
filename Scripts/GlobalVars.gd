@@ -13,9 +13,11 @@ var tela_cheia: bool = false
 var joystick_ativo: bool = true
 var vibracao_ativa: bool = true
 var HUD_nivel: int = 1
-var fuel: int = 1
-var max_fuel: int = 3
-
+var fuel_atual: float = 3
+var max_fuel: float = 3
+var bombs: int = 1
+var max_bombs: int = 3
+signal mostrar_alerta_hud(tipo: String)
 func vibrar(duracao_ms: int = 100, forca_controle: float = 0.5) -> void:
 	if not vibracao_ativa:
 		return
