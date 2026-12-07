@@ -64,7 +64,7 @@ func start_bomba() -> void:
 	get_parent().add_child(bombcreate)
 	bombcreate.global_position = global_position
 
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(0.1).timeout
 	awaitbomb = true
 
 

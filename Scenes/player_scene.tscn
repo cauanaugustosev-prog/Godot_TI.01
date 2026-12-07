@@ -207,7 +207,7 @@ radius = 2.15
 height = 4.2
 
 [sub_resource type="Animation" id="Animation_oirxf"]
-length = 0.009999999999999998
+length = 0.00999999999999999
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1pt5i"]
 blend_mode = 1

@@ -28,14 +28,18 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if morrendo:
 		return
 	if area.is_in_group("shot"):
-		area.queue_free() # remove o tiro
 		life -= 1
-		progresslive.value -= 1
-		$huts.play("hurt")
-		if life <= 0:
-			morrer() 
+		area.queue_free() # remove o tiro
+		
+	elif area.is_in_group("bomb"):
+		life -= 2
+		
+	progresslive.value = life
+	$huts.play("hurt")
+	if life <= 0:
+		morrer() 
 			
-			pass
+			
 	pass # Replace with function body.
 
 
