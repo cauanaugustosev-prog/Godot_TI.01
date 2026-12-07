@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b4djubkibcqsx" path="res://Scripts/helice.gd" id="2_7cibt"]
 [ext_resource type="Script" uid="uid://epfdrbscony5" path="res://Scripts/shooter.gd" id="3_e13mc"]
 [ext_resource type="Texture2D" uid="uid://btij0yspjgasv" path="res://arts/particles/alpha/smoke_08_a.png" id="4_q0huo"]
+[ext_resource type="Script" uid="uid://tsw8namxdy6b" path="res://Scenes/shieldplayer.gd" id="5_oirxf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0huo"]
 radius = 0.312
@@ -23,43 +24,83 @@ length = 5.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Area3D/CollisionShape3D:disabled")
+tracks/0/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.01, 4.9333334),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [false, true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:transparency")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(-0.099999994, 0.5333, 1.14, 1.6733334, 2.333333, 2.7333333, 3.1999996, 3.4666667, 3.8, 3.9666667, 4.3, 4.4333334, 4.866667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Bonbon_final_fixed_size/Cube:material_overlay")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bonbon_final_fixed_size/Cube:material_overlay")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.43333334, 0.55, 1.1333333, 1.69, 2.18, 2.71, 3.14, 3.5, 3.7666667, 3.9666667, 4.21, 4.41, 4.5333333, 4.6666665, 4.7264714, 4.766667, 4.812284, 4.8333335, 4.859626, 4.866667, 4.9, 4.907041, 4.964973, 4.972014),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null, SubResource("StandardMaterial3D_e13mc"), null]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area3D:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 0.16666667, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [148, 128, 148]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area3D:collision_layer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.11716593, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_q0huo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area3D:collision_mask")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [148]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area3D:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e13mc"]
 _data = {
-&"Imunity": SubResource("Animation_7cibt")
+&"Imunity": SubResource("Animation_7cibt"),
+&"RESET": SubResource("Animation_q0huo")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgvuh"]
@@ -151,6 +192,50 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_2ufl0"]
 material = SubResource("StandardMaterial3D_qy1ch")
 size = Vector2(0.5, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aplpu"]
+radius = 2.1410968
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f11s3"]
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.11176232, 0.11176232, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2ufl0"]
+material = SubResource("StandardMaterial3D_f11s3")
+radius = 2.15
+height = 4.2
+
+[sub_resource type="Animation" id="Animation_oirxf"]
+length = 0.009999999999999998
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1pt5i"]
+blend_mode = 1
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0.5574447, 0.5574447, 0.5574447, 1)
+
+[sub_resource type="Animation" id="Animation_f11s3"]
+resource_name = "hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [null, SubResource("StandardMaterial3D_1pt5i"), SubResource("StandardMaterial3D_1pt5i"), null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_16waa"]
+_data = {
+&"RESET": SubResource("Animation_oirxf"),
+&"hit": SubResource("Animation_f11s3")
+}
 
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
@@ -255,6 +340,21 @@ spread = 5.0
 gravity = Vector3(0, 0, 0)
 initial_velocity_max = 10.0
 
+[node name="Shieldplayer" type="Area3D" parent="player" unique_id=1600033957]
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0, 0, 0)
+collision_layer = 29
+collision_mask = 158
+script = ExtResource("5_oirxf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/Shieldplayer" unique_id=1289435560]
+shape = SubResource("SphereShape3D_aplpu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="player/Shieldplayer" unique_id=1178698657]
+mesh = SubResource("SphereMesh_2ufl0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="player/Shieldplayer" unique_id=1383336813]
+libraries/ = SubResource("AnimationLibrary_16waa")
+
 [node name="reset collisor" type="Timer" parent="." unique_id=689288064]
 wait_time = 5.0
 
@@ -264,4 +364,5 @@ wait_time = 5.0
 [connection signal="timeout" from="player/shooter2/Timer" to="player/shooter2" method="_on_timer_timeout"]
 [connection signal="timeout" from="player/shooter3/Timer" to="player/shooter3" method="_on_timer_timeout"]
 [connection signal="timeout" from="player/shooter4/Timer" to="player/shooter4" method="_on_timer_timeout"]
+[connection signal="area_entered" from="player/Shieldplayer" to="player/Shieldplayer" method="_on_area_entered"]
 [connection signal="timeout" from="reset collisor" to="player" method="_on_reset_collisor_timeout"]

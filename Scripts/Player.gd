@@ -4,9 +4,12 @@ extends CharacterBody3D
 @export var SPEED = 6.0
 @onready var PlayerBody = $"."
 @onready var camera: Camera3D = $"../../Camera3D"
+@export var shield_scene: PackedScene
+var awaitbomb = true
 var SpeedUp = false
 var tempo_speed_up: float = 0.0
 var shootloader = preload("res://Scenes/shoot.tscn")
+var bombloader = preload("res://Scenes/bomba.tscn")
 func _ready() -> void:
 	$"shot time".wait_time = GlobalVars.shootersWaitTime
 	GlobalVars.lives = GlobalVars.limitlives
@@ -22,7 +25,8 @@ func _process(delta: float) -> void:
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
-	
+	if Input.is_action_just_pressed("ui_accept") and awaitbomb:
+		start_bomba()
 	if Input.is_action_just_pressed("Shift"):
 		if not SpeedUp and GlobalVars.fuel > 0:
 			GlobalVars.fuel -= 1
@@ -62,33 +66,41 @@ func _on_timer_timeout() -> void:
 	add_child(shootcreate)
 	
 	pass # Replace with function body.
+func start_bomba() -> void:
+	awaitbomb = false
+
+	var bombcreate = bombloader.instantiate()
+	get_parent().add_child(bombcreate)
+	bombcreate.global_position = global_position
+
+	await get_tree().create_timer(3.0).timeout
+	awaitbomb = true
 
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
+	if area.is_in_group("POWER UP"):
+		match area.tipo:
+			"vida":
+				GlobalVars.lives = min(GlobalVars.lives + 1, GlobalVars.limitlives)
+	
+			"escudo":
+				$Shieldplayer.ativar()
+		area.collect()
+		
+	if $Shieldplayer.visible:
+		return
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
 		camera.shake(0.5, 0.5)
 		GlobalVars.vibrar(200, 0.7)
 		$"../reset collisor".start()
 		GlobalScript.TimerMinTimeWait += 1
 		if GlobalVars.lives > 0:
-			$Area3D/CollisionShape3D.disabled = true
 			GlobalVars.lives -= 1
 			var animator = $AnimationPlayer
 			animator.play("Imunity")
 		if GlobalVars.lives <= 0:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
-
-	if area.is_in_group("POWER UP"):
-		match area.tipo:
-			"vida":
-				GlobalVars.lives = min(GlobalVars.lives + 1, GlobalVars.limitlives)
-					
-
-			#"escudo":
-				#ativar_escudo()
-
-		area.collect()
 	pass # Replace with function body.
 	
 func _on_reset_collisor_timeout() -> void:
