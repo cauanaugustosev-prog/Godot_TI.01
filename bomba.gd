@@ -1,6 +1,7 @@
 extends Area3D
 
 var SPEED = 5.0
+@export var rotationspeed: float = 360.0
 @onready var explosion_shape = get_node_or_null("explosionrange/CollisionShape3D")
 @export var direction: Vector3 = Vector3.UP
 var timelive = 3
@@ -13,6 +14,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	$"Uso-Bala/SpikyBomb".rotate_z(deg_to_rad(rotationspeed) * delta)
 	if explodindo:
 		return
 

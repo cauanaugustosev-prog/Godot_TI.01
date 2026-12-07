@@ -43,3 +43,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Cheats"):
 		cheats = true
 	
+
+func is_night() -> bool:
+	return HUD_nivel % 2 == 0   
+	

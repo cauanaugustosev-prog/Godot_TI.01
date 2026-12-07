@@ -72,7 +72,6 @@ radius = 3.966432
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_jlaks")
-direction = null
 
 [node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=888235113]
 transform = Transform3D(1, 0, 0, 0, -0.51546264, -0.85691214, 0, 0.85691214, -0.51546264, 0, 0, 0)

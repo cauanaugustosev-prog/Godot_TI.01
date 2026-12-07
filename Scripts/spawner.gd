@@ -79,9 +79,16 @@ func summon(type: int):
 
 func summonBoss():
 	await get_tree().create_timer(7).timeout
-	$"../../change time".play("get night")
 	timer.stop()
-	await $"../../change time".animation_finished
+
+	var cycle: AnimationPlayer = $"../../change time"
+
+	if GlobalVars.is_night():
+		cycle.play("get day")      # night level: sun rises
+	else:
+		cycle.play("get night")    # day level: sun sets
+	await cycle.animation_finished
+
 	if not boss.is_empty() and GlobalVars.dificuty > 2:
 		spawn_enemy_type(boss.pick_random())
 	else:

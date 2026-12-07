@@ -1,5 +1,5 @@
 extends Camera3D
-
+@export var anim: AnimationPlayer  
 @export var score:int = 0
 var oldvalue:int = 0
 var lives = 0
@@ -10,6 +10,7 @@ var tween: Tween
 var initial_position: Vector3
 
 func _ready() -> void:
+	apply_day_night()
 	get_tree().call_group("joystick_hud", "set_visible", GlobalVars.joystick_ativo)
 	liveschange()
 	initial_position = position 
@@ -49,3 +50,15 @@ func liveschange():
 
 func _on_pause_buttom_pressed() -> void:
 	pass # Replace with function body.
+	
+
+func apply_day_night() -> void:
+	print("night? ", GlobalVars.is_night(), " | level: ", GlobalVars.HUD_nivel, " | anim: ", anim)
+
+
+	if anim == null or not GlobalVars.is_night():
+		return
+
+	anim.play("get night")
+	anim.seek(anim.current_animation_length, true)
+	anim.pause()
