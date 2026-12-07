@@ -1,5 +1,6 @@
 extends Node
 var score = 0 #0
+var last_score: int = 0
 var dificuty = 1 #1
 var limitlives = 15 #3
 var lives = 15 #3
@@ -11,6 +12,9 @@ var livesbuy = 0 #0
 var tela_cheia: bool = false
 var joystick_ativo: bool = true
 var vibracao_ativa: bool = true
+var HUD_nivel: int = 1
+var fuel: int = 1
+var max_fuel: int = 3
 
 func vibrar(duracao_ms: int = 100, forca_controle: float = 0.5) -> void:
 	if not vibracao_ativa:

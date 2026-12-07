@@ -7,6 +7,7 @@ extends CharacterBody3D
 @export var shield_scene: PackedScene
 var awaitbomb = true
 var SpeedUp = false
+var tempo_speed_up: float = 0.0
 var shootloader = preload("res://Scenes/shoot.tscn")
 var bombloader = preload("res://Scenes/bomba.tscn")
 func _ready() -> void:
@@ -27,10 +28,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and awaitbomb:
 		start_bomba()
 	if Input.is_action_just_pressed("Shift"):
-		SpeedUp = not SpeedUp
+		if not SpeedUp and GlobalVars.fuel > 0:
+			GlobalVars.fuel -= 1
+			SpeedUp = true
+			tempo_speed_up = 5.0
+
 	if SpeedUp == true:
+		tempo_speed_up -= delta
 		$CPUParticles3D.emitting = true
 		$CPUParticles3D2.emitting = true
+		if tempo_speed_up <= 0.0:
+			SpeedUp = false
+			tempo_speed_up = 0.0
 	else:
 		$CPUParticles3D.emitting = false
 		$CPUParticles3D2.emitting = false

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://5ijikki30sej"]
+
+[ext_resource type="Texture2D" uid="uid://cc3ca4uttaon8" path="res://arts/HUD/Score_popup/SCORE_POP_UP.png" id="1_8pdsh"]
+[ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="2_vnsg1"]
+[ext_resource type="Texture2D" uid="uid://dik0qfbef8x1d" path="res://arts/Menu/Options/Continuar.png" id="3_vnsg1"]
+
+[node name="Score_pop_up" type="Control" unique_id=1029713601]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1956936681]
+layout_mode = 1
+offset_left = 346.0
+offset_top = 56.5
+offset_right = 806.0
+offset_bottom = 591.5
+texture = ExtResource("1_8pdsh")
+
+[node name="total_points" type="Label" parent="." unique_id=990317929]
+layout_mode = 0
+offset_left = 553.0
+offset_top = 404.0
+offset_right = 696.0
+offset_bottom = 447.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_vnsg1")
+theme_override_font_sizes/font_size = 35
+text = "0"
+
+[node name="coins" type="Label" parent="." unique_id=1598973041]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 452.0
+offset_right = 727.0
+offset_bottom = 495.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_vnsg1")
+theme_override_font_sizes/font_size = 35
+text = "0"
+
+[node name="return game" type="Button" parent="." unique_id=1236657925]
+layout_mode = 1
+offset_left = 461.0
+offset_top = 500.0
+offset_right = 691.0
+offset_bottom = 579.0
+icon = ExtResource("3_vnsg1")
+flat = true
+expand_icon = true
