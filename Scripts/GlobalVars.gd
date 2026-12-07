@@ -13,8 +13,8 @@ var tela_cheia: bool = false
 var joystick_ativo: bool = true
 var vibracao_ativa: bool = true
 var HUD_nivel: int = 1
-var fuel: int = 1
-var max_fuel: int = 3
+var fuel = 1
+var max_fuel = 10
 
 func vibrar(duracao_ms: int = 100, forca_controle: float = 0.5) -> void:
 	if not vibracao_ativa:
@@ -25,6 +25,7 @@ var regenerateLife = false
 var cheats = false
 var coin_scene: PackedScene = preload("res://Scenes/coin.tscn")
 var coin_lifetime: float = 1.5
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if cheats == true:
 		if Input.is_action_just_pressed("C Dificult down"):

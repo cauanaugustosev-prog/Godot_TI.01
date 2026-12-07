@@ -412,7 +412,9 @@ scale = Vector2(0.55, 0.55)
 script = ExtResource("13_345u8")
 
 [node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 10.127338, -19.377235)
+spawn_delay_min = 25.0
+spawn_delay_max = 30.0
 
 [node name="Nivel_box" type="TextureRect" parent="." unique_id=309269662]
 offset_left = 405.0

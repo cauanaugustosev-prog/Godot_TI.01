@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://dfvx0wbwyyf3" path="res://arts/feedback_buy/Compra_realizada.png" id="25_ictc2"]
 [ext_resource type="Texture2D" uid="uid://cbn3h3cgu7647" path="res://arts/feedback_buy/SIM.png" id="25_icxl5"]
 [ext_resource type="Texture2D" uid="uid://cyu40pudq1qq5" path="res://arts/feedback_buy/moedas insuficientes.png" id="26_7c51q"]
+[ext_resource type="Script" uid="uid://c3rc1huxyaak5" path="res://Scenes/normal/fuel_3.gd" id="26_eroei"]
 [ext_resource type="Texture2D" uid="uid://mbgpi7fom66g" path="res://arts/feedback_buy/NÃO.png" id="26_ictc2"]
 [ext_resource type="Texture2D" uid="uid://0yyfeoljigbu" path="res://arts/feedback_buy/OK.png" id="28_7c51q"]
 [ext_resource type="Texture2D" uid="uid://baqcnrrqx8c3s" path="res://arts/store/limite_vidas.png" id="29_7uxjk"]
@@ -538,6 +539,7 @@ theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("7_uyhhk")
 theme_override_font_sizes/font_size = 31
 text = "1/3"
+script = ExtResource("26_eroei")
 
 [node name="Torpedo" type="TextureRect" parent="." unique_id=1454592500]
 offset_left = 20.0

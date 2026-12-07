@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://n4o57e011xrp" path="res://Scenes/creditos.tscn" id="8_04ppy"]
 [ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="8_jatbc"]
 [ext_resource type="PackedScene" uid="uid://cl23nnhbqgcxs" path="res://Scenes/options.tscn" id="9_04ppy"]
-[ext_resource type="Texture2D" uid="uid://dymh1wgjuc6f7" path="res://arts/Menu/Options/AJUDA.png" id="12_u7tcl"]
+[ext_resource type="Texture2D" uid="uid://dymh1wgjuc6f7" path="res://arts/Menu/Options/ajuda.png" id="12_u7tcl"]
 [ext_resource type="Texture2D" uid="uid://dlw7u3yamv6sk" path="res://arts/Menu/Options/creditos_popup.png" id="14_u7tcl"]
 
 [sub_resource type="Animation" id="Animation_nj1t7"]
@@ -253,6 +253,7 @@ anchor_top = 0.7585648
 anchor_right = 0.28902778
 anchor_bottom = 0.89128083
 offset_top = 3.0517578e-05
+offset_bottom = 6.1035156e-05
 theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
 theme_override_constants/outline_size = 22
@@ -311,8 +312,13 @@ offset_bottom = 181.0
 [node name="Options2" parent="." unique_id=1744667630 instance=ExtResource("9_04ppy")]
 visible = false
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
-[node name="X" parent="Options2" index="2" unique_id=1489652021]
+[node name="X" parent="Options2" index="4" unique_id=1489652021]
 offset_left = 793.0
 offset_top = 141.0
 offset_right = 844.0
