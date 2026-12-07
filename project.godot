@@ -49,6 +49,8 @@ shot=""
 enemy=""
 joystick_hud=""
 "POWER UP"=""
+bomb=""
+player=""
 
 [gui]
 

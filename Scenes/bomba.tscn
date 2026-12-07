@@ -72,6 +72,7 @@ radius = 3.966432
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_jlaks")
+direction = null
 
 [node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=888235113]
 transform = Transform3D(1, 0, 0, 0, -0.51546264, -0.85691214, 0, 0.85691214, -0.51546264, 0, 0, 0)
@@ -110,7 +111,7 @@ shape = SubResource("BoxShape3D_s8nt3")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=745977781]
 libraries/ = SubResource("AnimationLibrary_gurh3")
 
-[node name="explosionrange" type="Area3D" parent="." unique_id=1489126157 groups=["shot"]]
+[node name="explosionrange" type="Area3D" parent="." unique_id=1489126157 groups=["bomb"]]
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("4_s8nt3")
@@ -119,4 +120,6 @@ script = ExtResource("4_s8nt3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07434845, 0)
 shape = SubResource("SphereShape3D_aplpu")
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="explosionrange" to="explosionrange" method="_on_body_entered"]

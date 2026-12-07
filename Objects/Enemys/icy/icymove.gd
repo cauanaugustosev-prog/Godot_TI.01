@@ -19,9 +19,14 @@ func _process(delta: float) -> void:
 @warning_ignore("unused_parameter")
 func _on_bullet_collisor_area_entered(area: Area3D) -> void:
 	if die == false:
-		area.queue_free()
+		if area.has_method("explodir"):
+			area.explodir()
+			live -= 3
+		else:
+			area.queue_free()
+			live -= 1
+
 		$AnimationPlayer.play("hurt")
-		live -= 1
 		progress.value = live
 		if live <= 0:
 			die = true

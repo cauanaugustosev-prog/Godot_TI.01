@@ -70,10 +70,14 @@ func _on_wait_timeout() -> void:
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
-	area.queue_free()
-	if lives > 0:
+	if area.has_method("explodir"):
+		area.explodir()
+		lives -= 3
+	else:
+		area.queue_free()
 		lives -= 1
-		lifebar.value -= 1
+	if lives > 0:
+		lifebar.value = lives
 		var anim = $Mago/hitanimator
 		anim.play("hit")
 	else:

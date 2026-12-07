@@ -32,7 +32,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		area.queue_free() # remove o tiro
 		
 	elif area.is_in_group("bomb"):
-		life -= 2
+		life -= 3
 		
 	progresslive.value = life
 	$huts.play("hurt")

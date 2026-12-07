@@ -67,9 +67,14 @@ func startFall():
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if die == false:
-		area.queue_free()
+		if area.has_method("explodir"):
+			area.explodir()
+			lives -= 3
+		else:
+			area.queue_free()
+			lives -= 1
+
 		$Area3D/hurt.play("hurt")
-		lives -= 1
 		progress.value = lives
 		if lives <= 0:
 			die = true
