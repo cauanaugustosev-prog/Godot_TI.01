@@ -23,11 +23,13 @@ buses/default_bus_layout="uid://cy12f11bi3vwo"
 GlobalScript="*uid://c67yh3od28rid"
 GlobalVars="*uid://cmchf1xljuil3"
 Music="*uid://7na4p8pledqp"
+SongAndEarsScene="*uid://ddyyd2tgpaa5j"
 
 [display]
 
 window/size/mode=3
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [file_customization]
 

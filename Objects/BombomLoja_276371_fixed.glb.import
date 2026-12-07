@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dh6o850rpw21l"
-path="res://.godot/imported/Bonbon_final_fixed_size.glb-4e692da0903bbc1c380e733eee20dbee.scn"
+uid="uid://b6tf3jd01cjjr"
+path="res://.godot/imported/BombomLoja_276371_fixed.glb-b3ef58511f14511749c32034ac9b1125.scn"
 
 [deps]
 
-source_file="res://3D models/Player/Bonbon_final_fixed_size.glb"
-dest_files=["res://.godot/imported/Bonbon_final_fixed_size.glb-4e692da0903bbc1c380e733eee20dbee.scn"]
+source_file="res://Objects/BombomLoja_276371_fixed.glb"
+dest_files=["res://.godot/imported/BombomLoja_276371_fixed.glb-b3ef58511f14511749c32034ac9b1125.scn"]
 
 [params]
 

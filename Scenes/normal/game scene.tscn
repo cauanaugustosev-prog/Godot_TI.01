@@ -156,6 +156,46 @@ tracks/2/keys = {
 "values": [2.5]
 }
 
+[sub_resource type="Animation" id="Animation_vae8g"]
+resource_name = "get day"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight3D:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.5, 8.7, 10.633333, 12.033334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.16147318, 0.0002449374, 0.4246959, 1), Color(0, 0, 0, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0.6955032, 0.6955031, 0.6955031, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DirectionalLight3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10.027252, 10.222216),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.19343188, -0.40216509, 1.7687259e-07), Vector3(-0.19343191, 1.6922301, 1.7582948e-07), Vector3(-0.19343187, 0.1323209, 1.6834792e-07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DirectionalLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(8.233334, 10.033334, 10.5074005, 11.007928),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [2.5, 0.0, 0.0, 2.0]
+}
+
 [sub_resource type="Animation" id="Animation_104do"]
 resource_name = "get night"
 length = 12.0
@@ -199,25 +239,27 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_quqex"]
 _data = {
 &"RESET": SubResource("Animation_quqex"),
+&"get day": SubResource("Animation_vae8g"),
 &"get night": SubResource("Animation_104do")
 }
 
 [node name="Node3D" type="Node3D" unique_id=517420337]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566252562]
-transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.98134995, 0.1922279, 0.39141163, -0.17689115, 0.903054, 0, 0, 0)
+transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.9813499, 0.1922279, 0.39141163, -0.17689113, 0.903054, 0, 0, 0)
 light_energy = 2.5
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1759360963]
 environment = ExtResource("1_bcuua")
 
-[node name="Camera3D" parent="." unique_id=1733883479 instance=ExtResource("2_cqi46")]
+[node name="Camera3D" parent="." unique_id=1733883479 node_paths=PackedStringArray("anim") instance=ExtResource("2_cqi46")]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 2.891388, -0.24687195, -11.557312)
 environment = SubResource("Environment_ykqjq")
 attributes = SubResource("CameraAttributesPractical_cjvnb")
 fov = 76.0
 far = 4000.0
+anim = NodePath("../change time")
 
 [node name="CanvasLayer" parent="Camera3D" index="0" unique_id=1734479952]
 script = ExtResource("3_edujq")
@@ -360,6 +402,9 @@ shape = SubResource("BoxShape3D_bdrw4")
 [node name="Mapa2_0" parent="." unique_id=1876528602 instance=ExtResource("5_yefc4")]
 transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 4.1478043, 113.50023, -38.443764)
 
+[node name="solo" parent="Mapa2_0/Map2" parent_id_path=PackedInt32Array(1876528602, 519051187) index="0" unique_id=1201716618]
+transform = Transform3D(1, 0, 0, 0, 1, -3.5527137e-15, 0, 3.5527137e-15, 1, 8.845329e-05, 0, 0)
+
 [node name="Player scene" parent="." unique_id=2106543902 instance=ExtResource("1_adyvh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
 
@@ -400,7 +445,6 @@ grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=894364256]
-visible = false
 offset_left = 678.0
 offset_top = 30.0
 offset_right = 728.0
@@ -426,7 +470,9 @@ scale = Vector2(0.55, 0.55)
 script = ExtResource("13_345u8")
 
 [node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 10.127338, -19.377235)
+spawn_delay_min = 25.0
+spawn_delay_max = 30.0
 
 [node name="Nivel_box" type="TextureRect" parent="." unique_id=309269662]
 offset_left = 405.0

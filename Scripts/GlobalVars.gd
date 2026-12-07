@@ -27,6 +27,7 @@ var regenerateLife = false
 var cheats = false
 var coin_scene: PackedScene = preload("res://Scenes/coin.tscn")
 var coin_lifetime: float = 1.5
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if cheats == true:
 		if Input.is_action_just_pressed("C Dificult down"):
@@ -44,4 +45,8 @@ func _process(delta: float) -> void:
 			lives = limitlives
 	if Input.is_action_just_pressed("Cheats"):
 		cheats = true
+	
+
+func is_night() -> bool:
+	return HUD_nivel % 2 == 0   
 	

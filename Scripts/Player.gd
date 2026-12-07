@@ -10,6 +10,8 @@ var SpeedUp = false
 const duracao_turbo: float = 10.0
 var shootloader = preload("res://Scenes/shoot.tscn")
 var bombloader = preload("res://Scenes/bomba.tscn")
+var waitRefillFuel = false
+var FuelConsumMult = 1
 func _ready() -> void:
 	$"shot time".wait_time = GlobalVars.shootersWaitTime
 	GlobalVars.lives = GlobalVars.limitlives
@@ -17,13 +19,13 @@ func _ready() -> void:
 	if GlobalVars.lives > GlobalVars.limitlives:
 		GlobalVars.lives = GlobalVars.limitlives
 	GlobalVars.score = 0
+	GlobalVars.fuel = 0
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	GlobalScript.player_position = global_position
 	
 
-@warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		if GlobalVars.bombs <= 0:
@@ -98,6 +100,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	if $Shieldplayer.visible:
 		return
 	if area.is_in_group("enemy shoot") or area.is_in_group("enemy"):
+		
 		camera.shake(0.5, 0.5)
 		GlobalVars.vibrar(200, 0.7)
 		$"../reset collisor".start()
@@ -108,10 +111,12 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 			animator.play("Imunity")
 		if GlobalVars.lives <= 0:
 			get_tree().change_scene_to_file("res://Scenes/normal/game_over.tscn")
+		
 	pass # Replace with function body.
 	
 func _on_reset_collisor_timeout() -> void:
 	$Area3D/CollisionShape3D.disabled = false
 	pass # Replace with function body.
+	
 	
 	

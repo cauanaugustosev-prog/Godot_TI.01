@@ -11,8 +11,8 @@ radius = 0.312
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qy1ch"]
 margin = 0.0
-height = 3.7275462
-radius = 2.0576172
+height = 1.9755895
+radius = 0.7832031
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ifkg"]
 albedo_color = Color(0, 0, 0, 1)
@@ -69,6 +69,20 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null, SubResource("StandardMaterial3D_3ifkg"), SubResource("StandardMaterial3D_3ifkg"), null]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.03333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0, 0.1, 1.0, 1.0],
+"method": &"ContolerVibration"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_q0huo"]
@@ -258,7 +272,7 @@ material = SubResource("StandardMaterial3D_qy1ch")
 size = Vector2(0.5, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_aplpu"]
-radius = 3.9149182
+radius = 2.5473971
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f11s3"]
 blend_mode = 1
@@ -267,8 +281,8 @@ albedo_color = Color(0, 0.11176232, 0.11176232, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_2ufl0"]
 material = SubResource("StandardMaterial3D_f11s3")
-radius = 4.0
-height = 7.5
+radius = 2.6
+height = 5.0
 
 [sub_resource type="Animation" id="Animation_oirxf"]
 length = 0.00999999999999999
@@ -304,7 +318,7 @@ _data = {
 [node name="Player scene" type="Node3D" unique_id=2106543902]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1207398269 groups=["player"]]
-transform = Transform3D(1, -3.5527137e-15, 7.177533e-23, 1.5529405e-22, -4.3711385e-08, -1, -3.5527137e-15, 1, -4.3711392e-08, 0, 0, 0)
+transform = Transform3D(1, 3.5527137e-15, -1.5529405e-22, 0, -4.371139e-08, -1, -3.5527137e-15, 1, -4.371139e-08, 0, 0, 0)
 collision_layer = 28
 collision_mask = 142
 axis_lock_linear_z = true
@@ -324,30 +338,31 @@ collision_mask = 148
 priority = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player/Area3D" unique_id=1208246128]
-transform = Transform3D(1, -4.207798e-15, 7.0445037e-15, -7.699624e-15, -0.18440084, 0.9828512, -2.8366638e-15, -0.9828512, -0.18440084, 0.009233952, -0.15683985, 1.3509039)
+transform = Transform3D(1, -4.207798e-15, 7.0445037e-15, -7.699624e-15, -0.18440084, 0.9828512, -2.8366638e-15, -0.9828512, -0.18440084, 0.009233952, -0.31837097, 0.4899475)
 shape = SubResource("CylinderShape3D_qy1ch")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player" unique_id=1868509060]
 libraries/ = SubResource("AnimationLibrary_e13mc")
 
 [node name="NewPlayer_fixed" type="Node3D" parent="player" unique_id=135641548]
-transform = Transform3D(1, 3.5527137e-15, -7.177533e-23, 3.552713e-15, 1, 0, 1.4210855e-14, 0, 1, 0, 0, 0)
+transform = Transform3D(1.3, -4.6185268e-15, -1.847411e-14, 4.6185268e-15, 1.3, 6.563322e-29, 1.847411e-14, -1.3126644e-28, 1.3, 0, 0, 0)
 
 [node name="Helice" type="MeshInstance3D" parent="player/NewPlayer_fixed" unique_id=387810388]
-transform = Transform3D(2, 7.1054252e-15, 2.1316282e-14, -7.1054257e-15, 2, 2.0863599e-08, -2.842171e-14, -2.7818132e-08, 1.5, 0.04345882, 0.054064155, -1.3262581)
+transform = Transform3D(0.5, 1.7763564e-15, 7.1054274e-15, -1.7763564e-15, 0.5, 6.954533e-09, -7.1054274e-15, -6.954534e-09, 0.5, 0.04345882, 0.05406419, -0.63746095)
 material_override = SubResource("StandardMaterial3D_q0huo")
 mesh = SubResource("ArrayMesh_q0huo")
 script = ExtResource("2_7cibt")
 
 [node name="Cube" type="MeshInstance3D" parent="player/NewPlayer_fixed" unique_id=1403488499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0060933153, 1.154222, 0.5987015)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.0060933153, 1.154222, 0.5987015)
 mesh = SubResource("ArrayMesh_f11s3")
 
 [node name="Cube_001" type="MeshInstance3D" parent="player/NewPlayer_fixed" unique_id=346595445]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("ArrayMesh_3ifkg")
 
 [node name="shooter" type="Node3D" parent="player" unique_id=241158109]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.97175384, -1.5861428e-08, -0.36286724)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.5, 0, 0)
 script = ExtResource("3_e13mc")
 myType = 1
 
@@ -356,7 +371,7 @@ wait_time = 0.6
 autostart = true
 
 [node name="shooter2" type="Node3D" parent="player" unique_id=829230171]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.980407, -1.5861435e-08, -0.36286724)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.5, 0, 0)
 script = ExtResource("3_e13mc")
 myType = 2
 
@@ -365,7 +380,7 @@ wait_time = 0.6
 autostart = true
 
 [node name="shooter3" type="Node3D" parent="player" unique_id=47254374]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -1.6365819, -1.5861437e-08, -0.36286724)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -1.5729893, 1.8496102e-08, 0.42314148)
 script = ExtResource("3_e13mc")
 myType = 3
 
@@ -374,7 +389,7 @@ wait_time = 0.6
 autostart = true
 
 [node name="shooter4" type="Node3D" parent="player" unique_id=1021856627]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 1.6219742, -1.5861426e-08, -0.36286724)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 1.66241, 1.8618255e-08, 0.42593586)
 script = ExtResource("3_e13mc")
 myType = 4
 
@@ -386,7 +401,7 @@ autostart = true
 transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -7.170758e-22, -3.7529765e-07, -8.585809)
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="player" unique_id=1845484589]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.046130896, 1.6724036e-07, 3.826013)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, -0.046130896, 6.34965e-08, 1.4526305)
 amount = 30
 lifetime = 0.5
 mesh = SubResource("QuadMesh_2ufl0")
@@ -396,7 +411,7 @@ gravity = Vector3(0, 0, 0)
 initial_velocity_max = 10.0
 
 [node name="CPUParticles3D2" type="CPUParticles3D" parent="player" unique_id=267475313]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.033249855, 1.662995e-07, 3.8044887)
+transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 0.033249855, 6.255564e-08, 1.4311061)
 emitting = false
 amount = 30
 lifetime = 0.5
@@ -407,15 +422,17 @@ gravity = Vector3(0, 0, 0)
 initial_velocity_max = 10.0
 
 [node name="Shieldplayer" type="Area3D" parent="player" unique_id=1600033957]
-transform = Transform3D(1, -8.351873e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 1.1055374e-22, 5.7860767e-08, 1.3237)
+transform = Transform3D(1, -8.3518724e-23, 3.5527137e-15, 3.5527137e-15, -4.3711392e-08, 1, 1.2621775e-29, -1, -4.3711385e-08, 1.1055374e-22, 6.4530994e-08, 1.4762969)
 collision_layer = 25
 collision_mask = 158
 script = ExtResource("5_oirxf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player/Shieldplayer" unique_id=1289435560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -1.8e-43, 0, 1, -4.86066e-23, 0.5001973, -2.0676248e-15)
 shape = SubResource("SphereShape3D_aplpu")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="player/Shieldplayer" unique_id=1178698657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -9e-44, 0, 1, 0.01402092, 0.49330473, -1.2646863e-15)
 mesh = SubResource("SphereMesh_2ufl0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player/Shieldplayer" unique_id=1383336813]
