@@ -5,8 +5,10 @@ extends CharacterBody3D
 @onready var PlayerBody = $"."
 @onready var camera: Camera3D = $"../../Camera3D"
 @export var shield_scene: PackedScene
+var awaitbomb = true
 var SpeedUp = false
 var shootloader = preload("res://Scenes/shoot.tscn")
+var bombloader = preload("res://Scenes/bomba.tscn")
 func _ready() -> void:
 	$"shot time".wait_time = GlobalVars.shootersWaitTime
 	GlobalVars.lives = GlobalVars.limitlives
@@ -22,6 +24,8 @@ func _process(delta: float) -> void:
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_accept") and awaitbomb:
+		start_bomba()
 	if Input.is_action_just_pressed("Shift"):
 		SpeedUp = not SpeedUp
 	if SpeedUp == true:
@@ -53,6 +57,15 @@ func _on_timer_timeout() -> void:
 	add_child(shootcreate)
 	
 	pass # Replace with function body.
+func start_bomba() -> void:
+	awaitbomb = false
+
+	var bombcreate = bombloader.instantiate()
+	get_parent().add_child(bombcreate)
+	bombcreate.global_position = global_position
+
+	await get_tree().create_timer(3.0).timeout
+	awaitbomb = true
 
 
 

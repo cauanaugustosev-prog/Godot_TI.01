@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://d2xivk1ng7cor"]
+
+[ext_resource type="Script" uid="uid://boferpyy5pnyp" path="res://bomba.gd" id="1_jlaks"]
+[ext_resource type="Texture2D" uid="uid://ceq46avbsp3cj" path="res://arts/particles/alpha/circle_02_a.png" id="2_gurh3"]
+[ext_resource type="ArrayMesh" uid="uid://dqsojxrodfdpl" path="res://Bombamesh.tres" id="2_lcqd8"]
+[ext_resource type="Script" uid="uid://g5roa0f8gkja" path="res://Scenes/explosionrange.gd" id="4_s8nt3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy1ch"]
+transparency = 1
+albedo_color = Color(0.69655997, 0, 0.08884275, 1)
+albedo_texture = ExtResource("2_gurh3")
+emission_enabled = true
+emission = Color(1.4190066, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2ufl0"]
+material = SubResource("StandardMaterial3D_qy1ch")
+size = Vector2(12, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s8nt3"]
+size = Vector3(1, 1, 1.1625366)
+
+[sub_resource type="Animation" id="Animation_gurh3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Uso-Bala/SpikyBomb:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_o33gc"]
+resource_name = "explosion"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8nt3"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(9.361296, 9.361296, 0, 1)
+
+[sub_resource type="Animation" id="Animation_lcqd8"]
+resource_name = "time"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Uso-Bala/SpikyBomb:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.7, 1.1666666, 1.62, 1.9333333, 2.17, 2.4, 2.49, 2.6046708, 2.6546707, 2.7350779, 2.7850778, 2.8206575, 2.8706574, 2.9021618, 2.9521618, 2.9833333, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null, SubResource("StandardMaterial3D_s8nt3"), null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gurh3"]
+_data = {
+&"RESET": SubResource("Animation_gurh3"),
+&"explosion": SubResource("Animation_o33gc"),
+&"time": SubResource("Animation_lcqd8")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aplpu"]
+radius = 3.966432
+
+[node name="Bomba" type="Area3D" unique_id=1419434643]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_jlaks")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=888235113]
+transform = Transform3D(1, 0, 0, 0, -0.51546264, -0.85691214, 0, 0.85691214, -0.51546264, 0, 0, 0)
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+mesh = SubResource("PlaneMesh_2ufl0")
+gravity = Vector3(0, 0, 0)
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=784616794]
+emitting = false
+amount = 100
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+mesh = ExtResource("2_lcqd8")
+direction = Vector3(0, 0, 0)
+spread = 161.47
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.1
+scale_amount_max = 0.3
+
+[node name="Uso-Bala" type="Node3D" parent="." unique_id=1442998338]
+
+[node name="SpikyBomb" type="MeshInstance3D" parent="Uso-Bala" unique_id=292265722]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = ExtResource("2_lcqd8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=723439969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.010101318)
+shape = SubResource("BoxShape3D_s8nt3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=745977781]
+libraries/ = SubResource("AnimationLibrary_gurh3")
+
+[node name="explosionrange" type="Area3D" parent="." unique_id=1489126157 groups=["shot"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("4_s8nt3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="explosionrange" unique_id=2026240292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07434845, 0)
+shape = SubResource("SphereShape3D_aplpu")
+
+[connection signal="body_entered" from="explosionrange" to="explosionrange" method="_on_body_entered"]
