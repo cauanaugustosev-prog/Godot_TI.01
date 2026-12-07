@@ -160,7 +160,7 @@ tracks/0/path = NodePath("DirectionalLight3D:light_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 4.5, 8.7, 10.3, 12.033334),
+"times": PackedFloat32Array(0, 4.5, 8.7, 10.633333, 12.033334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(0.16147318, 0.0002449374, 0.4246959, 1), Color(0, 0, 0, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0.6955032, 0.6955031, 0.6955031, 1), Color(1, 1, 1, 1)]
