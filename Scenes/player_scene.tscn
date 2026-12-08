@@ -348,7 +348,7 @@ libraries/ = SubResource("AnimationLibrary_e13mc")
 transform = Transform3D(1.3, -4.6185268e-15, -1.847411e-14, 4.6185268e-15, 1.3, 6.563322e-29, 1.847411e-14, -1.3126644e-28, 1.3, 0, 0, 0)
 
 [node name="Helice" type="MeshInstance3D" parent="player/NewPlayer_fixed" unique_id=387810388]
-transform = Transform3D(0.5, 1.7763564e-15, 7.1054274e-15, -1.7763564e-15, 0.5, 6.954533e-09, -7.1054274e-15, -6.954534e-09, 0.5, 0.04345882, 0.05406419, -0.63746095)
+transform = Transform3D(1, 3.5527126e-15, 1.4210855e-14, -3.5527128e-15, 1, 1.3909068e-08, -1.4210855e-14, -1.3909068e-08, 1, 0.04345882, 0.05406419, -0.63746095)
 material_override = SubResource("StandardMaterial3D_q0huo")
 mesh = SubResource("ArrayMesh_q0huo")
 script = ExtResource("2_7cibt")
