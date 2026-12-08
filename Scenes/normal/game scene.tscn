@@ -844,7 +844,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(-0.033333335),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.73468006, 0.7346798, 0.7346799, 1)]
+"values": [Color(0.73333335, 0.73333335, 0.73333335, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -881,10 +881,10 @@ tracks/0/path = NodePath("DirectionalLight3D:light_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 4.5, 8.7, 10.633333, 12.033334),
+"times": PackedFloat32Array(0, 4.5, 8.1, 10.833333, 12.033334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0.7490196, 1), Color(0, 0, 0, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0.6955032, 0.6955031, 0.6955031, 1), Color(0, 0.043137256, 0.40392157, 1)]
+"values": [Color(0, 0, 0.7490196, 1), Color(0, 0, 0, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0.4198134, 0.41981304, 0.41981322, 1), Color(0.73333335, 0.73333335, 0.73333335, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -924,7 +924,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 4.4, 7.8333335, 10.027252, 10.5074005),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(0.45490196, 0.45490196, 0.45490196, 1), Color(0.6955032, 0.6955031, 0.6955031, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0.74754804, 1)]
+"values": [Color(0.73333335, 0.73333335, 0.73333335, 1), Color(0.41960785, 0.41960785, 0.41960785, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0.74754804, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -962,7 +962,7 @@ _data = {
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566252562]
 transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.9813499, 0.1922279, 0.39141163, -0.17689113, 0.903054, 0, 0, 0)
-light_color = Color(0.73468006, 0.7346798, 0.7346799, 1)
+light_color = Color(0.73333335, 0.73333335, 0.73333335, 1)
 light_energy = 2.5
 shadow_enabled = true
 
