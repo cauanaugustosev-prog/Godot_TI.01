@@ -33,7 +33,6 @@ var Exit = false
 var wait = false
 var canBuy = false
 func _ready() -> void:
-	Music.restaurar_volume_normal(0.3)
 	posicao_original = ok.position
 	fechar_popups()
 	if GlobalVars.dificuty >= 1:

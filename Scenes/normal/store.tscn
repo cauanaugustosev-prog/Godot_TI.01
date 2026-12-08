@@ -535,18 +535,19 @@ theme_override_fonts/font = ExtResource("7_uyhhk")
 theme_override_font_sizes/font_size = 17
 
 [node name="return game" type="Button" parent="CanvasLayer" unique_id=899160051]
-offset_left = 829.0
-offset_top = 518.0
-offset_right = 1119.0
-offset_bottom = 616.0
+anchors_preset = -1
+anchor_left = 0.7196181
+anchor_top = 0.7993827
+anchor_right = 0.9713542
+anchor_bottom = 0.9506173
 icon = ExtResource("8_edtcb")
 flat = true
 expand_icon = true
+metadata/_edit_use_anchors_ = true
 
 [node name="FadeIn" type="Sprite2D" parent="CanvasLayer" unique_id=1526487704]
 position = Vector2(188, 149)
-rotation = 3.1415925
-scale = Vector2(-19437.553, -109.40853)
+scale = Vector2(19437.553, 109.40853)
 texture = ExtResource("4_bt7q6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/FadeIn" unique_id=1925151301]

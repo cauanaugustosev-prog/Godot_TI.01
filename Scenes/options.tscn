@@ -45,6 +45,7 @@ offset_bottom = 185.0
 texture_normal = ExtResource("16_ojj2c")
 ignore_texture_size = true
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="Vibration" type="Button" parent="." unique_id=1807604487]
 layout_mode = 1

@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://maltrxedhtwc" path="res://arts/Menu/Options/X.png" id="2_mf20o"]
 
 [node name="Ajuda" type="Control" unique_id=1971055962]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1.0
