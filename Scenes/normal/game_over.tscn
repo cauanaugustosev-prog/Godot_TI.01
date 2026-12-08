@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2ujtn12cxjwe"]
 
 [ext_resource type="Script" uid="uid://b4uiuo52vdele" path="res://Scripts/game_over.gd" id="1_bfd3y"]
-[ext_resource type="Texture2D" uid="uid://v7pdrbrw8e67" path="res://Objects/art.png" id="2_lgvuh"]
+[ext_resource type="Texture2D" uid="uid://gs5vgeuh3dcp" path="res://arts/Menu/tela game_over .png" id="2_lgvuh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lgvuh"]
 
