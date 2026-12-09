@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bio0g82kibomy" path="res://Scripts/Start.gd" id="1_nj1t7"]
 [ext_resource type="Texture2D" uid="uid://v7pdrbrw8e67" path="res://Objects/art.png" id="2_4xud7"]
 [ext_resource type="Texture2D" uid="uid://4nw2tl5mpyhq" path="res://arts/Menu/Buttoms/JOGAR.png" id="3_58wfn"]
+[ext_resource type="Texture2D" uid="uid://cx1dwuojtktyh" path="res://arts/Menu/logo_jogos_brasao_novo_SVG_4x4@5x.png" id="3_blisc"]
 [ext_resource type="PackedScene" uid="uid://dcyc7oawnksjo" path="res://Scenes/normal/ajuda.tscn" id="3_u7tcl"]
 [ext_resource type="Texture2D" uid="uid://c3e12jvo4yna4" path="res://arts/Menu/Buttoms/OPÇÕES.png" id="4_bl8vy"]
 [ext_resource type="Texture2D" uid="uid://maltrxedhtwc" path="res://arts/Menu/Options/X.png" id="5_chcuw"]
 [ext_resource type="Texture2D" uid="uid://c4wncslv23qvf" path="res://arts/Menu/Buttoms/CREDITOS.png" id="6_lywid"]
 [ext_resource type="Texture2D" uid="uid://odcspn0e5g12" path="res://arts/Menu/Options/contato.png" id="6_tyf2n"]
-[ext_resource type="Texture2D" uid="uid://71eyqd4ikd2l" path="res://arts/Menu/Buttoms/FECHAR.png" id="7_j2a2a"]
 [ext_resource type="Texture2D" uid="uid://cnb2810yd2l5p" path="res://arts/Menu/Contato/Contato.png" id="7_kpwel"]
 [ext_resource type="PackedScene" uid="uid://n4o57e011xrp" path="res://Scenes/creditos.tscn" id="8_04ppy"]
 [ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="8_jatbc"]
@@ -63,10 +63,6 @@ bg_color = Color(0.5137255, 0.5372549, 1, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_blisc"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_chcuw"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tyf2n"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dyw6w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5kx7"]
@@ -101,6 +97,21 @@ expand_mode = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1459045900]
 libraries/ = SubResource("AnimationLibrary_58wfn")
 autoplay = &"colorisad text"
+
+[node name="logopuc" type="TextureRect" parent="TextureRect" unique_id=1940774069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 95.0
+offset_top = 486.0
+offset_right = -747.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_blisc")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Ajuda" parent="TextureRect" unique_id=1971055962 instance=ExtResource("3_u7tcl")]
 layout_mode = 0
@@ -244,37 +255,13 @@ icon_alignment = 1
 expand_icon = true
 metadata/_edit_use_anchors_ = true
 
-[node name="Quit" type="Button" parent="." unique_id=1704551738]
-custom_maximum_size = Vector2(-1, 100)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.088506944
-anchor_top = 0.7585648
-anchor_right = 0.28902778
-anchor_bottom = 0.89128083
-offset_top = 3.0517578e-05
-offset_bottom = 6.1035156e-05
-theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
-theme_override_constants/outline_size = 22
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxEmpty_mx6jq")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_7gb6y")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_58wfn")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_chcuw")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_tyf2n")
-icon = ExtResource("7_j2a2a")
-flat = true
-icon_alignment = 1
-expand_icon = true
-metadata/_edit_use_anchors_ = true
-
 [node name="AjudaButtom" type="Button" parent="." unique_id=1953420842]
 layout_mode = 1
-offset_left = 102.0
-offset_top = 302.0
-offset_right = 341.0
-offset_bottom = 388.0
+anchors_preset = -1
+anchor_left = 0.088541664
+anchor_top = 0.46604937
+anchor_right = 0.29600695
+anchor_bottom = 0.59876543
 theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
 theme_override_constants/outline_size = 22
@@ -287,6 +274,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_jatbc")
 icon = ExtResource("12_u7tcl")
 flat = true
 expand_icon = true
+metadata/_edit_use_anchors_ = true
 
 [node name="Creditos" parent="." unique_id=2010975405 instance=ExtResource("8_04ppy")]
 visible = false
@@ -312,26 +300,22 @@ offset_bottom = 181.0
 [node name="Options2" parent="." unique_id=1744667630 instance=ExtResource("9_04ppy")]
 visible = false
 layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
-[node name="X" parent="Options2" index="4" unique_id=1489652021]
+[node name="X" parent="Options2" index="1" unique_id=1489652021]
 offset_left = 793.0
 offset_top = 141.0
 offset_right = 844.0
 offset_bottom = 196.0
 
+[connection signal="pressed" from="TextureRect/Ajuda/X3" to="." method="_on_x_3_pressed"]
 [connection signal="pressed" from="TextureRect/Contato_popup/X2" to="." method="_on_x_2_pressed"]
 [connection signal="pressed" from="Contato" to="." method="_on_contato_pressed"]
 [connection signal="button_down" from="Play" to="." method="_on_button_button_down"]
 [connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="AjudaButtom" to="." method="_on_ajuda_buttom_pressed"]
 [connection signal="pressed" from="Creditos/X_Creditos" to="." method="_on_x_creditos_pressed"]
 
+[editable path="TextureRect/Ajuda"]
 [editable path="Creditos"]
 [editable path="Options2"]

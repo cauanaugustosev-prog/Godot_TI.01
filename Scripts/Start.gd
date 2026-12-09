@@ -10,6 +10,7 @@ var tamanho_original: Array[Vector2] = []
 var posicoes_originais: Array[Vector2] = []
 
 func _ready() -> void:
+	Music.restaurar_volume_normal(0.8)
 	popup_contato.visible = false
 	popup_ajuda.visible = false
 	var proporcao_tela: Vector2 = get_viewport_rect().size / Vector2(1152.0, 648.0)
@@ -37,7 +38,7 @@ func _ready() -> void:
 	GlobalVars.livesbuy = 0
 	GlobalScript.TimerMinTimeWait = 3
 	GlobalVars.max_fuel = 2
-	GlobalVars.fuel = 0
+	GlobalVars.fuel_atual = 0
 	$Play.grab_focus.call_deferred()
 	pass
 

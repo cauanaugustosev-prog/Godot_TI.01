@@ -1,0 +1,542 @@
+[gd_scene format=3 uid="uid://bye60ym3oj5ew"]
+
+[ext_resource type="PackedScene" uid="uid://da3qslwvthw0j" path="res://Scenes/player_scene.tscn" id="1_adyvh"]
+[ext_resource type="Environment" uid="uid://dam7pgx8o2a8u" path="res://arts/Assets_godot/environment.tres" id="1_bcuua"]
+[ext_resource type="PackedScene" uid="uid://dp4mofxk73l78" path="res://Scenes/camera_3d.tscn" id="2_cqi46"]
+[ext_resource type="Texture2D" uid="uid://c12getdwnlevl" path="res://arts/Pause/pause.png" id="3_cjvnb"]
+[ext_resource type="Script" uid="uid://bjn1kfjj8e8c5" path="res://Scenes/normal/proportion_HUD.gd" id="3_edujq"]
+[ext_resource type="PackedScene" uid="uid://7io3rlcj40a3" path="res://Scenes/enemy_move.tscn" id="5_rt4ng"]
+[ext_resource type="Script" uid="uid://uqbbciywvqie" path="res://Scripts/spawner.gd" id="5_v8x24"]
+[ext_resource type="PackedScene" uid="uid://doosnwsnx8p7v" path="res://Scenes/objects important/mapa_2_0.tscn" id="5_yefc4"]
+[ext_resource type="Texture2D" uid="uid://c0dxssuiuc337" path="res://arts/HUD/points/pontos.png" id="5_yoroj"]
+[ext_resource type="PackedScene" uid="uid://yexcmosvk0ui" path="res://Objects/Enemys/maige/maige.tscn" id="6_rt4ng"]
+[ext_resource type="PackedScene" uid="uid://m47q7lyphti1" path="res://Objects/Enemys/icy/icy.tscn" id="7_icy01"]
+[ext_resource type="PackedScene" uid="uid://olyldcoevccj" path="res://Objects/Enemys/Winds/Winds.tscn" id="8_bcuua"]
+[ext_resource type="Texture2D" uid="uid://c5epghp4iphva" path="res://arts/HUD/progress_bar/progress_bar_empty.png" id="9_quqex"]
+[ext_resource type="Texture2D" uid="uid://5ay41i37yeej" path="res://arts/HUD/progress_bar/progress_bar.png" id="10_qs14a"]
+[ext_resource type="Texture2D" uid="uid://dwbajh0e6h3k5" path="res://arts/HUD/progress_bar/finish_line.png" id="11_qs14a"]
+[ext_resource type="Script" uid="uid://c1l11lda88rr3" path="res://Scenes/normal/canvas_layer.gd" id="11_ve7y7"]
+[ext_resource type="PackedScene" uid="uid://dmprpqvogm5ia" path="res://Scenes/pause.tscn" id="12_jkiog"]
+[ext_resource type="Script" uid="uid://o5psum81wfiu" path="res://Scripts/pause.gd" id="13_345u8"]
+[ext_resource type="Script" uid="uid://cluwdaoqws4rq" path="res://Scenes/normal/texture_size_progress_bar.gd" id="13_p5gyr"]
+[ext_resource type="PackedScene" uid="uid://bixf6calwgqvr" path="res://Scenes/spawner_power_ups.tscn" id="16_p5gyr"]
+[ext_resource type="Texture2D" uid="uid://c8mjjmmwxgwxs" path="res://arts/HUD/level/Nivel.png" id="20_mabm6"]
+[ext_resource type="FontFile" uid="uid://d1kvc8gr6446y" path="res://arts/Menu/Options/font/Green Matcha.otf" id="21_y04wd"]
+[ext_resource type="Script" uid="uid://bajyhwht1xs17" path="res://Scenes/normal/nivel.gd" id="22_y04wd"]
+[ext_resource type="Texture2D" uid="uid://cge0jvkggm3p0" path="res://arts/HUD/fuel/Fuel.png" id="24_7264e"]
+[ext_resource type="Texture2D" uid="uid://dynnlukvm0x4y" path="res://arts/HUD/fuel/score_bar_2.png" id="24_jhpo2"]
+[ext_resource type="Texture2D" uid="uid://1ejd5o3uvl4f" path="res://arts/store/Bomba.png" id="25_7264e"]
+[ext_resource type="Script" uid="uid://c3rc1huxyaak5" path="res://Scenes/normal/fuel_3.gd" id="25_vae8g"]
+[ext_resource type="Script" uid="uid://ljweg3yddk1l" path="res://Scenes/normal/bomb_3.gd" id="28_wm2mq"]
+[ext_resource type="Script" uid="uid://cv3sk467cn4ww" path="res://Scenes/normal/feedback.gd" id="29_5rnmd"]
+[ext_resource type="Texture2D" uid="uid://cpiyrq8ptneai" path="res://arts/HUD/feedbacks/espere_bomba.png" id="29_dd4dk"]
+[ext_resource type="Texture2D" uid="uid://du5ut535mrgmo" path="res://arts/HUD/feedbacks/no_recarga.png" id="30_xh30b"]
+
+[sub_resource type="Environment" id="Environment_ykqjq"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cjvnb"]
+exposure_multiplier = 1.5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cjvnb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5gyr"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ve7y7"]
+bg_color = Color(0.5137255, 0.5372549, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ve7y7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5gyr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdrw4"]
+size = Vector3(1, 39.44763, 40.31079)
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(108.208435, 83.33502, 0.001)
+
+[sub_resource type="Animation" id="Animation_nd0ps"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qs14a"]
+resource_name = "fade out"
+length = 1.3666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bcuua"]
+resource_name = "fadeIn"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666667, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_104do"]
+_data = {
+&"RESET": SubResource("Animation_nd0ps"),
+&"fade out": SubResource("Animation_qs14a"),
+&"fadeIn": SubResource("Animation_bcuua")
+}
+
+[sub_resource type="Animation" id="Animation_quqex"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight3D:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DirectionalLight3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.19343188, -0.40216509, 1.7687259e-07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DirectionalLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.5]
+}
+
+[sub_resource type="Animation" id="Animation_104do"]
+resource_name = "get night"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight3D:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.4, 7.8333335, 10.027252, 10.5074005),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.6955032, 0.6955031, 0.6955031, 1), Color(0.50916237, 0.18427524, 0, 1), Color(0, 0, 0, 1), Color(0.16147318, 0.0002449374, 0.4246959, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DirectionalLight3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10.027252, 10.222216),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.19343188, -0.40216509, 1.7687259e-07), Vector3(-0.19343191, 1.6922301, 1.7582948e-07), Vector3(-0.19343187, 0.1323209, 1.6834792e-07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DirectionalLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(8.233334, 10.033334, 10.5074005, 11.007928),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [2.5, 0.0, 0.0, 2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_quqex"]
+_data = {
+&"RESET": SubResource("Animation_quqex"),
+&"get night": SubResource("Animation_104do")
+}
+
+[node name="Node3D" type="Node3D" unique_id=517420337]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566252562]
+transform = Transform3D(0.92021585, 0.07524004, -0.38411188, 1.7357398e-07, 0.98134995, 0.1922279, 0.39141163, -0.17689115, 0.903054, 0, 0, 0)
+light_energy = 2.5
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1759360963]
+environment = ExtResource("1_bcuua")
+
+[node name="Camera3D" parent="." unique_id=1733883479 instance=ExtResource("2_cqi46")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 2.891388, -0.24687195, -11.557312)
+environment = SubResource("Environment_ykqjq")
+attributes = SubResource("CameraAttributesPractical_cjvnb")
+fov = 76.0
+far = 4000.0
+
+[node name="CanvasLayer" parent="Camera3D" index="0" unique_id=1734479952]
+script = ExtResource("3_edujq")
+
+[node name="Pause_Buttom" type="Button" parent="Camera3D/CanvasLayer" index="0" unique_id=1277425239]
+process_mode = 3
+custom_maximum_size = Vector2(-1, 100)
+offset_left = 1056.9999
+offset_top = 37.0
+offset_right = 1198.9999
+offset_bottom = 137.0
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(4.589889, 4.5377045, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cjvnb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p5gyr")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_ve7y7")
+icon = ExtResource("3_cjvnb")
+flat = true
+
+[node name="panel R" parent="Camera3D/CanvasLayer" index="1" unique_id=183317914]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ve7y7")
+
+[node name="lives" parent="Camera3D/CanvasLayer/panel R" index="1" unique_id=1376010905]
+anchors_preset = -1
+anchor_left = -4.0824175
+anchor_top = 0.07087828
+anchor_right = -3.3038456
+anchor_bottom = 0.12045455
+offset_left = 229.37192
+offset_top = 39.069992
+offset_right = 664.7739
+offset_bottom = 138.06999
+max_value = 1.0
+value = 1.0
+
+[node name="TextureRect" parent="Camera3D/CanvasLayer/panel R" index="2" unique_id=909500529]
+anchors_preset = -1
+anchor_left = -4.3901124
+anchor_right = -4.0439568
+offset_left = 177.3719
+offset_top = 24.0
+offset_right = 242.3719
+offset_bottom = 89.0
+
+[node name="points_bar" parent="Camera3D/CanvasLayer/panel R" index="3" unique_id=198362516]
+anchors_preset = -1
+anchor_left = -1.0109887
+anchor_right = -0.19230777
+offset_left = 767.37195
+offset_top = 33.999992
+offset_right = 935.3718
+offset_bottom = 78.0
+scale = Vector2(1.2, 1)
+
+[node name="Coin" parent="Camera3D/CanvasLayer/panel R" index="4" unique_id=582863141]
+anchors_preset = -1
+anchor_left = -1.2802198
+anchor_right = -0.934066
+offset_left = 720.3719
+offset_top = 24.0
+offset_right = 785.3719
+offset_bottom = 89.0
+texture = ExtResource("5_yoroj")
+
+[node name="points" parent="Camera3D/CanvasLayer/panel R" index="5" unique_id=600730885]
+anchors_preset = -1
+anchor_left = -0.9065934
+anchor_top = 0.0816641
+anchor_right = -0.35164827
+anchor_bottom = 0.21571648
+offset_left = 791.3719
+offset_top = 45.0
+offset_right = 886.9456
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 17
+text = "Pontos: 0"
+
+[node name="panel L" parent="Camera3D/CanvasLayer" index="2" unique_id=1279525494]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_p5gyr")
+
+[node name="Spawner" type="Node3D" parent="." unique_id=219604992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.874157, -0.670311)
+
+[node name="Spawner" type="Marker3D" parent="Spawner" unique_id=770452788]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -10.128355, 14.538837, -18.996)
+script = ExtResource("5_v8x24")
+max_inimigos = 6
+listEasy = Array[PackedScene]([ExtResource("5_rt4ng")])
+listMid = Array[PackedScene]([ExtResource("8_bcuua")])
+listHard = Array[PackedScene]([ExtResource("6_rt4ng"), ExtResource("7_icy01")])
+
+[node name="Timer" type="Timer" parent="Spawner/Spawner" unique_id=563171957]
+wait_time = 5.0
+autostart = true
+
+[node name="timerfor boss" type="Timer" parent="Spawner/Spawner" unique_id=53371190]
+
+[node name="Walls" type="Node3D" parent="." unique_id=911107090]
+
+[node name="wall" type="StaticBody3D" parent="Walls" unique_id=61793888]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall" unique_id=1387453397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.512806, 10.606567, -19.655396)
+shape = SubResource("BoxShape3D_bdrw4")
+
+[node name="wall3" type="StaticBody3D" parent="Walls" unique_id=2072396744]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 12.912294, 5.003043, 0)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall3" unique_id=1551864906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.532709, 12.242126, -19.655396)
+shape = SubResource("BoxShape3D_bdrw4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/wall3/CollisionShape3D" unique_id=1967005108]
+mesh = SubResource("PlaceholderMesh_g4v7s")
+
+[node name="wall2" type="StaticBody3D" parent="Walls" unique_id=1198881034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.423331, 0, 0)
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall2" unique_id=432383356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.502555, 14.02417, -19.655396)
+shape = SubResource("BoxShape3D_bdrw4")
+
+[node name="wall4" type="StaticBody3D" parent="Walls" unique_id=44083331]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall4" unique_id=1755214827]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.033577, 22.652933, -19.655396)
+shape = SubResource("BoxShape3D_bdrw4")
+
+[node name="Mapa2_0" parent="." unique_id=1876528602 instance=ExtResource("5_yefc4")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 4.1478043, 113.50023, -38.443764)
+
+[node name="Player scene" parent="." unique_id=2106543902 instance=ExtResource("1_adyvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.098833, 3.900776, -19.396446)
+
+[node name="fade in" type="MeshInstance3D" parent="." unique_id=328972481]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, -3.9803162, 3.9913235, -9.105959)
+visible = false
+material_override = SubResource("StandardMaterial3D_yf5fn")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="fade in anim" type="AnimationPlayer" parent="fade in" unique_id=1854494665]
+libraries/ = SubResource("AnimationLibrary_104do")
+autoplay = &"fadeIn"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=352767973]
+script = ExtResource("11_ve7y7")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1733846206]
+offset_left = 459.0
+offset_top = 79.0
+offset_right = 1297.0
+offset_bottom = 178.0
+scale = Vector2(0.225, 0.234)
+size_flags_horizontal = 4
+step = 0.0
+texture_under = ExtResource("9_quqex")
+texture_progress = ExtResource("10_qs14a")
+texture_progress_offset = Vector2(22, 22)
+script = ExtResource("13_p5gyr")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1652870027]
+anchors_preset = -1
+anchor_left = 0.4861111
+anchor_top = 0.054012347
+anchor_right = 0.5217014
+anchor_bottom = 0.08950617
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=894364256]
+visible = false
+offset_left = 678.0
+offset_top = 30.0
+offset_right = 728.0
+offset_bottom = 99.0
+texture = ExtResource("11_qs14a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="change time" type="AnimationPlayer" parent="." unique_id=744827495]
+libraries/ = SubResource("AnimationLibrary_quqex")
+
+[node name="Pause" parent="." unique_id=1877802314 instance=ExtResource("12_jkiog")]
+process_mode = 3
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 28.00001
+offset_bottom = 28.000017
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.55, 0.55)
+script = ExtResource("13_345u8")
+
+[node name="SpawnerPowerUps" parent="." unique_id=1050182521 instance=ExtResource("16_p5gyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18589, 6.7372437, -19.377235)
+
+[node name="Nivel_box" type="TextureRect" parent="." unique_id=309269662]
+offset_left = 405.0
+offset_top = 14.0
+offset_right = 699.0
+offset_bottom = 75.0
+texture = ExtResource("20_mabm6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nivel" type="Label" parent="." unique_id=1791985986]
+offset_left = 592.0
+offset_top = 27.0
+offset_right = 630.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("21_y04wd")
+theme_override_font_sizes/font_size = 30
+text = "1"
+script = ExtResource("22_y04wd")
+
+[node name="Fuel_3" type="TextureProgressBar" parent="." unique_id=1125692307]
+offset_left = 227.99998
+offset_top = 109.0
+offset_right = 1066.0
+offset_bottom = 208.0
+scale = Vector2(0.18, 0.39)
+max_value = 3.0
+step = 0.001
+value = 3.0
+texture_under = ExtResource("9_quqex")
+texture_progress = ExtResource("24_jhpo2")
+texture_progress_offset = Vector2(37.25, 22.96)
+script = ExtResource("25_vae8g")
+
+[node name="Fuel" type="TextureRect" parent="." unique_id=1222661975]
+offset_left = 174.0
+offset_top = 94.0
+offset_right = 239.0
+offset_bottom = 158.0
+texture = ExtResource("24_7264e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bomb" type="TextureRect" parent="." unique_id=1293845382]
+offset_left = 54.0
+offset_top = 263.0
+offset_right = 138.0
+offset_bottom = 341.0
+texture = ExtResource("25_7264e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bomb_3" type="Label" parent="." unique_id=582630340]
+offset_left = 146.0
+offset_top = 282.0
+offset_right = 210.0
+offset_bottom = 320.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_y04wd")
+theme_override_font_sizes/font_size = 31
+text = "1/3"
+script = ExtResource("28_wm2mq")
+
+[node name="Feedback" type="Control" parent="." unique_id=1479970979]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 701.0
+offset_top = 100.0
+offset_right = 741.0
+offset_bottom = 140.0
+script = ExtResource("29_5rnmd")
+
+[node name="wait_bomb" type="TextureRect" parent="Feedback" unique_id=461174411]
+visible = false
+layout_mode = 0
+offset_right = 304.00873
+offset_bottom = 79.0
+texture = ExtResource("29_dd4dk")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="no_bombs" type="TextureRect" parent="Feedback" unique_id=313601994]
+visible = false
+layout_mode = 0
+offset_right = 304.00873
+offset_bottom = 79.0
+texture = ExtResource("30_xh30b")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="no_recharge" type="TextureRect" parent="Feedback" unique_id=1180406668]
+visible = false
+layout_mode = 0
+offset_right = 304.00873
+offset_bottom = 79.0
+texture = ExtResource("29_dd4dk")
+expand_mode = 3
+stretch_mode = 5
+
+[connection signal="pressed" from="Camera3D/CanvasLayer/Pause_Buttom" to="Pause" method="_on_pause_buttom_pressed"]
+[connection signal="timeout" from="Spawner/Spawner/Timer" to="Spawner/Spawner" method="_on_timer_timeout"]
+[connection signal="pressed" from="Pause/VBoxContainer/Voltar" to="Pause" method="_on_voltar_pressed"]
+[connection signal="pressed" from="Pause/VBoxContainer/opçoes" to="Pause" method="_on_opçoes_pressed"]
+[connection signal="pressed" from="Pause/VBoxContainer/ajuda_pause" to="Pause" method="_on_ajuda_pause_pressed"]
+[connection signal="pressed" from="Pause/VBoxContainer/reiniciar" to="Pause" method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="Pause/VBoxContainer/fechar" to="Pause" method="_on_fechar_pressed"]
+[connection signal="pressed" from="Pause/Ajuda/X3" to="Pause" method="_on_x_3_pressed"]
+
+[editable path="Camera3D"]
+[editable path="Mapa2_0"]
+[editable path="Pause"]
+[editable path="Pause/Options"]
+[editable path="Pause/Ajuda"]

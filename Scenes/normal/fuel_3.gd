@@ -1,6 +1,7 @@
-extends Label
+extends TextureProgressBar
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	text = str(snapped(GlobalVars.fuel, 0.1)) + "/" + str(GlobalVars.max_fuel)
+	max_value = GlobalVars.max_fuel
+	value = GlobalVars.fuel_atual

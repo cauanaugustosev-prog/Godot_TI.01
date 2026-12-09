@@ -36,42 +36,6 @@ texture = ExtResource("7_033dp")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=264603825]
-layout_mode = 1
-offset_left = 650.0
-offset_top = 382.0
-offset_right = 848.0
-offset_bottom = 492.0
-
-[node name="Music" type="HSlider" parent="VBoxContainer" unique_id=1005856247]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_icons/grabber = ExtResource("8_qcivb")
-theme_override_icons/grabber_highlight = ExtResource("8_qcivb")
-theme_override_icons/grabber_disabled = ExtResource("8_qcivb")
-theme_override_icons/tick = ExtResource("8_qcivb")
-theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
-max_value = 1.0
-step = 0.05
-value = 1.0
-
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=2023961624]
-layout_mode = 2
-theme_override_constants/separation = 0
-theme_override_styles/separator = SubResource("StyleBoxEmpty_nyan4")
-
-[node name="Sons" type="HSlider" parent="VBoxContainer" unique_id=1995390837]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_icons/grabber = ExtResource("8_qcivb")
-theme_override_icons/grabber_highlight = ExtResource("8_qcivb")
-theme_override_icons/grabber_disabled = ExtResource("8_qcivb")
-theme_override_icons/tick = ExtResource("8_qcivb")
-theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
-max_value = 1.0
-step = 0.05
-value = 1.0
-
 [node name="X" type="TextureButton" parent="." unique_id=1489652021]
 layout_mode = 1
 offset_left = 807.0
@@ -81,6 +45,7 @@ offset_bottom = 185.0
 texture_normal = ExtResource("16_ojj2c")
 ignore_texture_size = true
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="Vibration" type="Button" parent="." unique_id=1807604487]
 layout_mode = 1
@@ -112,9 +77,45 @@ icon = ExtResource("13_aag3x")
 flat = true
 expand_icon = true
 
-[connection signal="value_changed" from="VBoxContainer/Music" to="." method="_on_music_value_changed"]
-[connection signal="value_changed" from="VBoxContainer/Sons" to="." method="_on_vibration_value_changed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=264603825]
+layout_mode = 1
+offset_left = 650.0
+offset_top = 382.0
+offset_right = 848.0
+offset_bottom = 492.0
+
+[node name="Sons" type="HSlider" parent="VBoxContainer" unique_id=1995390837]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("8_qcivb")
+theme_override_icons/grabber_highlight = ExtResource("8_qcivb")
+theme_override_icons/grabber_disabled = ExtResource("8_qcivb")
+theme_override_icons/tick = ExtResource("8_qcivb")
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=2023961624]
+layout_mode = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nyan4")
+
+[node name="Music" type="HSlider" parent="VBoxContainer" unique_id=1005856247]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("8_qcivb")
+theme_override_icons/grabber_highlight = ExtResource("8_qcivb")
+theme_override_icons/grabber_disabled = ExtResource("8_qcivb")
+theme_override_icons/tick = ExtResource("8_qcivb")
+theme_override_styles/slider = SubResource("StyleBoxTexture_g0e0s")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
 [connection signal="pressed" from="X" to="." method="_on_x_pressed"]
 [connection signal="pressed" from="Vibration" to="." method="_on_vibration_pressed"]
 [connection signal="pressed" from="Joystick" to="." method="_on_joystick_pressed"]
 [connection signal="pressed" from="FullScream" to="." method="_on_full_scream_pressed"]
+[connection signal="value_changed" from="VBoxContainer/Sons" to="." method="_on_sons_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Music" to="." method="_on_music_value_changed"]

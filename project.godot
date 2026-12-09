@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://cy12f11bi3vwo"
 
 GlobalScript="*uid://c67yh3od28rid"
 GlobalVars="*uid://cmchf1xljuil3"
+Music="*uid://7na4p8pledqp"
 SongAndEarsScene="*uid://ddyyd2tgpaa5j"
 
 [display]
@@ -34,7 +35,6 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://3D models/": "green",
-"res://Audio/": "blue",
 "res://For Delete/": "red",
 "res://Objects/": "orange",
 "res://Scenes/": "pink",

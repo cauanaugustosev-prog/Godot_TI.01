@@ -7,7 +7,7 @@ extends CharacterBody3D
 @export var shield_scene: PackedScene
 var awaitbomb = true
 var SpeedUp = false
-var tempo_speed_up: float = 0.0
+const duracao_turbo: float = 10.0
 var shootloader = preload("res://Scenes/shoot.tscn")
 var bombloader = preload("res://Scenes/bomba.tscn")
 var waitRefillFuel = false
@@ -19,7 +19,6 @@ func _ready() -> void:
 	if GlobalVars.lives > GlobalVars.limitlives:
 		GlobalVars.lives = GlobalVars.limitlives
 	GlobalVars.score = 0
-	GlobalVars.fuel = 0
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
@@ -27,31 +26,27 @@ func _process(delta: float) -> void:
 	
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept") and awaitbomb:
-		start_bomba()
-	if Input.is_action_pressed("Shift"):
-		if waitRefillFuel == false:
-			if not SpeedUp and GlobalVars.fuel > 1:
-				SpeedUp = true
-	else:
-		SpeedUp = false
-		
-	if SpeedUp == false:
-		if GlobalVars.fuel < GlobalVars.max_fuel:
-			GlobalVars.fuel += delta / 5
-			FuelConsumMult = 1
+	if Input.is_action_just_pressed("ui_accept"):
+		if GlobalVars.bombs <= 0:
+			GlobalVars.mostrar_alerta_hud.emit("no_bombs")
+		elif not awaitbomb:
+			GlobalVars.mostrar_alerta_hud.emit("wait_bomb")
 		else:
-			GlobalVars.fuel = GlobalVars.max_fuel
-	if GlobalVars.fuel < 0.1:
-		waitRefillFuel = true
-		SpeedUp = false
-	if GlobalVars.fuel + 0.1 >= 2:
-		waitRefillFuel = false
+			start_bomba()
+	if Input.is_action_just_pressed("Shift"):
+		if SpeedUp:
+			SpeedUp = false
+		elif GlobalVars.fuel_atual > 0.0:
+			SpeedUp = true
+		else:
+			GlobalVars.mostrar_alerta_hud.emit("no_recharge")
 	if SpeedUp == true:
-		GlobalVars.fuel -= delta * FuelConsumMult
-		FuelConsumMult += delta / 50
+		GlobalVars.fuel_atual -= delta / duracao_turbo
 		$CPUParticles3D.emitting = true
 		$CPUParticles3D2.emitting = true
+		if GlobalVars.fuel_atual <= 0.0:
+			GlobalVars.fuel_atual = 0.0
+			SpeedUp = false
 	else:
 		$CPUParticles3D.emitting = false
 		$CPUParticles3D2.emitting = false
@@ -80,6 +75,7 @@ func _on_timer_timeout() -> void:
 	pass # Replace with function body.
 func start_bomba() -> void:
 	awaitbomb = false
+	GlobalVars.bombs -= 1
 
 	var bombcreate = bombloader.instantiate()
 	get_parent().add_child(bombcreate)
