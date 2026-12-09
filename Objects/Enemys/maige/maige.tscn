@@ -751,6 +751,9 @@ texture = SubResource("ViewportTexture_g4v7s")
 
 [node name="back to scene" type="Timer" parent="." unique_id=1899825231]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1226370393]
+transform = Transform3D(0.0669873, 0.25000018, 0.9659257, 0.25000003, 0.9330127, -0.25881913, -0.9659257, 0.25881916, -4.371138e-08, 3.6477408, -0.9774095, 9.473117e-16)
+
 [connection signal="timeout" from="timeforattack" to="." method="_on_timeforattack_timeout"]
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="wait" to="." method="_on_wait_timeout"]
